@@ -16,6 +16,11 @@ Kuch: ●●●●○○  4/6
 ```
 
 Keyin narx TP1, TP2 yoki stop-loss'ga yetganda shu xabarga javob qilib natijani yozadi.
+
+Bot ichida menyu ham bor:
+- **📊 Tahlil qilish** — birja (Binance, Bybit, OKX, MEXC, Gate.io, KuCoin) → Spot yoki Futures → juft → taymfreym. Javob doim aniq: **BUY yoki SELL**, kirish (hozir yoki limit), stop-loss, TP1, TP2, ishonch foizi va sabablar.
+- **⚡ Signal topish** — tanlangan birjada hamma juftlarni tekshirib, eng yaxshi 3 ta setupni beradi.
+- **🔔 Ochiq signallar**, **ℹ️ Yordam**. Juft nomini yozsangiz ham bo'ladi: `SOL`, `pepe`, `oltin`.
 Telefon va kompyuter o'chiq bo'lsa ham ishlaydi. **Bepul** (Google Apps Script).
 
 ---
@@ -46,12 +51,19 @@ Telefon va kompyuter o'chiq bo'lsa ham ishlaydi. **Bepul** (Google Apps Script).
 5. Google ruxsat so'raydi: **Review permissions** → hisobingiz → *"Google hasn't verified this app"* chiqsa → **Advanced** → **Go to MisterTred bot** → **Allow**. Bu sizning o'z skriptingiz, xavfsiz.
 6. Telegram'ga **"✅ MisterTred bot ulandi"** xabari keladi. Tayyor — bot har daqiqada o'zi ishlaydi.
 
-## 3-qadam (ixtiyoriy). Saytda bot holatini ko'rish
+## 3-qadam. Tugmalarni (menyuni) yoqish
 
-1. Apps Script'da **Deploy** → **New deployment** → ⚙️ → **Web app**.
-2. **Execute as:** Me · **Who has access:** Anyone → **Deploy** → manzilni (`…/exec`) nusxalang.
-3. Saytda: **Sozlama → Telegram bot** → manzilni joylang → **Holatni tekshirish**.
-   U yerda botning ishlayotgani, bugungi signallar soni va ochiq signallar ko'rinadi. **Test xabar** tugmasi ham ishlaydi.
+1. Apps Script'da yuqori o'ngdagi **Deploy** (**Начать развертывание**) → **New deployment** (**Новое развертывание**).
+2. ⚙️ belgisini bosib turini tanlang: **Web app** (**Веб-приложение**).
+3. **Execute as** (**Запуск от имени**): **Me** (o'zingiz) · **Who has access** (**Кто имеет доступ**): **Anyone** (**Все**) → **Deploy**.
+4. Chiqqan **Web app URL** (`https://script.google.com/macros/s/…/exec`) ni nusxalang.
+5. **Project Settings → Script Properties** ga yangi qator qo'shing: `WEBAPP_URL` = shu manzil.
+6. Editor'da yana **`setup`** ni tanlab **▶ Run** bosing.
+7. Telegram'da botingizga **/start** yozing — pastda menyu tugmalari chiqadi.
+
+Shu manzilni saytdagi **Sozlama → Telegram bot** ga ham yozsangiz, botning holati saytda ko'rinadi.
+
+> Kodni keyinchalik yangilasangiz: **Deploy → Manage deployments** → ✏️ → **Version: New version** → **Deploy**.
 
 ---
 
@@ -67,9 +79,11 @@ Telefon va kompyuter o'chiq bo'lsa ham ishlaydi. **Bepul** (Google Apps Script).
 | `RR` · `MIN_TASDIQ` · `ADX_MIN` | `2` · `3` · `20` | strategiya — saytdagi standart bilan bir xil |
 | `RESULTS` | `on` | `off` — TP/SL natija xabarlarini o'chirish |
 | `TZ` | `Asia/Tashkent` | xabardagi vaqt |
+| `WEBAPP_URL` | — | tugmalar uchun (3-qadam) |
+| `ALLOWED_USERS` | — | botdan faqat shu foydalanuvchilar foydalansin: `123456789,987654321` (bo'sh — hamma) |
 
 Sozlamani o'zgartirgach hech narsani qayta ishga tushirish shart emas — keyingi daqiqadan kuchga kiradi.
-`_` bilan boshlanadigan property'lar (`_state`, `_sent`, `_open`, `_last`) — botning xotirasi, ularni o'zgartirmang.
+`_` bilan boshlanadigan property'lar (`_state`, `_sent`, `_open`, `_last`, `_hook`) — botning xotirasi, ularni o'zgartirmang.
 
 ## Boshqarish
 
@@ -83,7 +97,9 @@ Har bir ishga tushish **Executions** bo'limida ko'rinadi.
 ## Bilish kerak bo'lgan cheklovlar
 
 - **Tezlik:** signal sham yopilgandan keyin odatda 1–2 daqiqada keladi.
-- **Narxlar:** Google serverlari AQShda, u yerda Binance Futures yopiq. Shuning uchun bot standart holatda Binance Spot narxlari bilan ishlaydi. "Grafikni ochish" tugmasi saytni ham xuddi shu narxlar va taymfreym bilan ochadi, shuning uchun raqamlar mos keladi.
+- **Birjalar:** har bir birja o'z narxlari bilan tahlil qilinadi. Birja Google serveriga javob bermasa (ba'zilari AQShni bloklaydi), bot Binance narxlari bilan javob beradi va xabarda buni yozadi. MEXC va KuCoin Futures uchun Binance Futures narxlari ishlatiladi.
+- **"Doim BUY yoki SELL":** aniq signal bo'lmasa ham bot ustun tomonni aytadi, lekin ishonch foizi past bo'ladi va "ustunlik kuchsiz" deb ogohlantiradi. Ishonch 60% dan past bo'lsa ehtiyot bo'ling.
+- **Avtomatik signallar narxi:** Google serverlari AQShda, u yerda Binance Futures yopiq. Shuning uchun bot standart holatda Binance Spot narxlari bilan ishlaydi. "Grafikni ochish" tugmasi saytni ham xuddi shu narxlar va taymfreym bilan ochadi, shuning uchun raqamlar mos keladi.
 - **Google bepul limiti:** kuniga 90 daqiqa ishlash vaqti. 8 juft va 2 taymfreym taxminan 30 daqiqa sarflaydi. 20 dan ortiq juft qo'shsangiz limit tugashi mumkin — unda bot keyingi kungacha to'xtaydi.
 - **100% foyda kafolati yo'q.** Bot qoidalar asosida signal beradi, bozorni oldindan bilmaydi. Har doim stop-loss qo'ying va bir savdoda balansning 1–2% idan ko'p risk qilmang.
 

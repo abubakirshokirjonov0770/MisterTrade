@@ -342,10 +342,119 @@
       pf: gl > 0 ? gw / gl : (gw > 0 ? Infinity : null), total_r: tot, avg_r: tot / n, max_dd_r: dd, return_pct: (bal - 1) * 100 };
   }
 
+  // ---------------------------------------------------------------- to'liq tahlil (sayt "Nega BUY?" va Telegram bot)
+  function swings(Pp, n) {
+    var hs = [], ls = [];
+    for (var i = Pp.n - 4; i >= 0 && (hs.length < n || ls.length < n); i--) {
+      if (Pp.ph[i] && hs.length < n) hs.push({ i: i, p: Pp.h[i] });
+      if (Pp.pl[i] && ls.length < n) ls.push({ i: i, p: Pp.l[i] });
+    }
+    return { hs: hs, ls: ls };
+  }
+  function structure(Pp) {
+    var s = swings(Pp, 2), h = s.hs, l = s.ls;
+    if (h.length < 2 || l.length < 2) return { kind: "NONE" };
+    var hh = h[0].p > h[1].p, hl = l[0].p > l[1].p, c = Pp.c[Pp.n - 1];
+    return { kind: hh && hl ? "UP" : !hh && !hl ? "DOWN" : "RANGE", hh: hh, hl: hl, lastH: h[0].p, lastL: l[0].p, bos: c > h[0].p ? "UP" : c < l[0].p ? "DOWN" : null };
+  }
+  function divergence(Pp) {
+    var s = swings(Pp, 2), out = null, last = Pp.n - 1;
+    if (s.ls.length === 2) { var a = s.ls[1], b = s.ls[0];
+      if (last - b.i <= 25 && b.p < a.p && Pp.rsi[b.i] > Pp.rsi[a.i] + 2) out = { side: "BUY", i: b.i, text: "Bullish divergensiya: narx yangi past nuqta qildi, RSI esa yo'q — sotuvchilar kuchsizlanmoqda" }; }
+    if (s.hs.length === 2) { var c = s.hs[1], d = s.hs[0];
+      if (last - d.i <= 25 && d.p > c.p && Pp.rsi[d.i] < Pp.rsi[c.i] - 2 && (!out || d.i > out.i)) out = { side: "SELL", i: d.i, text: "Bearish divergensiya: narx yangi cho'qqi qildi, RSI esa yo'q — xaridorlar kuchsizlanmoqda" }; }
+    return out;
+  }
+  function candlePattern(Pp) {
+    var i = Pp.n - 1; if (i < 1) return null;
+    var o = Pp.o[i], c = Pp.c[i], h = Pp.h[i], l = Pp.l[i], po = Pp.o[i - 1], pc = Pp.c[i - 1];
+    var rng = h - l || 1e-12, body = Math.abs(c - o), upw = h - Math.max(o, c), dnw = Math.min(o, c) - l;
+    if (c > o && pc < po && c >= po && o <= pc && body > Math.abs(pc - po)) return { side: "BUY", name: "Bullish engulfing", text: "Oxirgi yashil sham oldingi qizil shamni to'liq yutib yubordi — xaridorlar nazoratni oldi" };
+    if (c < o && pc > po && c <= po && o >= pc && body > Math.abs(pc - po)) return { side: "SELL", name: "Bearish engulfing", text: "Oxirgi qizil sham oldingi yashil shamni to'liq yutib yubordi — sotuvchilar nazoratni oldi" };
+    if (dnw >= 2 * body && upw <= Math.max(body, rng * 0.1) && dnw / rng >= 0.55) return { side: "BUY", name: "Pin bar (bolg'acha)", text: "Uzun pastki dum: narx pastdan qattiq rad etildi" };
+    if (upw >= 2 * body && dnw <= Math.max(body, rng * 0.1) && upw / rng >= 0.55) return { side: "SELL", name: "Pin bar (otuvchi yulduz)", text: "Uzun yuqori dum: narx yuqoridan qattiq rad etildi" };
+    if (body <= rng * 0.1) return { side: null, name: "Doji", text: "Doji: bozor ikkilanmoqda, keyingi sham yo'nalishni ko'rsatadi" };
+    if (h < Pp.h[i - 1] && l > Pp.l[i - 1]) return { side: null, name: "Inside bar", text: "Ichki sham: siqilish — yorilish tomoniga harakat kutiladi" };
+    return null;
+  }
+  // To'liq tahlil: yo'nalish, ishonch, savdo rejasi va sabablar (sayt va Telegram bot uchun umumiy).
+  // opts: { price: joriy narx, mt: barcha taymfreymlar xulosasi (-1..1) yoki null, rr, bt: tarixiy sinov, force: yo'nalish albatta BUY/SELL bo'lsin }
+  function insight(v0, Pp, opts) {
+    opts = opts || {};
+    var P = fmtPrice, c = opts.price || v0.price;
+    var v = Object.assign({}, v0, { resistance: v0.resistance.filter(function (x) { return x > c; }), support: v0.support.filter(function (x) { return x < c; }) });
+    var i = Pp.n - 1, a = v.atr || 0, rr = +opts.rr || 2;
+    var st = structure(Pp), dv = divergence(Pp), cp = candlePattern(Pp), F = [];
+    function f(w, text) { F.push({ w: w, text: text }); } // w > 0 — BUY tomoni, w < 0 — SELL tomoni
+    var adxK = v.adx >= 25 ? 1.2 : v.adx < 18 ? 0.7 : 1;
+    // 1. Taymfreymlar
+    var mt = opts.mt === undefined ? null : opts.mt;
+    f(v.total * 26 * adxK, v.total >= 0.25 ? "Asosiy trend yuqoriga" : v.total <= -0.25 ? "Asosiy trend pastga" : "Asosiy trend aniq emas");
+    if (mt !== null) f(mt * 18, mt >= 0.15 ? "Ko'p taymfreymlar o'sishda" : mt <= -0.15 ? "Ko'p taymfreymlar tushishda" : "Taymfreymlar bir-biriga qarshi");
+    // 2. Tuzilma
+    if (st.kind === "UP") f(12, "Narx yuqoriroq cho'qqi va tublar yasamoqda");
+    else if (st.kind === "DOWN") f(-12, "Narx pastroq cho'qqi va tublar yasamoqda");
+    else if (st.kind === "RANGE") f(0, "Narx diapazonda harakatlanmoqda");
+    if (st.bos === "UP") f(7, "Oxirgi cho'qqi " + P(st.lastH) + " yorildi");
+    if (st.bos === "DOWN") f(-7, "Oxirgi tub " + P(st.lastL) + " yorildi");
+    // 3. Indikatorlar
+    var r = v.rsi;
+    if (r >= 70) f(-6, "RSI " + r.toFixed(0) + " — haddan ortiq sotib olingan");
+    else if (r <= 30) f(6, "RSI " + r.toFixed(0) + " — haddan ortiq sotilgan");
+    else f(r > 50 ? 4 : -4, "RSI " + r.toFixed(0) + " — " + (r > 50 ? "xaridorlar ustun" : "sotuvchilar ustun"));
+    var hNow = Pp.hist[i], hPrev = Pp.hist[i - 1];
+    if (hNow === hNow && hPrev === hPrev) f((hNow > 0 ? 3 : -3) + (hNow > hPrev ? 2 : -2), hNow > 0 ? (hNow > hPrev ? "MACD o'sishni tasdiqlaydi" : "MACD musbat") : (hNow > hPrev ? "MACD manfiy" : "MACD tushishni tasdiqlaydi"));
+    f(0, (v.adx >= 25 ? "Trend kuchli" : v.adx >= 20 ? "Trend o'rtacha" : "Trend kuchsiz") + " (ADX " + v.adx.toFixed(0) + ")");
+    if (dv) f(dv.side === "BUY" ? 10 : -10, dv.side === "BUY" ? "RSI bullish divergensiya" : "RSI bearish divergensiya");
+    // 4. Sham va hajm
+    var volHi = Pp.vol_sma[i] === Pp.vol_sma[i] && Pp.v[i] > 1.5 * Pp.vol_sma[i];
+    if (cp) f(cp.side ? (cp.side === "BUY" ? 1 : -1) * (volHi ? 9 : 6) : 0, cp.name + " sham" + (volHi && cp.side ? ", hajm yuqori" : ""));
+    // 5. Statistika
+    if (v.prob && v.prob.p_up !== null) f((v.prob.p_up - 0.5) * 40, "Tarixda shunday holatda " + Math.round(v.prob.p_up * 100) + "% o'sgan");
+    var score = F.reduce(function (s0, x) { return s0 + x.w; }, 0);
+    var side = v.signal ? v.signal.side : score >= 14 ? "BUY" : score <= -14 ? "SELL" : null, forced = false;
+    if (!side && opts.force) { side = score >= 0 ? "BUY" : "SELL"; forced = true; }  // aniq javob so'ralganda: ustun tomon
+    var sgn = side === "BUY" ? 1 : -1;
+    // 6. Ishonch (halol: hech qachon 90% dan oshmaydi)
+    var conf;
+    if (!side) conf = Math.round(Math.max(10, 40 - Math.abs(score)));
+    else if (forced) conf = Math.round(Math.max(30, Math.min(55, 42 + Math.abs(score) * 0.6)));  // kuchsiz ustunlik — ishonch past
+    else {
+      conf = 45 + Math.min(30, Math.abs(score) * 0.6);
+      if (v.signal) conf += 8 + v.signal.score * 1.5;
+      if (v.signal && sgn * score < 0) conf -= 15;
+      if (opts.bt && opts.bt.n >= 8) conf += opts.bt.pf > 1.3 ? 4 : opts.bt.pf < 1 ? -8 : 0;
+      if (dv && dv.side !== side) conf -= 8;
+      if (v.adx < 18) conf -= 6;
+      conf = Math.round(Math.max(20, Math.min(90, conf)));
+    }
+    // 7. Savdo rejasi
+    var plan = null, e20 = Pp.ema20[i];
+    if (v.signal) {
+      var sg = v.signal, risk = Math.abs(sg.entry - sg.sl);
+      plan = { type: "market", side: sg.side, zone: [sg.entry, sg.entry], sl: sg.sl, tp1: sg.entry + sgn * risk, tp2: sg.tp, risk: risk };
+    } else if (side && a > 0 && e20 === e20) {
+      var z = [e20, e20 + sgn * 0.3 * a].sort(function (x, y) { return x - y; }), ent = (z[0] + z[1]) / 2;
+      var sl = sgn > 0 ? Math.min(ent - 1.5 * a, (st.lastL || ent) - 0.2 * a) : Math.max(ent + 1.5 * a, (st.lastH || ent) + 0.2 * a);
+      if (Math.abs(ent - sl) > 3 * a) sl = ent - sgn * 1.5 * a;
+      var rk = Math.abs(ent - sl);
+      plan = { type: "limit", side: side, zone: z, sl: sl, tp1: ent + sgn * rk, tp2: ent + sgn * rr * rk, risk: rk, far: sgn * (c - ent) > 1.5 * a };
+    }
+    var upL = v.resistance[0] || (st.lastH > c ? st.lastH : null), dnL = v.support[0] || (st.lastL < c ? st.lastL : null);
+    // Qarshi to'siq: TP yo'lida daraja bormi
+    var block = null;
+    if (plan) { var lvls = plan.side === "BUY" ? v.resistance : v.support;
+      lvls.forEach(function (x) { if (!block && sgn * (x - plan.zone[1]) > 0 && sgn * (x - plan.tp2) < 0) block = x; }); }
+    F.sort(function (x, y) { return Math.abs(y.w) - Math.abs(x.w); });
+    var pros = F.filter(function (x) { return side ? sgn * x.w > 0.5 : false; }), cons = F.filter(function (x) { return side ? sgn * x.w < -0.5 : false; }), neutral = F.filter(function (x) { return !side || Math.abs(x.w) <= 0.5; });
+    return { v: v, price: c, side: side, forced: forced, conf: conf, score: score, plan: plan, st: st, dv: dv, cp: cp, pros: pros, cons: cons, neutral: neutral, upL: upL, dnL: dnL, block: block, volHi: volHi };
+  }
+
+
   var api = { TF_SECONDS: TF_SECONDS, TF_LABEL: TF_LABEL, TF_LADDER: TF_LADDER, MIN_BARS: MIN_BARS, DEFAULT_CFG: DEFAULT_CFG,
     BUCKET_UZ: BUCKET_UZ, TREND_UZ: TREND_UZ, prepare: prepare, evaluate: evaluate, marketView: marketView, tfBias: tfBias,
     riseProbability: riseProbability, keyLevels: keyLevels, runBacktest: runBacktest, summary: summary, fmtPrice: fmtPrice,
-    ema: ema, rsi: rsi, adx: adx, macdHist: macdHist };
+    ema: ema, rsi: rsi, adx: adx, macdHist: macdHist, insight: insight, structure: structure };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.MTCore = api;
 })(typeof window !== "undefined" ? window : this);
 
