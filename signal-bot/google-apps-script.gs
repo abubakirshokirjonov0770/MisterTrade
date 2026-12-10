@@ -346,10 +346,119 @@ var MTCore = (function () { var module = { exports: {} };
       pf: gl > 0 ? gw / gl : (gw > 0 ? Infinity : null), total_r: tot, avg_r: tot / n, max_dd_r: dd, return_pct: (bal - 1) * 100 };
   }
 
+  // ---------------------------------------------------------------- to'liq tahlil (sayt "Nega BUY?" va Telegram bot)
+  function swings(Pp, n) {
+    var hs = [], ls = [];
+    for (var i = Pp.n - 4; i >= 0 && (hs.length < n || ls.length < n); i--) {
+      if (Pp.ph[i] && hs.length < n) hs.push({ i: i, p: Pp.h[i] });
+      if (Pp.pl[i] && ls.length < n) ls.push({ i: i, p: Pp.l[i] });
+    }
+    return { hs: hs, ls: ls };
+  }
+  function structure(Pp) {
+    var s = swings(Pp, 2), h = s.hs, l = s.ls;
+    if (h.length < 2 || l.length < 2) return { kind: "NONE" };
+    var hh = h[0].p > h[1].p, hl = l[0].p > l[1].p, c = Pp.c[Pp.n - 1];
+    return { kind: hh && hl ? "UP" : !hh && !hl ? "DOWN" : "RANGE", hh: hh, hl: hl, lastH: h[0].p, lastL: l[0].p, bos: c > h[0].p ? "UP" : c < l[0].p ? "DOWN" : null };
+  }
+  function divergence(Pp) {
+    var s = swings(Pp, 2), out = null, last = Pp.n - 1;
+    if (s.ls.length === 2) { var a = s.ls[1], b = s.ls[0];
+      if (last - b.i <= 25 && b.p < a.p && Pp.rsi[b.i] > Pp.rsi[a.i] + 2) out = { side: "BUY", i: b.i, text: "Bullish divergensiya: narx yangi past nuqta qildi, RSI esa yo'q — sotuvchilar kuchsizlanmoqda" }; }
+    if (s.hs.length === 2) { var c = s.hs[1], d = s.hs[0];
+      if (last - d.i <= 25 && d.p > c.p && Pp.rsi[d.i] < Pp.rsi[c.i] - 2 && (!out || d.i > out.i)) out = { side: "SELL", i: d.i, text: "Bearish divergensiya: narx yangi cho'qqi qildi, RSI esa yo'q — xaridorlar kuchsizlanmoqda" }; }
+    return out;
+  }
+  function candlePattern(Pp) {
+    var i = Pp.n - 1; if (i < 1) return null;
+    var o = Pp.o[i], c = Pp.c[i], h = Pp.h[i], l = Pp.l[i], po = Pp.o[i - 1], pc = Pp.c[i - 1];
+    var rng = h - l || 1e-12, body = Math.abs(c - o), upw = h - Math.max(o, c), dnw = Math.min(o, c) - l;
+    if (c > o && pc < po && c >= po && o <= pc && body > Math.abs(pc - po)) return { side: "BUY", name: "Bullish engulfing", text: "Oxirgi yashil sham oldingi qizil shamni to'liq yutib yubordi — xaridorlar nazoratni oldi" };
+    if (c < o && pc > po && c <= po && o >= pc && body > Math.abs(pc - po)) return { side: "SELL", name: "Bearish engulfing", text: "Oxirgi qizil sham oldingi yashil shamni to'liq yutib yubordi — sotuvchilar nazoratni oldi" };
+    if (dnw >= 2 * body && upw <= Math.max(body, rng * 0.1) && dnw / rng >= 0.55) return { side: "BUY", name: "Pin bar (bolg'acha)", text: "Uzun pastki dum: narx pastdan qattiq rad etildi" };
+    if (upw >= 2 * body && dnw <= Math.max(body, rng * 0.1) && upw / rng >= 0.55) return { side: "SELL", name: "Pin bar (otuvchi yulduz)", text: "Uzun yuqori dum: narx yuqoridan qattiq rad etildi" };
+    if (body <= rng * 0.1) return { side: null, name: "Doji", text: "Doji: bozor ikkilanmoqda, keyingi sham yo'nalishni ko'rsatadi" };
+    if (h < Pp.h[i - 1] && l > Pp.l[i - 1]) return { side: null, name: "Inside bar", text: "Ichki sham: siqilish — yorilish tomoniga harakat kutiladi" };
+    return null;
+  }
+  // To'liq tahlil: yo'nalish, ishonch, savdo rejasi va sabablar (sayt va Telegram bot uchun umumiy).
+  // opts: { price: joriy narx, mt: barcha taymfreymlar xulosasi (-1..1) yoki null, rr, bt: tarixiy sinov, force: yo'nalish albatta BUY/SELL bo'lsin }
+  function insight(v0, Pp, opts) {
+    opts = opts || {};
+    var P = fmtPrice, c = opts.price || v0.price;
+    var v = Object.assign({}, v0, { resistance: v0.resistance.filter(function (x) { return x > c; }), support: v0.support.filter(function (x) { return x < c; }) });
+    var i = Pp.n - 1, a = v.atr || 0, rr = +opts.rr || 2;
+    var st = structure(Pp), dv = divergence(Pp), cp = candlePattern(Pp), F = [];
+    function f(w, text) { F.push({ w: w, text: text }); } // w > 0 — BUY tomoni, w < 0 — SELL tomoni
+    var adxK = v.adx >= 25 ? 1.2 : v.adx < 18 ? 0.7 : 1;
+    // 1. Taymfreymlar
+    var mt = opts.mt === undefined ? null : opts.mt;
+    f(v.total * 26 * adxK, v.total >= 0.25 ? "Asosiy trend yuqoriga" : v.total <= -0.25 ? "Asosiy trend pastga" : "Asosiy trend aniq emas");
+    if (mt !== null) f(mt * 18, mt >= 0.15 ? "Ko'p taymfreymlar o'sishda" : mt <= -0.15 ? "Ko'p taymfreymlar tushishda" : "Taymfreymlar bir-biriga qarshi");
+    // 2. Tuzilma
+    if (st.kind === "UP") f(12, "Narx yuqoriroq cho'qqi va tublar yasamoqda");
+    else if (st.kind === "DOWN") f(-12, "Narx pastroq cho'qqi va tublar yasamoqda");
+    else if (st.kind === "RANGE") f(0, "Narx diapazonda harakatlanmoqda");
+    if (st.bos === "UP") f(7, "Oxirgi cho'qqi " + P(st.lastH) + " yorildi");
+    if (st.bos === "DOWN") f(-7, "Oxirgi tub " + P(st.lastL) + " yorildi");
+    // 3. Indikatorlar
+    var r = v.rsi;
+    if (r >= 70) f(-6, "RSI " + r.toFixed(0) + " — haddan ortiq sotib olingan");
+    else if (r <= 30) f(6, "RSI " + r.toFixed(0) + " — haddan ortiq sotilgan");
+    else f(r > 50 ? 4 : -4, "RSI " + r.toFixed(0) + " — " + (r > 50 ? "xaridorlar ustun" : "sotuvchilar ustun"));
+    var hNow = Pp.hist[i], hPrev = Pp.hist[i - 1];
+    if (hNow === hNow && hPrev === hPrev) f((hNow > 0 ? 3 : -3) + (hNow > hPrev ? 2 : -2), hNow > 0 ? (hNow > hPrev ? "MACD o'sishni tasdiqlaydi" : "MACD musbat") : (hNow > hPrev ? "MACD manfiy" : "MACD tushishni tasdiqlaydi"));
+    f(0, (v.adx >= 25 ? "Trend kuchli" : v.adx >= 20 ? "Trend o'rtacha" : "Trend kuchsiz") + " (ADX " + v.adx.toFixed(0) + ")");
+    if (dv) f(dv.side === "BUY" ? 10 : -10, dv.side === "BUY" ? "RSI bullish divergensiya" : "RSI bearish divergensiya");
+    // 4. Sham va hajm
+    var volHi = Pp.vol_sma[i] === Pp.vol_sma[i] && Pp.v[i] > 1.5 * Pp.vol_sma[i];
+    if (cp) f(cp.side ? (cp.side === "BUY" ? 1 : -1) * (volHi ? 9 : 6) : 0, cp.name + " sham" + (volHi && cp.side ? ", hajm yuqori" : ""));
+    // 5. Statistika
+    if (v.prob && v.prob.p_up !== null) f((v.prob.p_up - 0.5) * 40, "Tarixda shunday holatda " + Math.round(v.prob.p_up * 100) + "% o'sgan");
+    var score = F.reduce(function (s0, x) { return s0 + x.w; }, 0);
+    var side = v.signal ? v.signal.side : score >= 14 ? "BUY" : score <= -14 ? "SELL" : null, forced = false;
+    if (!side && opts.force) { side = score >= 0 ? "BUY" : "SELL"; forced = true; }  // aniq javob so'ralganda: ustun tomon
+    var sgn = side === "BUY" ? 1 : -1;
+    // 6. Ishonch (halol: hech qachon 90% dan oshmaydi)
+    var conf;
+    if (!side) conf = Math.round(Math.max(10, 40 - Math.abs(score)));
+    else if (forced) conf = Math.round(Math.max(30, Math.min(55, 42 + Math.abs(score) * 0.6)));  // kuchsiz ustunlik — ishonch past
+    else {
+      conf = 45 + Math.min(30, Math.abs(score) * 0.6);
+      if (v.signal) conf += 8 + v.signal.score * 1.5;
+      if (v.signal && sgn * score < 0) conf -= 15;
+      if (opts.bt && opts.bt.n >= 8) conf += opts.bt.pf > 1.3 ? 4 : opts.bt.pf < 1 ? -8 : 0;
+      if (dv && dv.side !== side) conf -= 8;
+      if (v.adx < 18) conf -= 6;
+      conf = Math.round(Math.max(20, Math.min(90, conf)));
+    }
+    // 7. Savdo rejasi
+    var plan = null, e20 = Pp.ema20[i];
+    if (v.signal) {
+      var sg = v.signal, risk = Math.abs(sg.entry - sg.sl);
+      plan = { type: "market", side: sg.side, zone: [sg.entry, sg.entry], sl: sg.sl, tp1: sg.entry + sgn * risk, tp2: sg.tp, risk: risk };
+    } else if (side && a > 0 && e20 === e20) {
+      var z = [e20, e20 + sgn * 0.3 * a].sort(function (x, y) { return x - y; }), ent = (z[0] + z[1]) / 2;
+      var sl = sgn > 0 ? Math.min(ent - 1.5 * a, (st.lastL || ent) - 0.2 * a) : Math.max(ent + 1.5 * a, (st.lastH || ent) + 0.2 * a);
+      if (Math.abs(ent - sl) > 3 * a) sl = ent - sgn * 1.5 * a;
+      var rk = Math.abs(ent - sl);
+      plan = { type: "limit", side: side, zone: z, sl: sl, tp1: ent + sgn * rk, tp2: ent + sgn * rr * rk, risk: rk, far: sgn * (c - ent) > 1.5 * a };
+    }
+    var upL = v.resistance[0] || (st.lastH > c ? st.lastH : null), dnL = v.support[0] || (st.lastL < c ? st.lastL : null);
+    // Qarshi to'siq: TP yo'lida daraja bormi
+    var block = null;
+    if (plan) { var lvls = plan.side === "BUY" ? v.resistance : v.support;
+      lvls.forEach(function (x) { if (!block && sgn * (x - plan.zone[1]) > 0 && sgn * (x - plan.tp2) < 0) block = x; }); }
+    F.sort(function (x, y) { return Math.abs(y.w) - Math.abs(x.w); });
+    var pros = F.filter(function (x) { return side ? sgn * x.w > 0.5 : false; }), cons = F.filter(function (x) { return side ? sgn * x.w < -0.5 : false; }), neutral = F.filter(function (x) { return !side || Math.abs(x.w) <= 0.5; });
+    return { v: v, price: c, side: side, forced: forced, conf: conf, score: score, plan: plan, st: st, dv: dv, cp: cp, pros: pros, cons: cons, neutral: neutral, upL: upL, dnL: dnL, block: block, volHi: volHi };
+  }
+
+
   var api = { TF_SECONDS: TF_SECONDS, TF_LABEL: TF_LABEL, TF_LADDER: TF_LADDER, MIN_BARS: MIN_BARS, DEFAULT_CFG: DEFAULT_CFG,
     BUCKET_UZ: BUCKET_UZ, TREND_UZ: TREND_UZ, prepare: prepare, evaluate: evaluate, marketView: marketView, tfBias: tfBias,
     riseProbability: riseProbability, keyLevels: keyLevels, runBacktest: runBacktest, summary: summary, fmtPrice: fmtPrice,
-    ema: ema, rsi: rsi, adx: adx, macdHist: macdHist };
+    ema: ema, rsi: rsi, adx: adx, macdHist: macdHist, insight: insight, structure: structure };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.MTCore = api;
 })(typeof window !== "undefined" ? window : this);
 
@@ -379,8 +488,37 @@ var MTBot = (function () {
   var SOURCES = {
     spot: { id: "spot", name: "Binance Spot", kind: "bn", base: "https://data-api.binance.vision", kl: "/api/v3/klines", max: 1000 },
     futures: { id: "fut", name: "Binance Futures", kind: "bn", base: "https://fapi.binance.com", kl: "/fapi/v1/klines", max: 1500 },
-    bybit: { id: "bybit", name: "Bybit Futures", kind: "by", base: "https://api.bybit.com", max: 1000 }
+    bybit: { id: "bybit", name: "Bybit Futures", kind: "by", base: "https://api.bybit.com", max: 1000 },
+    okx: { id: "okx", name: "OKX", kind: "okx", base: "https://www.okx.com", max: 300 },
+    mexc: { id: "mexc", name: "MEXC", kind: "mexc", base: "https://api.mexc.com", max: 1000 },
+    gate: { id: "gate", name: "Gate.io", kind: "gate", base: "https://api.gateio.ws", max: 1000 },
+    kucoin: { id: "kucoin", name: "KuCoin", kind: "kc", base: "https://api.kucoin.com", max: 1500 },
+    bybitspot: { id: "bybitspot", name: "Bybit Spot", kind: "by", cat: "spot", base: "https://api.bybit.com", max: 1000 },
+    okxswap: { id: "okxswap", name: "OKX Futures", kind: "okx", swap: true, base: "https://www.okx.com", max: 300 },
+    gatefut: { id: "gatefut", name: "Gate.io Futures", kind: "gatef", base: "https://api.gateio.ws", max: 1000 }
   };
+  // Telegram menyusidagi birjalar: o'z narxlari, ishlamasa — Binance narxlari (xabarda aytiladi)
+  // s — spot, f — futures (birjaning o'z futures narxi bo'lmasa yoki javob bermasa — Binance)
+  var EX = {
+    bn: { name: "Binance", s: ["spot", "futures"], f: ["futures", "spot"] },
+    by: { name: "Bybit", s: ["bybitspot", "spot"], f: ["bybit", "futures", "spot"] },
+    ok: { name: "OKX", s: ["okx", "spot"], f: ["okxswap", "futures", "spot"] },
+    mx: { name: "MEXC", s: ["mexc", "spot"], f: ["futures", "spot"] },
+    gt: { name: "Gate.io", s: ["gate", "spot"], f: ["gatefut", "futures", "spot"] },
+    kc: { name: "KuCoin", s: ["kucoin", "spot"], f: ["futures", "spot"] }
+  };
+  // "bn.f" → { key, name: "Binance Futures", order }
+  function exInfo(exm) {
+    var p = String(exm || "bn.s").split("."), e = EX[p[0]] ? p[0] : "bn", m = p[1] === "f" ? "f" : "s";
+    return { key: e + "." + m, ex: e, m: m, name: EX[e].name + (m === "f" ? " Futures" : " Spot"), short: EX[e].name, order: EX[e][m] };
+  }
+  var TFMAP = {
+    okx: { "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1H", "4h": "4H", "1d": "1Dutc", "1w": "1Wutc" },
+    mexc: { "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "60m", "4h": "4h", "1d": "1d", "1w": "1W" },
+    gate: { "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1h", "4h": "4h", "1d": "1d", "1w": "7d" },
+    kc: { "1m": "1min", "5m": "5min", "15m": "15min", "30m": "30min", "1h": "1hour", "4h": "4hour", "1d": "1day", "1w": "1week" }
+  };
+  function dashed(sym, sep) { var m = /^(.*?)(USDT|USDC)$/.exec(sym); return m ? m[1] + sep + m[2] : sym; }
   var ORDER = { spot: ["spot", "futures", "bybit"], futures: ["futures", "spot", "bybit"] };
   var BYBIT_TF = { "1m": "1", "5m": "5", "15m": "15", "30m": "30", "1h": "60", "4h": "240", "1d": "D", "1w": "W" };
   var MAIN_BARS = 1000, HTF_BARS = 800;   // saytdagi tahlil bilan bir xil natija beradi
@@ -421,19 +559,27 @@ var MTBot = (function () {
   function klineUrl(src, sym, tf, bars, start) {
     var lim = Math.min(bars + 1, src.max);
     if (src.kind === "bn") return src.base + src.kl + "?symbol=" + sym + "&interval=" + tf + "&limit=" + lim + (start ? "&startTime=" + start : "");
-    return src.base + "/v5/market/kline?category=linear&symbol=" + sym + "&interval=" + BYBIT_TF[tf] + "&limit=" + lim + (start ? "&start=" + start : "");
+    if (src.kind === "by") return src.base + "/v5/market/kline?category=" + (src.cat || "linear") + "&symbol=" + sym + "&interval=" + BYBIT_TF[tf] + "&limit=" + lim + (start ? "&start=" + start : "");
+    if (src.kind === "okx") return src.base + "/api/v5/market/candles?instId=" + dashed(sym, "-") + (src.swap ? "-SWAP" : "") + "&bar=" + TFMAP.okx[tf] + "&limit=" + lim;
+    if (src.kind === "mexc") return src.base + "/api/v3/klines?symbol=" + sym + "&interval=" + TFMAP.mexc[tf] + "&limit=" + lim;
+    if (src.kind === "gate") return src.base + "/api/v4/spot/candlesticks?currency_pair=" + dashed(sym, "_") + "&interval=" + TFMAP.gate[tf] + "&limit=" + lim;
+    if (src.kind === "gatef") return src.base + "/api/v4/futures/usdt/candlesticks?contract=" + dashed(sym, "_") + "&interval=" + TFMAP.gate[tf] + "&limit=" + lim;
+    return src.base + "/api/v1/market/candles?type=" + TFMAP.kc[tf] + "&symbol=" + dashed(sym, "-");
   }
   // Faqat yopilgan shamlar: [ochilish vaqti, o, h, l, c, hajm]
   function parseRows(src, data, tf, now) {
     var ms = C.TF_SECONDS[tf] * 1000, rows;
-    if (src.kind === "bn") {
-      if (!Array.isArray(data)) return null;
-      rows = data.map(function (k) { return [+k[0], +k[1], +k[2], +k[3], +k[4], +k[5]]; });
-    } else {
-      if (!data || data.retCode || !data.result || !Array.isArray(data.result.list)) return null;
-      rows = data.result.list.map(function (k) { return [+k[0], +k[1], +k[2], +k[3], +k[4], +k[5]]; }).reverse();
-    }
-    return rows.filter(function (r) { return r[0] + ms <= now && r[4] > 0; });
+    var k = src.kind, list;
+    // har bir birja formati → [vaqt ms, o, h, l, c, hajm]
+    if (k === "bn" || k === "mexc") { list = data; rows = Array.isArray(list) && list.map(function (x) { return [+x[0], +x[1], +x[2], +x[3], +x[4], +x[5]]; }); }
+    else if (k === "by") { list = data && !data.retCode && data.result && data.result.list; rows = Array.isArray(list) && list.map(function (x) { return [+x[0], +x[1], +x[2], +x[3], +x[4], +x[5]]; }); }
+    else if (k === "okx") { list = data && data.code === "0" && data.data; rows = Array.isArray(list) && list.map(function (x) { return [+x[0], +x[1], +x[2], +x[3], +x[4], +x[5]]; }); }
+    else if (k === "gate") { list = data; rows = Array.isArray(list) && list.map(function (x) { return [+x[0] * 1000, +x[5], +x[3], +x[4], +x[2], +x[6]]; }); }
+    else if (k === "gatef") { list = data; rows = Array.isArray(list) && list.map(function (x) { return [+x.t * 1000, +x.o, +x.h, +x.l, +x.c, +x.v]; }); }
+    else { list = data && data.code === "200000" && data.data; rows = Array.isArray(list) && list.map(function (x) { return [+x[0] * 1000, +x[1], +x[3], +x[4], +x[2], +x[5]]; }); }
+    if (!rows) return null;
+    rows = rows.filter(function (r) { return isFinite(r[0]) && r[4] > 0 && r[2] >= r[3]; }).sort(function (a, b) { return a[0] - b[0]; });
+    return rows.filter(function (r) { return r[0] + ms <= now; });
   }
   function lastClose(tf, now) { var ms = C.TF_SECONDS[tf] * 1000; return Math.floor(now / ms) * ms; }
   function maxLag(tf) { return Math.min(C.TF_SECONDS[tf] * 1000 / 2, 15 * 60000); }
@@ -648,10 +794,172 @@ var MTBot = (function () {
     }, extra || {});
   }
 
+  // ================================================================ Telegram menyusi: tahlil va signal topish
+  var QUICK = ["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "TON", "SUI", "ADA", "LINK", "AVAX", "LTC"];
+  var ALIAS = { BITCOIN: "BTC", BITKOIN: "BTC", EFIR: "ETH", ETHEREUM: "ETH", SOLANA: "SOL", OLTIN: "PAXG", GOLD: "PAXG", XAU: "PAXG", XAUUSD: "PAXG", TILLA: "PAXG", EUR: "EUR", EURUSD: "EUR", EVRO: "EUR", YEVRO: "EUR" };
+  var ASK_TFS = ["5m", "15m", "1h", "4h", "1d"];
+  function symbolOf(text) {
+    var t = String(text || "").trim().toUpperCase().replace(/[\s\/\-_]+/g, "");
+    if (!/^[A-Z0-9]{2,16}$/.test(t)) return null;
+    if (/^(USDT|USDC)$/.test(t)) return null;
+    var base = t.replace(/(USDT|USDC)$/, ""), q = /(USDC)$/.test(t) ? "USDC" : "USDT";
+    base = ALIAS[base] || base;
+    return base.length >= 2 && base.length <= 12 ? base + q : null;
+  }
+  // Bir yoki bir nechta juftni bitta birjada tahlil qilish ishi
+  function askJob(ex, syms, tf, now) {
+    var X = exInfo(ex); ex = X.key;
+    var lad = C.TF_LADDER[tf], tfs = [];
+    [tf, lad[0], lad[1]].forEach(function (t) { if (tfs.indexOf(t) < 0) tfs.push(t); });
+    return { ex: ex, X: X, tf: tf, tfs: tfs, now: now, pending: syms.map(function (s) { return { sym: s, k: 0 }; }), rows: {}, srcOf: {}, err: {} };
+  }
+  function askRequests(job) {
+    var out = [], order = job.X.order, lad = C.TF_LADDER[job.tf];
+    job.pending.forEach(function (p) {
+      if (p.k >= order.length) return;
+      var src = SOURCES[order[p.k]];
+      job.tfs.forEach(function (t) { out.push({ url: klineUrl(src, p.sym, t, t === job.tf ? MAIN_BARS : t === lad[0] ? HTF_BARS : 300), sym: p.sym, tf: t, src: src }); });
+    });
+    return out;
+  }
+  function askConsume(job, reqs, res) {
+    var got = {};
+    reqs.forEach(function (rq, i) {
+      var r = res[i] || { ok: false, status: 0 }, g = got[rq.sym] || (got[rq.sym] = { ok: true, rows: {}, src: rq.src, status: 200 });
+      var rows = r.ok ? parseRows(rq.src, r.data, rq.tf, job.now) : null;
+      if (!rows || rows.length < (rq.tf === job.tf ? C.MIN_BARS + 20 : 60)) { g.ok = false; g.status = r.ok ? "few" : r.status || 0; } else g.rows[rq.tf] = rows;
+    });
+    var next = [];
+    job.pending.forEach(function (p) {
+      var g = got[p.sym]; if (!g) return;
+      if (g.ok) { job.rows[p.sym] = g.rows; job.srcOf[p.sym] = g.src; return; }
+      job.err[p.sym] = g.status;
+      if (++p.k < job.X.order.length) next.push(p);
+    });
+    job.pending = next;
+  }
+  // Natija: har doim aniq BUY yoki SELL (force), ishonch foizi bilan
+  function askResults(job, C0) {
+    var tf = job.tf, lad = C.TF_LADDER[tf], out = [];
+    Object.keys(job.rows).forEach(function (sym) {
+      var R0 = job.rows[sym], src = job.srcOf[sym];
+      try {
+        var P = C.prepare(R0[tf], tf), H = C.prepare(R0[lad[0]], lad[0]), T = C.prepare(R0[lad[1]] || R0[lad[0]], lad[1]);
+        var v = C.marketView(sym, P, H, T, C0.cfg, 0);
+        var R = C.insight(v, P, { price: v.price, rr: C0.cfg.rr, force: true });
+        out.push({ sym: sym, R: R, v: v, src: src, own: src === SOURCES[job.X.order[0]], rank: (v.signal ? 200 : R.forced ? 0 : 100) + R.conf });
+      } catch (e) { job.err[sym] = "calc"; }
+    });
+    out.sort(function (a, b) { return b.rank - a.rank; });
+    return out;
+  }
+
+  var MENU = { analyze: "📊 Tahlil qilish", scan: "⚡ Signal topish", open: "🔔 Ochiq signallar", help: "ℹ️ Yordam" };
+  function kb(rows) { return { inline_keyboard: rows }; }
+  function btn(text, data) { return { text: text, callback_data: data }; }
+  function chunk(a, n) { var o = []; for (var i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function confWord(c) { return c >= 75 ? "yuqori" : c >= 60 ? "o'rtacha" : c >= 45 ? "past" : "juda past"; }
+  var UI = {
+    MENU: MENU,
+    welcome: function () {
+      return { text: "👋 <b>MisterTred</b>\n\n" + MENU.analyze + " — juftni tanlang, aniq BUY yoki SELL, kirish, stop-loss va take-profit olasiz.\n" +
+        MENU.scan + " — bot hamma juftlarni tekshirib, eng yaxshi setuplarni topadi.\n\nYoki juft nomini yozing: <code>BTC</code>, <code>SOL</code>, <code>oltin</code>.",
+        reply_markup: { keyboard: [[{ text: MENU.analyze }, { text: MENU.scan }], [{ text: MENU.open }, { text: MENU.help }]], resize_keyboard: true, is_persistent: true } };
+    },
+    pickExchange: function (mode) {
+      var rows = chunk(Object.keys(EX).map(function (k) { return btn(EX[k].name, mode + "|" + k); }), 3);
+      return { text: mode === "S" ? "⚡ <b>Signal topish</b>\nQaysi birjada?" : "📊 <b>Tahlil</b>\nQaysi birjada?", reply_markup: kb(rows) };
+    },
+    pickMarket: function (mode, e) {
+      return { text: (mode === "S" ? "⚡" : "📊") + " <b>" + EX[e].name + "</b>\nQaysi bozor?", reply_markup: kb([[btn("Spot", "M|" + mode + "|" + e + ".s"), btn("Futures", "M|" + mode + "|" + e + ".f")], [btn("⬅️ Birjalar", mode)]]) };
+    },
+    pickPair: function (ex) {
+      var X = exInfo(ex); ex = X.key;
+      var rows = chunk(QUICK.map(function (b) { return btn(b, "P|" + ex + "|" + b + "USDT"); }), 4);
+      var extra = [btn("🥇 Oltin", "P|" + ex + "|PAXGUSDT")];
+      if (ex === "bn.s") extra.push(btn("💶 EUR/USD", "P|" + ex + "|EURUSDT"));
+      extra.push(btn("✍️ Boshqa", "O|" + ex));
+      rows.push(extra);
+      rows.push([btn("⬅️ Bozor", "A|" + X.ex)]);
+      return { text: "📊 <b>" + X.name + "</b>\nJuftni tanlang yoki nomini yozing:", reply_markup: kb(rows) };
+    },
+    askType: function (ex) { return { text: "✍️ <b>" + exInfo(ex).name + "</b>\nJuft nomini yozing, masalan: <code>AVAX</code>, <code>PEPE</code>, <code>WIF</code>" }; },
+    pickTf: function (ex, sym, mode) {
+      var X = exInfo(ex); ex = X.key;
+      var row = ASK_TFS.map(function (t) { return btn(C.TF_LABEL[t], (mode === "S" ? "X|" + ex + "|" : "T|" + ex + "|" + sym + "|") + t); });
+      var back = mode === "S" ? [btn("⬅️ Birjalar", "S")] : [btn("⬅️ Juftlar", "M|A|" + ex)];
+      return { text: (mode === "S" ? "⚡ <b>" + X.name + "</b>" : "📊 <b>" + pairName(sym) + "</b> · " + X.name) + "\nTaymfreymni tanlang:", reply_markup: kb([row, back]) };
+    },
+    wait: function (what) { return { text: "⏳ " + what + "…" }; },
+    analysis: function (C0, ex, tf, r, link) {
+      var R = r.R, v = r.v, p = R.plan, P = C.fmtPrice, up = R.side === "BUY";
+      var t = (up ? "🟢 <b>BUY</b>" : "🔴 <b>SELL</b>") + " · <b>" + pairName(r.sym) + "</b> · " + C.TF_LABEL[tf] + "\n" +
+        exInfo(ex).name + (r.own ? "" : " (narxlar " + r.src.name + "dan)") + " · narx <code>" + P(R.price) + "</code>\n\n" +
+        "Ishonch: <b>" + R.conf + "%</b> · " + confWord(R.conf) + "\n";
+      if (p) {
+        var e = (p.zone[0] + p.zone[1]) / 2;
+        t += p.type === "market" ? "📍 Kirish: <b>hozir</b>, bozor narxida <code>" + P(p.zone[0]) + "</code>\n"
+          : "📍 Kirish: <b>limit</b> buyurtma <code>" + P(p.zone[0]) + " – " + P(p.zone[1]) + "</code>\n    narx shu oraliqqa " + (up ? "tushganda" : "ko'tarilganda") + " ochiladi" + (p.far ? " (hozir uzoqda)" : "") + "\n";
+        t += "🛑 Stop-loss: <code>" + P(p.sl) + "</code>  " + pct(p.sl, e) + "\n" +
+          "🎯 TP1: <code>" + P(p.tp1) + "</code>  " + pct(p.tp1, e) + " — yarmini yoping\n" +
+          "🎯 TP2: <code>" + P(p.tp2) + "</code>  " + pct(p.tp2, e) + "\n";
+      } else {
+        var a = v.atr || R.price * 0.01, s = up ? 1 : -1;
+        t += "📍 Kirish: <code>" + P(R.price) + "</code>\n🛑 Stop-loss: <code>" + P(R.price - s * 1.5 * a) + "</code>\n🎯 TP: <code>" + P(R.price + s * 3 * a) + "</code>\n";
+      }
+      var why = R.pros.slice(0, 3).map(function (x) { return "✅ " + esc(x.text); }).concat(R.cons.slice(0, 2).map(function (x) { return "⚠️ " + esc(x.text); }));
+      if (why.length) t += "\n<b>Nega " + R.side + ":</b>\n" + why.join("\n") + "\n";
+      if (R.forced) t += "\n⚠️ Ustunlik kuchsiz — kichik hajm bilan kiring.\n";
+      if (R.block) t += "⚠️ TP2 yo'lida daraja bor: <code>" + P(R.block) + "</code>\n";
+      t += "\n🕒 " + TIME.fmt(Date.now(), C0.tz) + " · stop-loss albatta qo'ying";
+      var rows = [[btn("🔄 Yangilash", "T|" + ex + "|" + r.sym + "|" + tf)].concat(link ? [{ text: "📈 Grafik", url: link }] : []),
+        [btn("⏱ Boshqa TF", "P|" + ex + "|" + r.sym), btn("⬅️ Boshqa juft", "M|A|" + ex)]];
+      return { text: t, reply_markup: kb(rows) };
+    },
+    scan: function (C0, ex, tf, list) {
+      var P = C.fmtPrice, X = exInfo(ex), t = "⚡ <b>Eng yaxshi setuplar</b> · " + C.TF_LABEL[tf] + " · " + X.name + "\n";
+      if (!list.length) return { text: t + "\nNarxlarni olib bo'lmadi. Birozdan keyin qayta urinib ko'ring.", reply_markup: kb([[btn("🔄 Qayta", "X|" + ex + "|" + tf)]]) };
+      list.slice(0, 3).forEach(function (r, i) {
+        var R = r.R, p = R.plan, up = R.side === "BUY";
+        t += "\n" + (i + 1) + ") " + (up ? "🟢" : "🔴") + " <b>" + pairName(r.sym) + " " + R.side + "</b> · " + R.conf + "%" + (r.v.signal ? " · hozir" : p && p.type === "limit" ? " · limit" : "") + "\n";
+        if (p) t += "   Kirish <code>" + (p.zone[0] === p.zone[1] ? P(p.zone[0]) : P(p.zone[0]) + "–" + P(p.zone[1])) + "</code> · SL <code>" + P(p.sl) + "</code>\n   TP1 <code>" + P(p.tp1) + "</code> · TP2 <code>" + P(p.tp2) + "</code>\n";
+      });
+      var rest = list.slice(3).map(function (r) { return pairName(r.sym).replace("/USDT", "") + " " + (r.R.side === "BUY" ? "↑" : "↓") + r.R.conf + "%"; });
+      if (rest.length) t += "\nQolganlari: " + rest.join(" · ") + "\n";
+      t += "\n🕒 " + TIME.fmt(Date.now(), C0.tz) + " · batafsil uchun 📊 Tahlil";
+      var rows = [[btn("🔄 Qayta skan", "X|" + ex + "|" + tf)]].concat(chunk(list.slice(0, 3).map(function (r) { return btn("📊 " + pairName(r.sym).replace("/USDT", ""), "T|" + ex + "|" + r.sym + "|" + tf); }), 3));
+      return { text: t, reply_markup: kb(rows) };
+    },
+    notFound: function (ex, sym) { return { text: "❌ <b>" + esc(pairName(sym)) + "</b> " + exInfo(ex).name + "da topilmadi yoki narx kelmadi.\nNomini tekshiring yoki boshqa birjani tanlang.", reply_markup: kb([[btn("⬅️ Juftlar", "M|A|" + ex)]]) }; },
+    open: function (C0, S) {
+      var P = C.fmtPrice, open = (S && S.open) || [], last = (S && S.last) || [], t = "🔔 <b>Avtomatik signallar</b>\n";
+      if (!open.length && !last.length) return { text: t + "\nHozircha signal bo'lmadi. Bot har daqiqada " + C0.pairs.length + " ta juftni tekshiryapti — signal chiqishi bilan shu chatga keladi." };
+      if (open.length) t += "\n<b>Ochiq:</b>\n" + open.map(function (o) { return (o.side === "BUY" ? "🟢" : "🔴") + " " + pairName(o.sym) + " " + o.side + " · " + C.TF_LABEL[o.tf] + " · kirish <code>" + P(o.entry) + "</code>" + (o.hit1 ? " · TP1 ✅" : ""); }).join("\n") + "\n";
+      if (last.length) t += "\n<b>Oxirgilari:</b>\n" + last.slice(0, 5).map(function (s) { return (s.side === "BUY" ? "🟢" : "🔴") + " " + pairName(s.sym) + " " + s.side + " · " + C.TF_LABEL[s.tf] + " · " + TIME.fmt(s.t, C0.tz); }).join("\n");
+      return { text: t };
+    },
+    help: function (C0) {
+      return { text: "ℹ️ <b>Qanday ishlaydi</b>\n\n" +
+        "• <b>Tahlil</b>: birja → juft → taymfreym. Javob doim aniq: BUY yoki SELL, kirish, stop-loss, TP1, TP2 va ishonch foizi.\n" +
+        "• <b>Kirish hozir</b> — bozor narxida oching. <b>Limit</b> — narx ko'rsatilgan oraliqqa kelganda ochiladigan buyurtma qo'ying.\n" +
+        "• TP1 ga yetganda yarmini yoping va stop-loss'ni kirish narxiga o'tkazing.\n" +
+        "• Ishonch 60% dan past bo'lsa — kichik hajm bilan kiring yoki o'tkazib yuboring.\n" +
+        "• Avtomatik signallar (" + C0.pairs.length + " juft, " + C0.tfs.map(function (t) { return C.TF_LABEL[t]; }).join(", ") + ") o'zi keladi.\n\n" +
+        "100% kafolat yo'q. Bir savdoda balansning 1–2% idan ko'p risk qilmang." };
+    }
+  };
+  function linkFor(C0, ex, sym, tf, src) {
+    var map = { spot: "spot", fut: "futures", bybit: "bybit", okxswap: "okx" };
+    if (!C0.app) return null;
+    return C0.app.replace(/#.*$/, "") + "#s=" + sym + "&tf=" + tf + (map[src.id] ? "&src=" + map[src.id] : "");
+  }
+
   return {
     config: config, start: start, requests: requests, consume: consume, result: result, commit: commit, status: status,
     signalPayloads: signalPayloads, eventPayloads: eventPayloads, testPayloads: testPayloads,
-    pairName: pairName, lastClose: lastClose, SOURCES: SOURCES, TIME: TIME, KEYS: ["state", "sent", "open", "last"]
+    pairName: pairName, lastClose: lastClose, SOURCES: SOURCES, EX: EX, TIME: TIME, KEYS: ["state", "sent", "open", "last"],
+    symbolOf: symbolOf, exInfo: exInfo, askJob: askJob, askRequests: askRequests, askConsume: askConsume, askResults: askResults, UI: UI, linkFor: linkFor, ASK_TFS: ASK_TFS
   };
 })();
 
@@ -688,13 +996,14 @@ function gasFetchAll_(urls) {
     try { return { ok: true, status: 200, data: JSON.parse(r.getContentText()) }; } catch (e) { return { ok: false, status: 0 }; }
   });
 }
-function gasTelegram_(C0, payload) {
+function tgCall_(C0, method, payload) {
   if (!C0.token) return { ok: false, description: "BOT_TOKEN kiritilmagan" };
   try {
-    var r = UrlFetchApp.fetch("https://api.telegram.org/bot" + C0.token + "/sendMessage", { method: "post", contentType: "application/json", payload: JSON.stringify(payload), muteHttpExceptions: true });
+    var r = UrlFetchApp.fetch("https://api.telegram.org/bot" + C0.token + "/" + method, { method: "post", contentType: "application/json", payload: JSON.stringify(payload), muteHttpExceptions: true });
     return JSON.parse(r.getContentText());
   } catch (e) { return { ok: false, description: "Telegram'ga ulanib bo'lmadi" }; }
 }
+function gasTelegram_(C0, payload) { return tgCall_(C0, "sendMessage", payload); }
 function run_(now, opts) {
   var env = gasEnv_(), C0 = MTBot.config(env), S = gasLoad_(env);
   var job = MTBot.start(C0, S, now, { persistent: true }, opts);
@@ -721,17 +1030,103 @@ function run_(now, opts) {
 // Har daqiqada trigger chaqiradi
 function tick() { run_(Date.now(), {}); }
 
-// Bir marta qo'lda ishga tushiring: triggerni yaratadi va test xabar yuboradi
+// Bir marta qo'lda ishga tushiring: triggerni yaratadi, tugmalarni ulaydi va test xabar yuboradi
 function setup() {
-  var C0 = MTBot.config(gasEnv_());
+  var env = gasEnv_(), C0 = MTBot.config(env);
   if (!C0.token || !C0.chats.length) throw new Error("Avval Project Settings → Script Properties da BOT_TOKEN va CHAT_ID ni kiriting.");
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "tick") ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger("tick").timeBased().everyMinutes(1).create();
+  var hook = setHook_(C0, env);
   MTBot.testPayloads(C0).forEach(function (p) {
+    if (hook) p.text += "\n\nMenyu uchun /start bosing.";
     var r = gasTelegram_(C0, p);
     if (!r.ok) throw new Error("Telegram xatosi (chat " + p.chat_id + "): " + r.description + ". Botga /start yozganingizni va CHAT_ID to'g'riligini tekshiring.");
   });
   Logger.log("Tayyor! Bot har daqiqada ishlaydi. Telegramda test xabarni tekshiring.");
+  Logger.log(hook ? "Tugmalar ulandi: botga /start yozing." : "Tugmalar (Tahlil, Signal topish) uchun: Deploy → New deployment → Web app qiling, manzilini WEBAPP_URL ga yozing va setup ni qayta ishga tushiring.");
+}
+
+// Telegram tugmalari uchun webhook: Web app manzili kerak
+function setHook_(C0, env) {
+  var url = String(env.WEBAPP_URL || "").trim();
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) { try { url = ScriptApp.getService().getUrl() || ""; } catch (e) { url = ""; } }
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return false;
+  var k = env._hook || Utilities.getUuid().replace(/-/g, "");
+  PropertiesService.getScriptProperties().setProperty("_hook", k);
+  var r = tgCall_(C0, "setWebhook", { url: url + "?k=" + k, allowed_updates: ["message", "callback_query"], drop_pending_updates: true });
+  if (!r.ok) throw new Error("Tugmalarni ulab bo'lmadi: " + r.description);
+  tgCall_(C0, "setMyCommands", { commands: [{ command: "start", description: "Menyu" }] });
+  return true;
+}
+
+// ---------------------------------------------------------------- Telegram tugmalari (webhook)
+function doPost(e) {
+  var env = gasEnv_();
+  if (!e || !e.postData || !env._hook || !e.parameter || e.parameter.k !== env._hook) return;  // begona so'rov
+  var u; try { u = JSON.parse(e.postData.contents); } catch (x) { return; }
+  var cache = CacheService.getScriptCache();
+  if (u.update_id) { if (cache.get("u" + u.update_id)) return; cache.put("u" + u.update_id, "1", 21600); }  // takrorlanmasin
+  try { botHandle_(MTBot.config(env), env, u, cache); } catch (err) { console.error(err && err.stack || err); }
+  // hech narsa qaytarmaymiz — Telegram 200 javob oladi
+}
+function allowed_(env, from) {
+  var list = String(env.ALLOWED_USERS || "").split(/[,\s]+/).filter(Boolean);
+  return !list.length || (from && list.indexOf(String(from.id)) >= 0);
+}
+function send_(C0, chat, m) { return tgCall_(C0, "sendMessage", Object.assign({ chat_id: chat, parse_mode: "HTML", disable_web_page_preview: true }, m)); }
+function edit_(C0, chat, id, m) {
+  var r = tgCall_(C0, "editMessageText", Object.assign({ chat_id: chat, message_id: id, parse_mode: "HTML", disable_web_page_preview: true }, m));
+  if (!r.ok && !/not modified/.test(r.description || "")) r = send_(C0, chat, m);
+  return r;
+}
+function botHandle_(C0, env, u, cache) {
+  var UI = MTBot.UI;
+  if (u.callback_query) {
+    var q = u.callback_query, chat = q.message && q.message.chat.id, mid = q.message && q.message.message_id, d = String(q.data || "").split("|");
+    if (!chat) return;
+    if (!allowed_(env, q.from)) { tgCall_(C0, "answerCallbackQuery", { callback_query_id: q.id, text: "Ruxsat yo'q" }); return; }
+    var busy = d[0] === "T" || d[0] === "X";
+    tgCall_(C0, "answerCallbackQuery", { callback_query_id: q.id, text: busy ? "Tahlil qilinmoqda…" : "" });
+    if (d[0] === "A" && !d[1]) return edit_(C0, chat, mid, UI.pickExchange("A"));
+    if (d[0] === "S" && !d[1]) return edit_(C0, chat, mid, UI.pickExchange("S"));
+    if (d[0] === "A" || d[0] === "S") return edit_(C0, chat, mid, UI.pickMarket(d[0], d[1]));
+    if (d[0] === "M") return edit_(C0, chat, mid, d[1] === "S" ? UI.pickTf(d[2], null, "S") : UI.pickPair(d[2]));
+    if (d[0] === "O") { cache.put("ex" + chat, d[1], 3600); return edit_(C0, chat, mid, UI.askType(d[1])); }
+    if (d[0] === "P") return edit_(C0, chat, mid, UI.pickTf(d[1], d[2], "A"));
+    if (d[0] === "T") { edit_(C0, chat, mid, UI.wait(MTBot.pairName(d[2]) + " tahlil qilinmoqda")); return edit_(C0, chat, mid, analyzeMsg_(C0, d[1], [d[2]], d[3])); }
+    if (d[0] === "X") { edit_(C0, chat, mid, UI.wait(C0.pairs.length + " ta juft tekshirilmoqda")); return edit_(C0, chat, mid, scanMsg_(C0, d[1], d[2])); }
+    return;
+  }
+  var m = u.message;
+  if (!m || !m.text || !m.chat) return;
+  var c = m.chat.id, t = String(m.text).trim(), M = UI.MENU;
+  if (!allowed_(env, m.from)) return send_(C0, c, { text: "Bu bot shaxsiy." });
+  if (/^\/(start|menu|help)/.test(t)) return send_(C0, c, UI.welcome());
+  if (t === M.analyze) return send_(C0, c, UI.pickExchange("A"));
+  if (t === M.scan) return send_(C0, c, UI.pickExchange("S"));
+  if (t === M.open) return send_(C0, c, UI.open(C0, gasLoad_(env)));
+  if (t === M.help) return send_(C0, c, UI.help(C0));
+  var sym = MTBot.symbolOf(t);
+  if (sym) return send_(C0, c, UI.pickTf(cache.get("ex" + c) || "bn.f", sym, "A"));
+  return send_(C0, c, UI.welcome());
+}
+function askRun_(ex, syms, tf) {
+  var job = MTBot.askJob(ex, syms, tf, Date.now()), reqs = MTBot.askRequests(job);
+  for (var round = 0; reqs.length && round < 4; round++) {
+    MTBot.askConsume(job, reqs, gasFetchAll_(reqs.map(function (r) { return r.url; })));
+    reqs = MTBot.askRequests(job);
+  }
+  return job;
+}
+function analyzeMsg_(C0, ex, syms, tf) {
+  var job = askRun_(ex, syms, tf), res = MTBot.askResults(job, C0);
+  if (!res.length) return MTBot.UI.notFound(job.ex, syms[0]);
+  var r = res[0];
+  return MTBot.UI.analysis(C0, job.ex, tf, r, MTBot.linkFor(C0, job.ex, r.sym, tf, r.src));
+}
+function scanMsg_(C0, ex, tf) {
+  var job = askRun_(ex, C0.pairs, tf);
+  return MTBot.UI.scan(C0, job.ex, tf, MTBot.askResults(job, C0));
 }
 
 // Botni to'xtatish
