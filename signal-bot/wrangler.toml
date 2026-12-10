@@ -1,0 +1,18 @@
+# Cloudflare CLI orqali joylash uchun (ixtiyoriy): npx wrangler deploy
+# Workers Paid tarifi kerak (bepul tarifdagi 10 ms hisoblash vaqti yetmaydi). Qo'llanma: README.md
+name = "mistertred-bot"
+main = "cloudflare-worker.js"
+compatibility_date = "2024-11-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# KV: npx wrangler kv namespace create MT  →  chiqqan id ni shu yerga yozing
+[[kv_namespaces]]
+binding = "MT"
+id = "BU_YERGA_KV_ID"
+
+# Token: npx wrangler secret put BOT_TOKEN
+[vars]
+CHAT_ID = ""
+TFS = "15m,1h"

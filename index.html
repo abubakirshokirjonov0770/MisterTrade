@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MisterTred</title>
-<meta name="description" content="Kripto juftlar tahlili: BUY / SELL / KUTING, barcha taymfreymlar, skaner va signallar.">
-<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Kripto signallari: BUY / SELL / KUTING, kirish, stop-loss va take-profit.">
+<meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0E13" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,262 +15,260 @@
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-title" content="MisterTred">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAJaUlEQVR42u1Za4xdVRVea+29zz33Ne92xkKL7ZS2oSRQHqViCtFCsQZQ3iYQAmIqookPkEf4gRpFDIQEwSAKImogFmlA3hEQWxDLQwppadEC7ZR22nndue97ztl7LX/MTNuZufPSKZ3G2Vl/7rkn+6xv77W+9cKaY06Ew3kRHOZrGsA0gGkA0wCmAfxPSw99IDLVVUYcDQAZg6QADikMIhABFsChugsz22g0AOKcMB/aI5ZSCEahp6uYg4xlQiICwjAM+yenvePkhcdF73eEm9rR14M1luGKVXViPKTnD/EvHGPmz5DQDTH3qopNJRZCAERAlEIgkQPCYQDGw0KHUHsnYp04BkRwLIGV0KKiwwEAAljBpKfq4hI6UEi1cT2nnpKe68jDqC6JU6WgQai7aaVeMAMqFhSBADBj0is8/FbpsY2YigHLVI3ECMCCMUMzUyAACvsfEoJWqiU9ekyaMk4sApEbxPRywMOJ+QAeNBrdx+NDCB0BYATOQRyQ6pnOsFRCG1J0kBIiRBAnwAxGDeEf9ExVAEhKeR4aD1gQgZk5GjWVYBuxPVi2zqUwvnx+7OQ52XvW7efHPgCKq+aRws4FAXowBZwYEaxQY9Isap7EXPETBEAIGsGxVCIg7JfJrwcO0mKRQiC5QEIHAFIIQBMoQl8f+E6/KOxPp1nGvCv9yWiPCc9bepRUItPahDHtnz4fPe068nZbJ2jq4yVMGEzHIHRSsegpUITpGBjq8w3E6rXWJEdihcNOTaHkKokLlqRXnyrFEByLZYxpMMRdxZ7rn5B8AJrAuvjKRXrBTKhY76TZrj1nd2ZUwgte2Bpt3SuetpEoVQXDJN9Ar+U4oUEc8iH0tZQiyQegERClGPZFXPS0SAUAQFHpqc0gm8Ry0y8uqqzbVvzTxpLxBBGMUpFrrFHZIvseDsGgJ4khwQnECO9f0PLbPdl/5CtJhYN4T6Tfa/vIfp8HH6AOJj0AAMuYjFEyhsnYymWNM1IUN3h8q3/WCekv/2j7tvYwZgZh0FWipYzMgzgiH7MAAVzclH4hU4yyjET9+8iojQKR/eL6X8vd94p0FiKiBS36rq/PEgHyacO7hULJKRyLRpEUaUNaD5KYgYAT5xxbc81paIG8YS9orbQmrTOWLdKwHQxSdb6uso8xdmM7dZUCMk++lt/RETqWqOTufDyzvYPjcTPkNIYBQERCJOoXJCRCrZBI1SdVc7r/p1L9fx0oSAqBkJBw/79ISASA1TsdgzcBJCI0NX5XGVYuqXnz3gUpX724sRBE8s8PKum0cTyWE7O1gxItBLEiecu9ZVesqHIY9eQwjKEi9FSfSgKgEUCwPxN2FqIIhByLAKBCCQNhV7Uq4SjkMARRICIAiiBiyGfc1Wc33vvdI9v2RJf8pG3zjsrqVQ0d3WUAcG6svhAg4mDfVHVxs7iFC6E+og7TfvzzCzEVczszdkcPaAUiCJBz7FgqggKQd+wsdwPEiQyC4Kil7b5kE8AoLAWMAPd868hvXtr84vrsFbe3tWdsKk53PdGV9KnqFerRsxcph/HLTk5edLwUQrBOWGpvOAM9ZT/sztz0pAgjoBU5vyk91zcCYBC/1Jie65sY4dquQkdkDeB4Eh+jMFNwRzSaB6+bvWJ57d1/2HvjA+0MUJtU1kkqTiM1q/SYBIkxLcVQCgGo/pYBGAUKwRAGHILM8vSvjm6p04pB8pavbKlVUEtGxXDvT3d2NWjFMEKnT/rvQCno7rWnHpN85OY5c1q8a27dce9T3TVJRQTWCQCM0mobRxyoSuECBzgAlpw4sQxgEHOWQ+EZA7XhwHdogPVxP7cqJIUWoCfrrljZcP+1s7tydsW1H7y0sVBfo1nG1SKchEBGCD6hQegr/jQCAGois8/0Ebm3DIToaQEBFjQkhihXCfJhFMltV8264cqWv7+Zu/xnOz/cEzbUauvGm3CP7wb6BQEHfg6EM4XYa3lHELX6JhTxEBlBEIrW7QgjTyGIYNyrvPxv+1G3lCP/tNbY0qOyP/+bF9eZjwt1zj5wy9yzz6x/8NHOb/9yd2ilPq3Gr/24AGBMo28gZBHpax+gIYwbQBAADZC1fO7mj2u18jU+vfjIG7d2PN5Z+FRab+kJAKAc45iHBOK2ddpM2VvcgorkX3v3FuWERcmHbzt64Tz/ujt23rm2KxWnRIwmpP1Y8wEBQAzf2aXnNUkppIYEetq25TDhRZvauRSiJhbxCPPsdhUsRlIscf0s/b1zZ1yyrO6tLaWnXs+/tqXY1hk5K8ZXsaShIHK7entDuuishoeunx0E7uzvf/D0hlxdjRYR62TsGmcwKQ9Np0nrIfMBiRx6mnOV1JVLdWtj9pbnMelJaFErpRAESgGXA26o0eedmLjzvOb0IpPP2Hc/Co9v9ZKNptJrX32v+Mwb+XWbg/d3R4WSMxpvvLDhh6ub39lSufz23ZvaKo014zT6/24+QChs2UYsLCJsI3KkDESRzeZZABbPiV22ovGKM+qbm/WbW4uP3N2x5pXsnoyd1aCXLUqsOjl9xpLUilNqwMGW7cHa9dn5R3iXnNv4xz93fePuXcVQ6hMqDKIJNGYmOB/oIz4UZmAmAAKuBK5SsumUOmdpavWqxi+ekrZWHns1+5vnM69sKpYqnIhTysfOnF2zvnfNut76tD5unn/mktSqk9I3XzoDCH5wz8c/fqTD9zDpYRhaHG8nqsp8YFwVGWrEbDlx9fJgdlP3d9YevbDm4uW1V51VP/fT/kfbK/c/l1mzvnfbroAIU3HSCh2LCCACIQJA5KQcsLMSi9GxR/lG44atpXSCCEfKzSdSiowOgAgQsRJxOWdTC5tOX1Z/+ZzwgtPqlcJnNuTue7bnr+8U8kXn+xT3CEAcVy93+vZxLKWARSAdJ+bJ6a2MBkAESgE7K7NnmguW133t87WLW/32DD/0l8zvX8q811ZBwFSCzMCRjzPqAcIkTuFGiwNG42fmJb66suErp9fFk/Ty28VL79j97OvZTNbFfKpPKQB0LBNibpZJnoBWB6AIs0V7/mdrH711XmZP+Ovnen73YubtbWVmSSVUQ51m7rOWQz9Urm5CiBBZmVmnP3dc6pk38nu7IuNhMk4IyDy1RuEj+gACWJZimRM++R4xC0/JGf6I8wER0AobasgxWAf7O/SHfA4yofmAAJCaMtZyiOcDB6nnDYf5mgYwDWAawDSAaQD/3wD+Ax0kwJSMxundAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAABmJLR0QA/wD/AP+gvaeTAAAFIUlEQVRogdXaX0xTVwDH8e9trwqCgmERGRCXGf8sMUhMZG4Dp1MkqHOZJIIOMzbdH+eGe9nLHva4tyXLMhWIBjPRISwKAxxmwBaFsA2TBfcAOiBZFCkEmcQARmnPHlqkPT33tsWu9p6n3tPTnM9pzzm/0/Zqu74SmgBAoAHguXz8QKqfuZQfGNeDVwOvS7N6X4NJvc3SegQ2S+sBm6X1msBmaT1gs7Se2UVsTb3mWcSW1ftOIQvqEUY5YBG9hjIHrKNX5YCl9H45YDW9ehFbSI//Yc5aek06zFlOD+gR1i/QeTOXdavRddRlpqXdTtxCdDvj9zlVRf+AwagKvhSRfO8/LOLFdQZ04+J08dkXTE346VFOof9NHxtDVkbIesBuY9smhd4nByI07+daYmIUeh7nQGT0U1P8cX2OAxhyqLd7PWJ6d/3pWu6Nk7HGaxHPtATi44iNUQ/AOa226ZHUa4KHj6hporZR0T5vCwU7TT8F1Wy3Rcl+vyGTPTtM9Sj0qkX8NPSrV/BOEZrpGjdaq7anrk9dxuES41zzLqrZrs6BiOkTEyg9xMJYmXprMCi9Ogcipo+NofQQSxJlat8AV9vlSqO1qj+hfnEcW7JIiOevm3T3hKCfp/Pxu6SlyNAhB2UnyVhr8AmY50Co+mcS+fw9khIBtm7kcjvnm4LSaxoH97PyeRl5b5xj5UxO+umNhuGdA6HqY+bz6QGP3l3ysrFBdRO4zPTA3t2s9zsUPXjA8QrG/vVSBtLP5kCoek3jcCHpy+QucrMpmgkjI33eZrbmyC+cdlJ+ituDxnqDnVSf26otzCNzjbqb3GyAmgaESp+VyR6/uBWCs9Xc+NtL75Lb4H0Q8s6BOeg3rSff7y2UxrB3l0L/wgpK9ikCq66B37t8WKN35TZ3Rw1yIFT96uW8/YaZ3jOGHApfR9Nm9anJfFCCbpdbXung5zaZNdBPb+9sm94eBvpVO6lyEZvoly7hk7cUqdn/DyuWy5XbcgBq6gGSEjn6viKw/uzm/A/qJC0r46WNpKZx5zadnSDUzfTg9bHzOVrMojgZ0X6NyloK8tmxWT2GxmaOHCQxQX62b4DTVQiXenU6p+loV9RLNj1IvV3jo32k+W07NwY4cwHgwiXm2cn1WxvbcsjKZPEiud4dWI8eqvUBvid62WzB6DVBUT4Zq2TE6Bgnqph2eiZ6TQM//SK3AYV+fJxjFUxOPKmeoHJA8OoGtr8iI6Ye8HUl9yd89vsLl2i5qhiD9MJvyxm7Gwa95j7MmetXPceB3TLC5aLie4ZGFGlVU09zm6He6eRkJYOD4dEHygFBchKlxYq9r7qR672GWXuxidYrCr0QfHeOnt6w6U1zQBC7gNJi4hfKjqtdtHYEODnX1NHcKr/wYgNd18KpN84Bgd3Gkf2kJsuInj7OXAzqd8y6JjTY/hqahhBcbqGlNcx6gxxwn3byWbtS1g+PcrwK13RgvfuyrpHfukhLYfAODkf49aocEADPLiX3ZVk/OcU3p5maDFbvGbODYUcg5Vz1fjkw02t6snzkcrk4cZbhkdD06j8fwqf3zQGvXm87EDOX7nKunp6bUaf3ygHfXodG+LHVMwYhaGzj185o1CPQ/Xt1P1HfQlc36SncGsIxHKV6QDf59j00os7a6NHL90oYKaNW7/M3qxX1s/fMWVRvmANW0RvmgFX0mjDIAavo1ffMWUivuGfOWvpgcyBq9UHlQDTrA+dAlOsD5ED0681ywBJ6TfAfUXE7CrL/qZ4AAAAASUVORK5CYII=">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-/* Maket: iPhone ilovasi uslubi — tizim shrifti (SF), shaffof yuqori va pastki panel, guruhlangan kartalar. */
+/* MisterTred — professional savdo terminali uslubi. Asosiy rejim qorong'i, yorug' rejim ham bor. */
 :root {
-  --bg: #F2F2F7; --surface: #FFFFFF; --surface-2: #F2F2F7; --ink: #000000; --muted: #6E6E73; --line: rgba(60,60,67,.14);
-  --accent: #0A84FF; --accent-ink: #FFFFFF; --buy: #1F9D55; --sell: #E5484D; --wait: #C47F00;
-  --buy-soft: rgba(52,199,89,.14); --sell-soft: rgba(255,59,48,.12); --wait-soft: rgba(255,159,10,.15); --chart-grid: rgba(60,60,67,.09);
-  --bar: rgba(249,249,251,.82);
-  --f-display: -apple-system, "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
+  --bg: #0B0E13; --surface: #141922; --surface-2: #1C2330; --surface-3: #252E3D; --ink: #E9EEF5; --muted: #8592A6; --line: rgba(255,255,255,.07);
+  --accent: #4C8DFF; --accent-ink: #FFFFFF; --buy: #1FC77E; --sell: #F2495C; --wait: #F3A93C;
+  --buy-soft: rgba(31,199,126,.12); --sell-soft: rgba(242,73,92,.12); --wait-soft: rgba(243,169,60,.12); --chart-grid: rgba(255,255,255,.045);
+  --bar: rgba(11,14,19,.82);
+  --f-display: "SF Pro Display", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
   --f-body: -apple-system, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
   --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --r: 16px; --tabbar-h: 54px; --top-h: 52px;
-  color-scheme: light;
+  --r: 18px; --tabbar-h: 58px; --top-h: 54px;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #000000; --surface: #1C1C1E; --surface-2: #2C2C2E; --ink: #FFFFFF; --muted: #98989F; --line: rgba(84,84,88,.55);
-  --accent: #0A84FF; --accent-ink: #FFFFFF; --buy: #30D158; --sell: #FF453A; --wait: #FFB340;
-  --buy-soft: rgba(48,209,88,.16); --sell-soft: rgba(255,69,58,.16); --wait-soft: rgba(255,179,64,.16); --chart-grid: rgba(255,255,255,.07);
-  --bar: rgba(22,22,24,.8); color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #000000; --surface: #1C1C1E; --surface-2: #2C2C2E; --ink: #FFFFFF; --muted: #98989F; --line: rgba(84,84,88,.55);
-  --accent: #0A84FF; --accent-ink: #FFFFFF; --buy: #30D158; --sell: #FF453A; --wait: #FFB340;
-  --buy-soft: rgba(48,209,88,.16); --sell-soft: rgba(255,69,58,.16); --wait-soft: rgba(255,179,64,.16); --chart-grid: rgba(255,255,255,.07);
-  --bar: rgba(22,22,24,.8); color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #F3F5F8; --surface: #FFFFFF; --surface-2: #F0F2F6; --surface-3: #E5E9EF; --ink: #0E1420; --muted: #6A7486; --line: rgba(14,20,32,.08);
+  --accent: #2F6FEB; --buy: #0FA968; --sell: #E23B50; --wait: #C77D10;
+  --buy-soft: rgba(15,169,104,.1); --sell-soft: rgba(226,59,80,.09); --wait-soft: rgba(199,125,16,.11); --chart-grid: rgba(14,20,32,.05);
+  --bar: rgba(243,245,248,.85); color-scheme: light; } }
+:root[data-theme="light"] {
+  --bg: #F3F5F8; --surface: #FFFFFF; --surface-2: #F0F2F6; --surface-3: #E5E9EF; --ink: #0E1420; --muted: #6A7486; --line: rgba(14,20,32,.08);
+  --accent: #2F6FEB; --buy: #0FA968; --sell: #E23B50; --wait: #C77D10;
+  --buy-soft: rgba(15,169,104,.1); --sell-soft: rgba(226,59,80,.09); --wait-soft: rgba(199,125,16,.11); --chart-grid: rgba(14,20,32,.05);
+  --bar: rgba(243,245,248,.85); color-scheme: light; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; }
 html { background: var(--bg); }
-body { background: var(--bg); color: var(--ink); font: 16px/1.4 var(--f-body); letter-spacing: -.01em; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
-/* Ilova hissi: tugma va sarlavhalarni tasodifan belgilab qo'ymaslik, ikki marta bosib kattalashtirish yo'q */
-button, summary, .tabbar, .top, .chip, .seg, .pill, .eyebrow, .group-title, .switch span { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.4 var(--f-body); letter-spacing: -.005em; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
+button, summary, .tabbar, .top, .chip, .seg, .pill, .eyebrow, .switch span { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 button, a, summary, input, select, label { touch-action: manipulation; }
 [hidden] { display: none !important; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.num, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.num { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.mono { font-family: var(--f-mono); letter-spacing: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.up { color: var(--buy); } .dn { color: var(--sell); }
 
-.top { position: sticky; top: 0; z-index: 5; background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+/* Yuqori panel */
+.top { position: sticky; top: 0; z-index: 5; background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
 .top-in { max-width: 560px; margin: 0 auto; height: var(--top-h); padding: 0 16px; display: flex; align-items: center; gap: 10px; }
-.brand { font-family: var(--f-display); font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
-.brand b { color: var(--accent); font-weight: 700; }
-.src { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-.dot.is-ok { background: var(--buy); } .dot.is-bad { background: var(--sell); }
+.brand { display: flex; align-items: center; gap: 9px; font-family: var(--f-display); font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), #7B5CFF); display: grid; place-items: center; }
+.logo svg { width: 16px; height: 16px; }
+.src { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); padding: 5px 10px; border-radius: 999px; background: var(--surface); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+.dot.is-ok { background: var(--buy); box-shadow: 0 0 0 3px var(--buy-soft); } .dot.is-bad { background: var(--sell); }
 
-main { max-width: 560px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-block: 12px calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+main { max-width: 560px; margin: 0 auto; padding-inline: max(14px, env(safe-area-inset-left, 0px)); padding-block: 12px calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 section.tab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; animation: fade .18s ease-out; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
-.h2 { font-family: var(--f-display); font-weight: 700; font-size: 30px; letter-spacing: -.025em; margin: 6px 0 -2px; }
-.eyebrow { font-size: 12px; letter-spacing: .02em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-.group-title { font-size: 13px; text-transform: uppercase; letter-spacing: .02em; color: var(--muted); padding: 6px 16px 0; margin-bottom: -6px; }
-.muted { color: var(--muted); }
-.small { font-size: 14px; }
-.disclaimer { margin: 0; padding: 0 16px; font-size: 12px; color: var(--muted); text-align: center; }
+.h2 { font-family: var(--f-display); font-weight: 700; font-size: 28px; letter-spacing: -.025em; margin: 4px 2px 0; }
+.eyebrow { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.group-title { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 8px 4px 0; margin-bottom: -4px; }
+.disclaimer { margin: 0; padding: 4px 16px 0; font-size: 12px; color: var(--muted); text-align: center; }
+.note { font-size: 13px; color: var(--muted); }
 
-.card { background: var(--surface); border-radius: var(--r); padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.card-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card-h b { font-size: 15px; font-weight: 650; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
 .actions .btn { width: 100%; padding: 0 8px; }
+
+/* Qidiruv */
 .search { display: flex; gap: 8px; }
-.search input { flex: 1 1 0; width: 0; min-width: 0; height: 44px; border-radius: 12px; border: 0; background: var(--surface); padding: 0 14px; font-size: 17px; text-transform: uppercase; }
-.card .search input { background: var(--surface-2); }
-.search input::placeholder { text-transform: none; color: var(--muted); }
-.btn { height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 16px; transition: transform .08s, opacity .15s; }
+.search input { flex: 1 1 0; width: 0; min-width: 0; height: 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); padding: 0 14px 0 40px; font-size: 16px; font-weight: 600; text-transform: uppercase;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238592A6' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 13px 50%; }
+.card .search input { background-color: var(--surface-2); }
+.search input:focus { border-color: var(--accent); }
+.search input::placeholder { text-transform: none; color: var(--muted); font-weight: 400; }
+.btn { height: 46px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 15px; transition: transform .08s, opacity .15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 .btn:active { transform: scale(.97); opacity: .85; }
-.btn.ghost { background: var(--surface); color: var(--accent); }
-.card .btn.ghost { background: var(--surface-2); }
-.btn.sm { height: 36px; padding: 0 14px; border-radius: 10px; font-size: 15px; }
+.btn.ghost { background: var(--surface-2); color: var(--ink); }
+.btn.sm { height: 38px; padding: 0 14px; border-radius: 11px; font-size: 14px; }
+.btn.danger { color: var(--sell); }
 .btn:disabled { opacity: .45; }
-.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 2px; }
 .chips::-webkit-scrollbar { display: none; }
-.chip { flex: none; height: 32px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--surface); font-size: 15px; font-weight: 500; }
+.chip { flex: none; height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; color: var(--muted); }
 .chip:active { opacity: .7; }
-.chip[aria-pressed="true"] { background: var(--accent); color: #fff; }
-.seg { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); background: rgba(118,118,128,.12); border-radius: 9px; padding: 2px; gap: 0; }
-.seg button { height: 30px; border: 0; border-radius: 7px; background: transparent; font: 600 13px var(--f-body); color: var(--ink); padding: 0; opacity: .75; }
-.seg button[aria-pressed="true"] { background: var(--surface); opacity: 1; box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.04); }
-:root[data-theme="dark"] .seg button[aria-pressed="true"] { background: #636366; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { background: #636366; } }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.seg { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+.seg button { height: 30px; border: 0; border-radius: 9px; background: transparent; font: 650 12px var(--f-body); color: var(--muted); padding: 0; }
+.seg button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); }
 
-/* Xulosa kartasi */
-.verdict { padding: 0; overflow: hidden; gap: 0; }
-.v-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 16px 16px 0; }
-.v-sym { font-family: var(--f-display); font-weight: 700; font-size: 22px; letter-spacing: -.02em; }
-.v-price { font: 600 20px var(--f-mono); font-variant-numeric: tabular-nums; }
-.v-head .small { font-size: 13px; }
-.v-band { margin: 12px 12px 0; border-radius: 12px; padding: 14px; display: grid; gap: 4px; }
-.v-band.buy { background: var(--buy-soft); } .v-band.sell { background: var(--sell-soft); } .v-band.wait { background: var(--wait-soft); } .v-band.flat { background: var(--surface-2); }
-.v-word { font-family: var(--f-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; }
+/* Asosiy signal kartasi */
+.hero { padding: 0; gap: 0; overflow: hidden; position: relative; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 140px; pointer-events: none; opacity: .9; }
+.hero.buy::before { background: linear-gradient(180deg, var(--buy-soft), transparent); }
+.hero.sell::before { background: linear-gradient(180deg, var(--sell-soft), transparent); }
+.hero.wait::before { background: linear-gradient(180deg, var(--wait-soft), transparent); }
+.h-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 16px 0; }
+.h-sym { font-family: var(--f-display); font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
+.h-sym span { color: var(--muted); font-weight: 500; }
+.h-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.h-px { text-align: right; }
+.v-price { font-family: var(--f-display); font-weight: 650; font-size: 20px; letter-spacing: -.02em; }
+.chg { font-size: 13px; font-weight: 600; }
+.h-main { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 14px 16px 0; }
+.v-word { font-family: var(--f-display); font-weight: 800; font-size: 44px; line-height: .95; letter-spacing: -.035em; }
 .buy .v-word { color: var(--buy); } .sell .v-word { color: var(--sell); } .wait .v-word { color: var(--wait); } .flat .v-word { color: var(--muted); }
-.v-sub { font-size: 15px; }
-.levels3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 12px 0; }
-.lv { background: var(--surface-2); border-radius: 12px; padding: 9px 10px; min-width: 0; }
-.lv .eyebrow { font-size: 11px; }
-.lv .num { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
-.lv .pct { font-size: 12px; color: var(--muted); font-family: var(--f-mono); }
-.lv.sl .num { color: var(--sell); } .lv.tp .num { color: var(--buy); }
-.v-foot { padding: 12px 16px 16px; display: grid; gap: 8px; }
-.v-foot:empty { padding: 0 0 12px; }
+.v-sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.conf { text-align: right; flex: none; }
+.conf-n { font-family: var(--f-display); font-weight: 700; font-size: 26px; letter-spacing: -.02em; line-height: 1; }
+.conf .small { color: var(--muted); }
+.confbar { margin: 12px 16px 0; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; position: relative; }
+.confbar i { display: block; height: 100%; border-radius: 3px; background: var(--muted); }
+.confbar i.buy { background: var(--buy); } .confbar i.sell { background: var(--sell); } .confbar i.wait { background: var(--wait); }
+.lv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px 12px 0; }
+.lv { background: var(--surface-2); border-radius: 13px; padding: 10px 12px; min-width: 0; display: grid; gap: 2px; }
+.lv span { font-size: 12px; color: var(--muted); font-weight: 500; }
+.lv b { font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
+.lv em { font-style: normal; font-size: 12px; color: var(--muted); }
+.lv.sl b { color: var(--sell); } .lv.tp b { color: var(--buy); }
+.trig { display: grid; gap: 8px; padding: 14px 12px 0; }
+.trig div { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface-2); border-radius: 13px; padding: 11px 12px; font-size: 14px; }
+.trig b { font-weight: 650; }
+.calc { margin: 12px 16px 0; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.calc b { color: var(--ink); font-weight: 600; }
+.h-act { padding: 14px 12px 12px; display: flex; gap: 8px; }
+.h-act .btn { flex: 1 1 0; min-width: 0; padding: 0 10px; }
+.h-act .btn.share { flex: none; width: 46px; padding: 0; }
 .strength { display: inline-flex; gap: 3px; vertical-align: middle; }
-.strength i { width: 10px; height: 10px; border-radius: 3px; background: var(--line); display: block; }
-.strength i.on { background: var(--accent); }
-.calc { font-size: 13px; color: var(--muted); border-top: .5px solid var(--line); padding-top: 10px; }
-.calc b { color: var(--ink); font-family: var(--f-mono); font-weight: 600; }
+.strength i { width: 14px; height: 5px; border-radius: 3px; background: var(--surface-3); display: block; }
+.strength i.on { background: currentColor; }
 
+/* Sabablar */
+.list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14px; align-items: start; }
+.ic { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.ic.ok { background: var(--buy-soft); color: var(--buy); } .ic.no { background: var(--sell-soft); color: var(--sell); } .ic.na { background: var(--surface-2); color: var(--muted); }
+
+/* Grafik */
 canvas.chart { width: 100%; height: 260px; display: block; touch-action: pan-y; }
-.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-.legend span::before { content: ""; display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; background: var(--c); }
-
-/* Ochiladigan ro'yxat (iOS sozlamalar uslubi) */
-.card.group { padding: 0; gap: 0; overflow: hidden; }
-.fold + .fold { border-top: .5px solid var(--line); margin-left: 16px; }
-.fold + .fold > summary { padding-left: 0; }
-.fold > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; font-size: 16px; cursor: pointer; }
-.fold > summary::-webkit-details-marker { display: none; }
-.fold > summary > span:first-child { flex: 1; min-width: 0; }
-.fold-v { color: var(--muted); font-size: 15px; font-family: var(--f-mono); }
-.fold > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); opacity: .6; transition: transform .2s; margin-left: 2px; }
-.fold[open] > summary::after { transform: rotate(45deg); }
-.fold > summary:active { background: var(--surface-2); }
-.fold-b { display: grid; gap: 10px; padding: 0 16px 14px; }
-.fold + .fold .fold-b { padding-left: 0; }
-
-.pbar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; font: 600 13px var(--f-mono); }
-.pbar .u { background: var(--buy); color: #fff; display: flex; align-items: center; padding-left: 8px; }
-.pbar .d { background: var(--sell); color: #fff; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; flex: 1; }
-.note { font-size: 13px; color: var(--muted); }
-
-.trend-row { display: grid; grid-template-columns: 44px 1fr 74px; align-items: center; gap: 10px; font-size: 14px; }
-.meter { position: relative; height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
-.meter::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--muted); opacity: .45; }
-.meter i { position: absolute; top: 0; bottom: 0; display: block; border-radius: 4px; }
-.tag { font-size: 12px; font-weight: 600; text-align: right; }
-.tag.up { color: var(--buy); } .tag.dn { color: var(--sell); } .tag.fl { color: var(--muted); }
-
-.list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
-.list li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; font-size: 14px; }
-.ok-i { color: var(--buy); font-weight: 700; } .no-i { color: var(--sell); font-weight: 700; } .na-i { color: var(--muted); }
-.kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.kv div { background: var(--surface-2); border-radius: 12px; padding: 9px 11px; }
-.kv div div { padding: 0; background: none; }
-.kv .num { font-size: 17px; font-weight: 600; }
-.pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-.pill.buy { background: var(--buy-soft); color: var(--buy); } .pill.sell { background: var(--sell-soft); color: var(--sell); }
-.pill.wait { background: var(--wait-soft); color: var(--wait); } .pill.flat { background: var(--surface-2); color: var(--muted); }
-
-.srow { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-items: center; padding: 11px 0; border-top: .5px solid var(--line); background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; width: 100%; font-size: 16px; }
-.srow:first-child, .eyebrow + .srow { border-top: 0; }
-button.srow:active { opacity: .6; }
-.srow .sym { font-weight: 600; }
-.srow .meta { grid-column: 1 / -1; font-size: 12px; color: var(--muted); font-family: var(--f-mono); }
-.progress { height: 4px; background: var(--surface); border-radius: 2px; overflow: hidden; }
-.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
-.empty { text-align: center; color: var(--muted); padding: 16px 8px; font-size: 15px; }
-.err { background: var(--sell-soft); color: var(--sell); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
-.warnbox { background: var(--wait-soft); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
-.field { display: grid; gap: 4px; }
-.field label { font-size: 13px; color: var(--muted); }
-.field input, .field select { width: 100%; min-width: 0; height: 44px; border-radius: 10px; border: 0; background: var(--surface-2); padding: 0 12px; font-size: 17px; -webkit-appearance: none; appearance: none; }
-.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-/* iOS kalit (toggle) */
-.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; min-height: 36px; }
-.switch input { flex: none; -webkit-appearance: none; appearance: none; width: 51px; height: 31px; margin: 0; border-radius: 999px; background: rgba(120,120,128,.24); position: relative; transition: background .2s; cursor: pointer; }
-.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15), 0 1px 1px rgba(0,0,0,.16); transition: transform .2s; }
-.switch input:checked { background: #34C759; }
-.switch input:checked::after { transform: translateX(20px); }
-.switch input:disabled { opacity: .4; }
-details.more > summary { color: var(--accent); cursor: pointer; list-style: none; }
-details.more > summary::-webkit-details-marker { display: none; }
-ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
-.skeleton { height: 120px; border-radius: var(--r); background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%); background-size: 200% 100%; animation: sk 1.2s infinite linear; }
-@keyframes sk { to { background-position: -200% 0; } }
-
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: .5px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
-.tabbar-in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--tabbar-h); }
-.tabbar button { border: 0; background: none; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 10px; font-weight: 500; color: var(--muted); padding-top: 4px; }
-.tabbar button svg { width: 26px; height: 26px; }
-.tabbar button[aria-selected="true"] { color: var(--accent); }
-
-.mtf-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 9px 0; border-top: .5px solid var(--line); background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; width: 100%; }
-.eyebrow + .mtf-row { border-top: 0; }
-.mtf-row:active { opacity: .6; }
-.mtf-row[aria-current="true"] .mono { color: var(--accent); font-weight: 700; }
-.mtf-row .meta { grid-column: 2 / -1; font-size: 12px; color: var(--muted); font-family: var(--f-mono); }
-.consensus { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface-2); border-radius: 12px; padding: 9px 12px; font-size: 15px; }
-.consensus .pill { white-space: normal; height: auto; min-height: 24px; padding: 4px 10px; text-align: right; line-height: 1.25; }
-svg.equity { width: 100%; height: 70px; display: block; }
-.tg-post { display: grid; gap: 6px; padding: 12px 0; border-top: .5px solid var(--line); }
-.tg-post:first-of-type { border-top: 0; padding-top: 0; }
-.tg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.tg-text { font-size: 13px; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 4.3em; overflow: hidden; }
-.tg-text.open { max-height: none; }
-.tg-chan { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-top: .5px solid var(--line); font-size: 15px; }
-.tg-chan:first-child { border-top: 0; }
-.tg-chan a { text-decoration: none; }
-.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 8px); transform: translateX(-50%); z-index: 20; width: min(528px, calc(100% - 24px)); background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(24px); backdrop-filter: saturate(180%) blur(24px); color: var(--ink); border-radius: 18px; padding: 13px 16px; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.18); border: .5px solid var(--line); text-align: left; animation: drop .25s ease-out; }
-@keyframes drop { from { opacity: 0; transform: translate(-50%, -12px); } }
-.install-tip { display: flex; gap: 10px; align-items: center; background: var(--surface); border-radius: var(--r); padding: 12px 14px; font-size: 14px; }
-.install-tip span { flex: 1; }
-.install-tip button { border: 0; background: none; color: var(--muted); font-size: 20px; padding: 0 4px; }
-/* Professional grafik */
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; background: var(--c); }
 .chart-card { padding: 0; gap: 0; overflow: hidden; }
-.chart-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px 8px 16px; }
-.chart-title { flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); vertical-align: 2px; margin-left: 4px; opacity: .5; }
+.chart-bar { display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px 14px; }
+.chart-title { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); vertical-align: 2px; margin-left: 6px; opacity: .5; }
 .live.on { background: var(--buy); opacity: 1; animation: pulse 2s infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
-.icon-btn { flex: none; width: 36px; height: 36px; border-radius: 10px; border: 0; background: var(--surface-2); font-size: 17px; color: var(--ink); }
-.pro-btn { flex: none; padding: 0 14px; font-weight: 700; box-shadow: 0 4px 14px rgba(10,132,255,.35); }
+.icon-btn { flex: none; width: 34px; height: 34px; border-radius: 10px; border: 0; background: var(--surface-2); color: var(--ink); display: grid; place-items: center; }
+.icon-btn svg { width: 16px; height: 16px; }
 .lwc-wrap { position: relative; }
-.lwc { height: min(56vh, 440px); min-height: 300px; }
-.ohlc { padding: 0 16px 6px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 20px; }
+.lwc { height: min(50vh, 400px); min-height: 280px; }
+.ohlc { padding: 0 14px 6px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 18px; }
 .ohlc b { color: var(--ink); font-weight: 600; }
-.chart-card .legend { padding: 8px 16px 12px; }
-.chart-card.fs { position: fixed; inset: 0; z-index: 40; border-radius: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.chart-card .legend { padding: 8px 14px 12px; }
+.chart-card.fs { position: fixed; inset: 0; z-index: 40; border-radius: 0; border: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .chart-card.fs .lwc-wrap { flex: 1; min-height: 0; }
 .chart-card.fs .lwc, .chart-card.fs canvas.chart { height: 100%; min-height: 0; }
 body.no-scroll { overflow: hidden; }
-/* Tahlil oynasi (pastdan chiqadi) */
-.sheet { position: fixed; inset: 0; z-index: 50; }
-.sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.4); opacity: 0; transition: opacity .22s; }
-.sheet-in { position: absolute; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; max-height: calc(100% - env(safe-area-inset-top, 0px) - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
-  background: var(--bg); border-radius: 18px 18px 0 0; padding: 6px 16px calc(20px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; transform: translateY(100%); transition: transform .26s cubic-bezier(.2,.8,.2,1); }
-.sheet.open .sheet-bg { opacity: 1; } .sheet.open .sheet-in { transform: none; }
-.grab { width: 36px; height: 5px; border-radius: 3px; background: var(--line); margin: 2px auto 0; }
-.sheet-top { display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
-#sheetBody { display: grid; gap: 12px; }
-.pro-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border-radius: var(--r); padding: 14px 16px; }
-.pro-head.buy .v-word { color: var(--buy); } .pro-head.sell .v-word { color: var(--sell); } .pro-head.flat .v-word { color: var(--muted); }
-.conf { text-align: right; } .conf-n { font: 700 30px var(--f-display); letter-spacing: -.02em; }
-.confbar { height: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; margin-top: -4px; }
-.confbar i { display: block; height: 100%; background: var(--muted); } .confbar i.buy { background: var(--buy); } .confbar i.sell { background: var(--sell); }
-.pro-sum { margin: 0; background: var(--surface); border-radius: var(--r); padding: 14px 16px; font-size: 16px; line-height: 1.45; }
-.pro-sec { background: var(--surface); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 10px; }
-.plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.plan div { background: var(--surface-2); border-radius: 12px; padding: 9px 11px; display: grid; gap: 1px; min-width: 0; }
-.plan span { font-size: 12px; color: var(--muted); } .plan b { font: 600 15px var(--f-mono); overflow-wrap: anywhere; } .plan em { font: normal 12px var(--f-mono); color: var(--muted); }
-.plan .sl b { color: var(--sell); } .plan .tp b { color: var(--buy); }
-@media (prefers-reduced-motion: reduce) { .sheet-in, .sheet-bg { transition: none; } .live.on { animation: none; } }
-@media (prefers-reduced-motion: reduce) { .skeleton, section.tab, .toast { animation: none; } .progress i, .switch input, .switch input::after, .btn { transition: none; } }
+
+/* Taymfreymlar */
+.tfs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.tf-t { border: 0; border-radius: 12px; background: var(--surface-2); padding: 9px 4px; display: grid; justify-items: center; gap: 3px; min-width: 0; }
+.tf-t b { font-size: 12px; color: var(--muted); font-weight: 650; }
+.tf-t span { font-size: 13px; font-weight: 700; }
+.tf-t[aria-current="true"] { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.tf-t.buy span { color: var(--buy); } .tf-t.sell span { color: var(--sell); } .tf-t.flat span { color: var(--muted); }
+.tf-t.buy { background: var(--buy-soft); } .tf-t.sell { background: var(--sell-soft); }
+
+/* Ochiladigan bo'limlar */
+.card.group { padding: 0; gap: 0; overflow: hidden; }
+.fold + .fold { border-top: 1px solid var(--line); }
+.fold > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; font-size: 15px; font-weight: 550; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary > span:first-child { flex: 1; min-width: 0; }
+.fold-v { color: var(--muted); font-size: 14px; font-weight: 500; }
+.fold > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); opacity: .7; transition: transform .2s; margin-left: 2px; }
+.fold[open] > summary::after { transform: rotate(45deg); }
+.fold > summary:active { background: var(--surface-2); }
+.fold-b { display: grid; gap: 12px; padding: 0 16px 16px; }
+
+.kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kv > div { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
+.kv span { font-size: 12px; color: var(--muted); }
+.kv b { font-size: 17px; font-weight: 650; }
+.pill { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pill.buy { background: var(--buy-soft); color: var(--buy); } .pill.sell { background: var(--sell-soft); color: var(--sell); }
+.pill.wait { background: var(--wait-soft); color: var(--wait); } .pill.flat { background: var(--surface-2); color: var(--muted); }
+.trades { display: grid; gap: 0; }
+.trades div { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 7px 0; border-top: 1px solid var(--line); }
+.trades div:first-child { border-top: 0; }
+
+/* Ro'yxatlar */
+.srow { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; width: 100%; font-size: 15px; }
+.srow:first-child, .card-h + .srow, .eyebrow + .srow { border-top: 0; }
+button.srow:active { opacity: .6; }
+.srow .sym { font-weight: 650; }
+.srow .meta { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+.progress { height: 4px; background: var(--surface); border-radius: 2px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.empty { text-align: center; color: var(--muted); padding: 14px 8px; font-size: 14px; }
+.err { background: var(--sell-soft); color: var(--sell); border-radius: 14px; padding: 12px 14px; font-size: 14px; display: grid; gap: 10px; justify-items: start; }
+.warnbox { background: var(--wait-soft); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.field { display: grid; gap: 5px; }
+.field label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.field input, .field select { width: 100%; min-width: 0; height: 44px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface-2); padding: 0 12px; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; min-height: 36px; }
+.switch input { flex: none; -webkit-appearance: none; appearance: none; width: 48px; height: 29px; margin: 0; border-radius: 999px; background: var(--surface-3); position: relative; transition: background .2s; cursor: pointer; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 25px; height: 25px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .2s; }
+.switch input:checked { background: var(--buy); }
+.switch input:checked::after { transform: translateX(19px); }
+.switch input:disabled { opacity: .4; }
+details.more > summary { color: var(--accent); cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; }
+details.more > summary::-webkit-details-marker { display: none; }
+.skeleton { height: 120px; border-radius: var(--r); background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%); background-size: 200% 100%; animation: sk 1.2s infinite linear; }
+@keyframes sk { to { background-position: -200% 0; } }
+
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabbar-in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--tabbar-h); }
+.tabbar button { border: 0; background: none; display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); }
+.tabbar button svg { width: 23px; height: 23px; }
+.tabbar button[aria-selected="true"] { color: var(--accent); }
+
+svg.equity { width: 100%; height: 64px; display: block; }
+.tg-post { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); }
+.tg-post:first-of-type { border-top: 0; padding-top: 0; }
+.tg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tg-text { font-size: 13px; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 2.9em; overflow: hidden; }
+.tg-text.open { max-height: none; }
+.tg-chan { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.tg-chan:first-child { border-top: 0; }
+.tg-chan a { text-decoration: none; }
+.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 8px); transform: translateX(-50%); z-index: 20; width: min(528px, calc(100% - 24px)); background: var(--surface-2); color: var(--ink); border-radius: 16px; padding: 13px 16px; font-size: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.3); border: 1px solid var(--line); text-align: left; animation: drop .25s ease-out; }
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -12px); } }
+.install-tip { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 11px 14px; font-size: 13px; }
+.install-tip span { flex: 1; }
+.install-tip button { border: 0; background: none; color: var(--muted); font-size: 20px; padding: 0 4px; }
+@media (prefers-reduced-motion: reduce) { .live.on, .skeleton, section.tab, .toast { animation: none; } .progress i, .switch input, .switch input::after, .btn { transition: none; } }
+#result { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <div class="brand">Mister<b>Tred</b></div>
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg></span>MisterTred</div>
   <div class="src" id="srcBox"><span class="dot" id="srcDot"></span><span id="srcName">ulanmoqda…</span></div>
 </div></header>
 
 <main>
   <!-- ============ TAHLIL ============ -->
   <section class="tab" id="tab-tahlil">
-    <div class="install-tip" id="installTip" hidden><span>Ilova kabi ishlatish uchun: <b>Ulashish</b> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg> → <b>Bosh ekranga qo'shish</b></span><button type="button" id="installX" aria-label="Yopish">×</button></div>
+    <div class="install-tip" id="installTip" hidden><span>Ilova qilib o'rnatish: <b>Ulashish</b> → <b>Bosh ekranga qo'shish</b></span><button type="button" id="installX" aria-label="Yopish">×</button></div>
     <form class="search" id="searchForm" autocomplete="off">
-      <input id="symInput" inputmode="text" enterkeyhint="search" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="BTC, ETH, SOL, oltin…" aria-label="Juft nomi" value="BTC">
+      <input id="symInput" inputmode="text" enterkeyhint="search" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Juft: BTC, ETH, oltin…" aria-label="Juft nomi" value="BTC">
       <button class="btn" type="submit">Tahlil</button>
     </form>
     <div class="chips" id="quickChips"></div>
@@ -282,7 +280,7 @@ body.no-scroll { overflow: hidden; }
   <section class="tab" id="tab-skaner" hidden>
     <div class="h2">Skaner</div>
     <div class="seg" id="scanTf" role="group" aria-label="Skaner taymfreymi"></div>
-    <div class="row" style="justify-content:space-between"><span class="small muted">Eng faol juftlar</span><div class="chips" id="scanN" style="margin:0;padding:0"></div></div>
+    <div class="row" style="justify-content:space-between"><span class="small muted">Juftlar soni</span><div class="chips" id="scanN" style="margin:0;padding:0"></div></div>
     <button class="btn" id="scanBtn">Skanerlash</button>
     <div class="progress" id="scanProg" hidden><i></i></div>
     <div id="scanOut"></div>
@@ -290,23 +288,31 @@ body.no-scroll { overflow: hidden; }
 
   <!-- ============ KUZATUV ============ -->
   <section class="tab" id="tab-kuzatuv" hidden>
-    <div class="row" style="justify-content:space-between;align-items:flex-end"><div class="h2">Kuzatuv</div><button class="btn ghost sm" id="watchRefresh">↻ Tekshirish</button></div>
+    <div class="row" style="justify-content:space-between;align-items:flex-end"><div class="h2">Kuzatuv</div><button class="btn ghost sm" id="watchRefresh">Tekshirish</button></div>
     <form class="search" id="watchForm" autocomplete="off">
-      <input id="watchInput" enterkeyhint="done" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Juft qo'shish: SOL, DOGE…" aria-label="Kuzatuvga qo'shish">
+      <input id="watchInput" enterkeyhint="done" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Juft qo'shish" aria-label="Kuzatuvga qo'shish">
       <button class="btn ghost" type="submit">Qo'shish</button>
     </form>
     <div class="card" id="watchList"></div>
-    <div class="small muted" id="watchStamp" style="padding:0 16px;margin-top:-6px"></div>
-    <div class="group-title">Telegram signallari</div>
-    <div class="card" id="tgFeed"></div>
-    <div class="group-title">Signallar natijasi</div>
+    <div class="small muted" id="watchStamp" style="padding:0 4px;margin-top:-4px"></div>
+    <div class="group-title">Natijalar</div>
     <div class="card" id="journal"></div>
-    <div class="actions"><button class="btn ghost sm" id="jCsv">CSV yuklab olish</button><button class="btn ghost sm" id="jClear" style="color:var(--sell)">Tozalash</button></div>
+    <div class="actions"><button class="btn ghost sm" id="jCsv">CSV</button><button class="btn ghost sm danger" id="jClear">Tozalash</button></div>
+    <div class="group-title">Telegram kanallar</div>
+    <div class="card" id="tgFeed"></div>
   </section>
 
   <!-- ============ SOZLAMA ============ -->
   <section class="tab" id="tab-sozlama" hidden>
     <div class="h2">Sozlamalar</div>
+
+    <div class="group-title">Telegram bot · 24/7</div>
+    <div class="card">
+      <div class="field"><label for="botUrl">Bot server manzili</label><input id="botUrl" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:14px"></div>
+      <div class="small" id="botState"><span class="muted">Ulanmagan</span></div>
+      <div class="actions"><button class="btn ghost sm" id="botCheck" type="button">Holatni tekshirish</button><button class="btn ghost sm" id="botTest" type="button">Test xabar</button></div>
+      <a class="small" id="botGuide" href="https://github.com/abubakirshokirjonov0770/MisterTrade/blob/main/signal-bot/README.md" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600">Botni ulash qo'llanmasi →</a>
+    </div>
 
     <div class="group-title">Xabarlar</div>
     <div class="card">
@@ -317,425 +323,64 @@ body.no-scroll { overflow: hidden; }
       <div class="switch"><span>Ekran o'chmasin</span><input type="checkbox" id="wakeChk"></div>
     </div>
 
-    <div class="group-title">Telegram kanallari</div>
-    <div class="card">
-      <form class="search" id="tgForm" autocomplete="off">
-        <input id="tgInput" type="url" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="t.me/kanal_nomi yoki @kanal" aria-label="Telegram kanal havolasi" style="text-transform:none">
-        <button class="btn ghost" type="submit">Qo'shish</button>
-      </form>
-      <div id="tgChans"></div>
-      <div class="row" style="justify-content:space-between"><button class="btn ghost sm" id="tgCheck" type="button">↻ Tekshirish</button><span class="small muted" id="tgStamp"></span></div>
-      <details class="more small"><summary>Qo'shimcha</summary>
-        <div style="display:grid;gap:10px;margin-top:10px">
-          <div class="field"><label for="tgEvery">Tekshirish oralig'i</label><select id="tgEvery"><option value="30">30 soniya</option><option value="60">1 daqiqa</option><option value="120">2 daqiqa</option><option value="300">5 daqiqa</option></select></div>
-          <div class="switch"><span>Faqat signal postlari</span><input type="checkbox" id="tgOnlySig"></div>
-          <div class="field"><label for="tgProxy">O'z proksi manzilingiz (ixtiyoriy)</label><input id="tgProxy" class="mono" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…workers.dev/?url={url}" style="font-size:14px"></div>
-          <div class="note">Faqat ochiq kanallar (<span class="mono">t.me/nom</span>) ishlaydi, yopiq (<span class="mono">t.me/+…</span>) kanallar emas. Ilova yopiq bo'lsa tekshiruv to'xtaydi.</div>
-        </div>
-      </details>
-    </div>
-
     <div class="group-title">Hisob va risk</div>
     <div class="card">
       <div class="grid2">
         <div class="field"><label for="setBal">Balans, USDT</label><input id="setBal" type="number" inputmode="decimal" min="0" step="any"></div>
-        <div class="field"><label for="setRisk">Risk, %</label><input id="setRisk" type="number" inputmode="decimal" min="0.1" max="5" step="0.1"></div>
+        <div class="field"><label for="setRisk">Bir savdoda risk, %</label><input id="setRisk" type="number" inputmode="decimal" min="0.1" max="5" step="0.1"></div>
       </div>
-      <details class="more small"><summary>Strategiya parametrlari</summary>
+      <details class="more"><summary>Strategiya</summary>
         <div class="grid2" style="margin-top:10px">
           <div class="field"><label for="setRR">Risk : Foyda</label><input id="setRR" type="number" inputmode="decimal" min="1" max="5" step="0.5"></div>
-          <div class="field"><label for="setMin">Kamida tasdiq</label><input id="setMin" type="number" inputmode="numeric" min="0" max="6" step="1"></div>
+          <div class="field"><label for="setMin">Kamida tasdiq (1–6)</label><input id="setMin" type="number" inputmode="numeric" min="1" max="6" step="1"></div>
           <div class="field"><label for="setAdx">ADX minimal</label><input id="setAdx" type="number" inputmode="numeric" min="10" max="40" step="1"></div>
-          <div class="field"><label for="setTheme">Ko'rinish</label><select id="setTheme"><option value="">Avto</option><option value="light">Yorug'</option><option value="dark">Qorong'i</option></select></div>
+          <div class="field"><label for="setTheme">Ko'rinish</label><select id="setTheme"><option value="">Avto</option><option value="dark">Qorong'i</option><option value="light">Yorug'</option></select></div>
         </div>
       </details>
       <button class="btn" id="saveSet">Saqlash</button>
       <div class="small muted" id="setMsg"></div>
     </div>
 
+    <div class="group-title">Telegram kanallarni o'qish</div>
+    <div class="card">
+      <form class="search" id="tgForm" autocomplete="off">
+        <input id="tgInput" type="url" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="@kanal yoki t.me/kanal" aria-label="Telegram kanal havolasi" style="text-transform:none;padding-left:14px;background-image:none">
+        <button class="btn ghost" type="submit">Qo'shish</button>
+      </form>
+      <div id="tgChans"></div>
+      <div class="row" style="justify-content:space-between"><button class="btn ghost sm" id="tgCheck" type="button">Tekshirish</button><span class="small muted" id="tgStamp"></span></div>
+      <details class="more"><summary>Qo'shimcha</summary>
+        <div style="display:grid;gap:10px;margin-top:10px">
+          <div class="field"><label for="tgEvery">Tekshirish oralig'i</label><select id="tgEvery"><option value="30">30 soniya</option><option value="60">1 daqiqa</option><option value="120">2 daqiqa</option><option value="300">5 daqiqa</option></select></div>
+          <div class="switch"><span>Faqat signal postlari</span><input type="checkbox" id="tgOnlySig"></div>
+          <div class="field"><label for="tgProxy">O'z proksi manzilingiz</label><input id="tgProxy" class="mono" type="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…workers.dev/?url={url}" style="font-size:13px"></div>
+          <div class="note">Faqat ochiq kanallar ishlaydi.</div>
+        </div>
+      </details>
+    </div>
+
     <div class="group-title">Ma'lumotlar</div>
     <div class="card">
-      <div class="small" id="srcInfo"></div>
-      <div class="actions"><button class="btn ghost sm" id="srcRetry">Manbani yangilash</button></div>
-      <div class="actions"><button class="btn ghost sm" id="bkExport">Zaxira saqlash</button><button class="btn ghost sm" id="bkImport">Zaxiradan tiklash</button></div>
+      <div class="small muted" id="srcInfo"></div>
+      <div class="actions"><button class="btn ghost sm" id="bkExport">Zaxira saqlash</button><button class="btn ghost sm" id="bkImport">Tiklash</button></div>
+      <button class="btn ghost sm" id="srcRetry">Narx manbasini qayta ulash</button>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
       <div class="small muted" id="bkMsg"></div>
     </div>
-
-    <div class="card" id="installCard">
-      <div class="eyebrow">Bosh ekranga qo'yish</div>
-      <ol class="steps">
-        <li><b>iPhone:</b> Safari → <b>Ulashish</b> → <b>Bosh ekranga qo'shish</b>.</li>
-        <li><b>Android:</b> Chrome → ⋮ → <b>Ilovani o'rnatish</b>.</li>
-      </ol>
-    </div>
-    <p class="disclaimer">Ilova tahlil va signal beradi, savdoni o'zi ochmaydi. Hech bir tahlil 100% to'g'ri emas — har doim stop-loss qo'ying.</p>
+    <p class="disclaimer">Ilova savdoni o'zi ochmaydi. 100% kafolat yo'q — har doim stop-loss qo'ying.</p>
   </section>
 </main>
 <button type="button" class="toast" id="toast" hidden></button>
-<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Professional tahlil"><div class="sheet-bg" id="sheetBg"></div><div class="sheet-in"><div class="grab"></div><div class="sheet-top"><b>⚡ Professional tahlil</b><button type="button" class="icon-btn" id="sheetX" aria-label="Yopish">✕</button></div><div id="sheetBody"></div></div></div>
 
 <nav class="tabbar" aria-label="Bo'limlar"><div class="tabbar-in" role="tablist">
-  <button role="tab" data-tab="tahlil" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Tahlil</button>
+  <button role="tab" data-tab="tahlil" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Tahlil</button>
   <button role="tab" data-tab="skaner" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Skaner</button>
-  <button role="tab" data-tab="kuzatuv" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Kuzatuv</button>
+  <button role="tab" data-tab="kuzatuv" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Kuzatuv</button>
   <button role="tab" data-tab="sozlama" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Sozlama</button>
 </div></nav>
 
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
-<script>
-/* MisterTred Pro — strategiya yadrosi (Python botdagi bot/strategy.py va bot/backtest.py ning aniq nusxasi). */
-(function (root) {
-  "use strict";
-  var TF_SECONDS = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "1h": 3600, "2h": 7200, "4h": 14400, "1d": 86400, "1w": 604800, "1M": 2592000 };
-  var TF_LABEL = { "1m": "M1", "3m": "M3", "5m": "M5", "15m": "M15", "30m": "M30", "1h": "H1", "2h": "H2", "4h": "H4", "1d": "D1", "1w": "W1", "1M": "MN" };
-  var TF_LADDER = { "1m": ["15m", "1h"], "3m": ["15m", "1h"], "5m": ["1h", "4h"], "15m": ["1h", "4h"], "30m": ["4h", "1d"], "1h": ["4h", "1d"], "2h": ["1d", "1w"], "4h": ["1d", "1w"], "1d": ["1w", "1M"], "1w": ["1M", "1M"], "1M": ["1M", "1M"] };
-  var MIN_BARS = 210;
-  var DEFAULT_CFG = { min_tasdiq: 3, rr: 2.0, adx_min: 20.0, breakeven_r: 1.0, trailing_atr: 0.0, cooldown_sham: 4 };
-  var isNaNf = function (x) { return x !== x; };
-
-  // ---------------------------------------------------------------- indikatorlar (pandas bilan bir xil)
-  function ewm(x, alpha, minPeriods) {
-    var n = x.length, out = new Float64Array(n).fill(NaN), y = NaN, cnt = 0, started = false;
-    for (var i = 0; i < n; i++) {
-      var v = x[i];
-      if (isNaNf(v)) { if (started && cnt >= minPeriods) out[i] = y; continue; }
-      if (!started) { y = v; started = true; } else { y = (1 - alpha) * y + alpha * v; }
-      cnt++;
-      if (cnt >= minPeriods) out[i] = y;
-    }
-    return out;
-  }
-  function ema(x, n) { return ewm(x, 2 / (n + 1), n); }
-  function rma(x, n) { return ewm(x, 1 / n, n); }
-  function sma(x, n) {
-    var out = new Float64Array(x.length).fill(NaN), s = 0;
-    for (var i = 0; i < x.length; i++) { s += x[i]; if (i >= n) s -= x[i - n]; if (i >= n - 1) out[i] = s / n; }
-    return out;
-  }
-  function trueRange(h, l, c) {
-    var n = c.length, tr = new Float64Array(n);
-    for (var i = 0; i < n; i++) {
-      if (i === 0) { tr[i] = h[0] - l[0]; continue; }
-      var pc = c[i - 1];
-      tr[i] = Math.max(h[i] - l[i], Math.abs(h[i] - pc), Math.abs(l[i] - pc));
-    }
-    return tr;
-  }
-  function rsi(c, n) {
-    var len = c.length, g = new Float64Array(len), lo = new Float64Array(len);
-    g[0] = NaN; lo[0] = NaN;
-    for (var i = 1; i < len; i++) { var d = c[i] - c[i - 1]; g[i] = d > 0 ? d : 0; lo[i] = d < 0 ? -d : 0; }
-    var ag = rma(g, n), al = rma(lo, n), out = new Float64Array(len).fill(NaN);
-    for (var j = 0; j < len; j++) {
-      if (isNaNf(ag[j])) continue;
-      out[j] = al[j] === 0 ? 100 : 100 - 100 / (1 + ag[j] / al[j]);
-    }
-    return out;
-  }
-  function adx(h, l, c, n) {
-    var len = c.length, pdm = new Float64Array(len), mdm = new Float64Array(len);
-    for (var i = 1; i < len; i++) {
-      var up = h[i] - h[i - 1], dn = -(l[i] - l[i - 1]);
-      pdm[i] = (up > dn && up > 0) ? up : 0;
-      mdm[i] = (dn > up && dn > 0) ? dn : 0;
-    }
-    var trs = rma(trueRange(h, l, c), n), sp = rma(pdm, n), sm = rma(mdm, n);
-    var pdi = new Float64Array(len), mdi = new Float64Array(len), dx = new Float64Array(len);
-    for (var k = 0; k < len; k++) {
-      pdi[k] = 100 * sp[k] / trs[k]; mdi[k] = 100 * sm[k] / trs[k];
-      var den = pdi[k] + mdi[k];
-      var v = (den === 0 || isNaNf(den)) ? NaN : 100 * Math.abs(pdi[k] - mdi[k]) / den;
-      dx[k] = isNaNf(v) ? 0 : v;
-    }
-    return { adx: rma(dx, n), pdi: pdi, mdi: mdi };
-  }
-  function macdHist(c) {
-    var e12 = ema(c, 12), e26 = ema(c, 26), line = new Float64Array(c.length);
-    for (var i = 0; i < c.length; i++) line[i] = e12[i] - e26[i];
-    var sig = ema(line, 9), hist = new Float64Array(c.length);
-    for (var j = 0; j < c.length; j++) hist[j] = line[j] - sig[j];
-    return hist;
-  }
-  function pivots(h, l, k) {
-    var n = h.length, ph = new Uint8Array(n), pl = new Uint8Array(n);
-    for (var i = k; i < n - k; i++) {
-      var mx = -Infinity, mn = Infinity;
-      for (var q = i - k; q <= i + k; q++) { if (h[q] > mx) mx = h[q]; if (l[q] < mn) mn = l[q]; }
-      ph[i] = h[i] === mx ? 1 : 0; pl[i] = l[i] === mn ? 1 : 0;
-    }
-    return { ph: ph, pl: pl };
-  }
-
-  // ---------------------------------------------------------------- tayyorlash
-  function prepare(rows, tf) {
-    var n = rows.length, t = new Float64Array(n), o = new Float64Array(n), h = new Float64Array(n), l = new Float64Array(n), c = new Float64Array(n), v = new Float64Array(n);
-    for (var i = 0; i < n; i++) { var r = rows[i]; t[i] = r[0]; o[i] = r[1]; h[i] = r[2]; l[i] = r[3]; c[i] = r[4]; v[i] = r[5]; }
-    var closeT = new Float64Array(n);
-    for (var j = 0; j < n - 1; j++) closeT[j] = t[j + 1];
-    if (n) closeT[n - 1] = t[n - 1] + TF_SECONDS[tf] * 1000;
-    var a = adx(h, l, c, 14), pv = pivots(h, l, 3);
-    return { tf: tf, n: n, t: t, close_t: closeT, o: o, h: h, l: l, c: c, v: v,
-      ema20: ema(c, 20), ema50: ema(c, 50), ema200: ema(c, 200), rsi: rsi(c, 14), atr: rma(trueRange(h, l, c), 14),
-      adx: a.adx, pdi: a.pdi, mdi: a.mdi, hist: macdHist(c), vol_sma: sma(v, 20), ph: pv.ph, pl: pv.pl };
-  }
-
-  function htfIndex(H, closeTime) {
-    var lo = 0, hi = H.n;
-    while (lo < hi) { var mid = (lo + hi) >> 1; if (H.close_t[mid] <= closeTime) lo = mid + 1; else hi = mid; }
-    return lo - 1;
-  }
-  function htfTrend(H, j) {
-    if (j < 0 || j >= H.n || isNaNf(H.ema200[j]) || isNaNf(H.ema50[j])) return "NONE";
-    var c = H.c[j], e50 = H.ema50[j], e200 = H.ema200[j];
-    if (c > e200 && e50 > e200) return "UP";
-    if (c < e200 && e50 < e200) return "DOWN";
-    return "FLAT";
-  }
-  var TREND_UZ = { UP: "yuqoriga", DOWN: "pastga", FLAT: "yonlama", NONE: "ma'lumot yetarli emas" };
-
-  function nearestLevel(P, i, side, ref, atr, lookback) {
-    lookback = lookback || 150;
-    var lo = Math.max(0, i - lookback), hi = i - 3 + 1, best = null;
-    if (hi <= lo) return null;
-    for (var p = lo; p < hi; p++) {
-      if (side === "BUY") { if (P.ph[p] && P.h[p] > ref + 0.1 * atr && (best === null || P.h[p] < best)) best = P.h[p]; }
-      else { if (P.pl[p] && P.l[p] < ref - 0.1 * atr && (best === null || P.l[p] > best)) best = P.l[p]; }
-    }
-    return best;
-  }
-  function keyLevels(P, i, count, lookback) {
-    count = count || 2; lookback = lookback || 200;
-    var lo = Math.max(0, i - lookback), hi = i - 3 + 1, c = P.c[i], a = isNaNf(P.atr[i]) ? 0 : P.atr[i];
-    if (hi <= lo) return [[], []];
-    var highs = [], lows = [];
-    for (var p = lo; p < hi; p++) { if (P.ph[p]) highs.push(P.h[p]); if (P.pl[p]) lows.push(P.l[p]); }
-    highs.sort(function (x, y) { return x - y; }); lows.sort(function (x, y) { return y - x; });
-    function cluster(vals, above) {
-      var out = [];
-      for (var k = 0; k < vals.length; k++) {
-        var x = vals[k];
-        if ((above && x <= c) || (!above && x >= c)) continue;
-        if (out.every(function (y) { return Math.abs(x - y) > 0.5 * a; })) out.push(x);
-        if (out.length >= count) break;
-      }
-      return out;
-    }
-    return [cluster(highs, true), cluster(lows, false)];
-  }
-
-  function fmtPrice(x) {
-    if (x === null || x === undefined || isNaNf(x)) return "—";
-    var ax = Math.abs(x);
-    if (ax >= 1000) return x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    if (ax >= 10) return x.toFixed(3);
-    if (ax >= 1) return x.toFixed(4);
-    if (ax >= 0.01) return x.toFixed(5);
-    return x.toFixed(8);
-  }
-
-  function side(P, i, H, j, cfg, sd, spread) {
-    var s = sd === "BUY" ? 1 : -1, up = s > 0, dw = up ? "yuqoriga" : "pastga";
-    var tfName = TF_LABEL[P.tf] || P.tf, htfName = TF_LABEL[H.tf] || H.tf;
-    var R = { side: sd, required: [], confirms: [], entry: 0, sl: 0, tp: 0, level: null };
-    var c = P.c[i], o = P.o[i], h = P.h[i], l = P.l[i], a = P.atr[i];
-    var e20 = P.ema20[i], e50 = P.ema50[i], e200 = P.ema200[i];
-    function add(lst, key, ok, yes, no) { lst.push({ key: key, ok: !!ok, text: ok ? yes : no }); }
-    if (isNaNf(a) || isNaNf(e200) || isNaNf(P.adx[i]) || isNaNf(P.rsi[i]) || a <= 0) {
-      R.required.push({ key: "data", ok: false, text: "Ma'lumot yetarli emas (kamida 210 shamcha kerak)" });
-      return R;
-    }
-    var ht = htfTrend(H, j);
-    add(R.required, "htf", ht === (up ? "UP" : "DOWN"), htfName + " trendi " + dw, htfName + " trendi " + dw + " emas (" + TREND_UZ[ht] + ")");
-    add(R.required, "trend", s * (e20 - e50) > 0 && s * (c - e200) > 0, tfName + " trendi " + dw + " (EMA20/50/200)", tfName + " trendi " + dw + " emas");
-    var diOk = up ? P.pdi[i] > P.mdi[i] : P.mdi[i] > P.pdi[i];
-    add(R.required, "adx", P.adx[i] >= cfg.adx_min && diOk, "Trend kuchli (ADX " + P.adx[i].toFixed(0) + ")", "Trend kuchsiz yoki teskari (ADX " + P.adx[i].toFixed(0) + ")");
-    var k0 = Math.max(0, i - 5), pb = false;
-    for (var k = k0; k <= i; k++) {
-      if (up && P.l[k] <= P.ema20[k] + 0.3 * P.atr[k]) pb = true;
-      if (!up && P.h[k] >= P.ema20[k] - 0.3 * P.atr[k]) pb = true;
-    }
-    add(R.required, "pullback", pb, "Narx EMA20 ga qaytib keldi (qulay kirish joyi)", "Narx EMA20 ga qaytmagan — hozir kirish kech");
-    var rng = h - l, body = c - o;
-    var trig = rng > 0 && s * body > 0 && s * (c - e20) > 0 && Math.abs(body) >= 0.4 * rng;
-    add(R.required, "trigger", trig, "Shamcha " + dw + " burilib yopildi", dw.charAt(0).toUpperCase() + dw.slice(1) + " burilish shamchasi yo'q");
-    var r = P.rsi[i];
-    add(R.required, "rsi", up ? (r >= 50 && r <= 70) : (r >= 30 && r <= 50), "RSI " + r.toFixed(0) + " — mos", "RSI " + r.toFixed(0) + " — mos emas (" + (up ? "50–70" : "30–50") + " kerak)");
-    add(R.required, "spike", rng <= 3 * a, "Keskin sakrash yo'q", "Juda keskin shamcha — xavfli (yangilik bo'lishi mumkin)");
-    var w0 = Math.max(0, i - 9), ext = up ? Infinity : -Infinity;
-    for (var q = w0; q <= i; q++) ext = up ? Math.min(ext, P.l[q]) : Math.max(ext, P.h[q]);
-    var entry, sl;
-    if (up) { entry = c + spread; sl = Math.min(ext - 0.2 * a, c - 1.0 * a); }
-    else { entry = c; sl = Math.max(ext + 0.2 * a, c + 1.0 * a) + spread; }
-    var risk = Math.abs(entry - sl);
-    add(R.required, "sl", risk > 0 && risk <= 3 * a, "Stop-loss masofasi me'yorida (" + (risk / a).toFixed(1) + " ATR)", "Stop-loss juda uzoq (" + (risk / a).toFixed(1) + " ATR)");
-    var tp = entry + s * cfg.rr * risk;
-    var lvl = nearestLevel(P, i, sd, c, a);
-    var lvlName = up ? "qarshilik" : "qo'llab-quvvatlash", LvlName = up ? "Qarshilik" : "Qo'llab-quvvatlash";
-    var roomOk = lvl === null || s * (lvl - entry) >= 1.0 * risk;
-    add(R.required, "room", roomOk, lvl === null ? "Yaqin " + lvlName + " yo'q" : LvlName + "gacha joy yetarli", LvlName + " juda yaqin (" + fmtPrice(lvl) + ")");
-    if (spread > 0) add(R.required, "spread", spread <= 0.25 * risk, "Spred kichik", "Spred juda katta (xarajat yuqori)");
-    var hp = i > 0 ? P.hist[i - 1] : NaN;
-    add(R.confirms, "macd", s * P.hist[i] > 0 && !isNaNf(hp) && s * (P.hist[i] - hp) > 0, "MACD kuchaymoqda", "MACD tasdiqlamayapti");
-    var vs = P.vol_sma[i];
-    add(R.confirms, "volume", !isNaNf(vs) && P.v[i] > 1.2 * vs, "Hajm o'rtachadan yuqori", "Hajm past");
-    var word = up ? "cho'qqisi" : "tubi";
-    add(R.confirms, "breakout", up ? c > P.h[i - 1] : c < P.l[i - 1], "Oldingi shamcha " + word + " yorildi", "Oldingi shamcha " + word + " yorilmadi");
-    add(R.confirms, "tp_room", lvl === null || s * (lvl - tp) >= 0, "TP yo'lida " + lvlName + " yo'q", "TP yo'lida " + lvlName + " bor (" + fmtPrice(lvl) + ")");
-    var hr = (j >= 0 && j < H.n) ? H.rsi[j] : NaN;
-    add(R.confirms, "htf_rsi", !isNaNf(hr) && (up ? hr > 50 : hr < 50), htfName + " RSI " + (up ? "50 dan yuqori" : "50 dan past"), htfName + " RSI tasdiqlamayapti");
-    add(R.confirms, "not_ext", s * (c - e20) <= 1.0 * a, "Narx haddan tashqari cho'zilmagan", "Narx EMA20 dan juda uzoqlashgan");
-    R.entry = entry; R.sl = sl; R.tp = tp; R.level = lvl;
-    return R;
-  }
-  function score(R) { var s = 0; R.confirms.forEach(function (c) { if (c.ok) s++; }); return s; }
-  function requiredOk(R) { return R.required.length > 0 && R.required.every(function (c) { return c.ok; }); }
-
-  function evaluate(P, i, H, cfg, symbol, spread) {
-    cfg = cfg || DEFAULT_CFG; spread = spread || 0;
-    var j = htfIndex(H, P.close_t[i]);
-    var sides = { BUY: side(P, i, H, j, cfg, "BUY", spread), SELL: side(P, i, H, j, cfg, "SELL", spread) };
-    var order = ["BUY", "SELL"];
-    for (var k = 0; k < 2; k++) {
-      var R = sides[order[k]];
-      if (requiredOk(R) && score(R) >= cfg.min_tasdiq) {
-        var reasons = R.required.filter(function (c) { return ["htf", "trend", "adx", "pullback", "trigger"].indexOf(c.key) >= 0; }).map(function (c) { return c.text; })
-          .concat(R.confirms.filter(function (c) { return c.ok; }).map(function (c) { return c.text; }));
-        return { signal: { symbol: symbol || "", side: order[k], entry: R.entry, sl: R.sl, tp: R.tp, atr: P.atr[i], score: score(R), bar_time: P.close_t[i], tf: P.tf, reasons: reasons }, sides: sides };
-      }
-    }
-    return { signal: null, sides: sides };
-  }
-
-  function tfBias(P, i) {
-    if (i < 0 || isNaNf(P.ema50[i]) || isNaNf(P.rsi[i])) return 0;
-    var c = P.c[i], pts = 0;
-    pts += c > P.ema50[i] ? 1 : -1;
-    pts += P.ema20[i] > P.ema50[i] ? 1 : -1;
-    if (!isNaNf(P.ema200[i])) pts += c > P.ema200[i] ? 1 : -1;
-    if (!isNaNf(P.hist[i])) pts += P.hist[i] > 0 ? 1 : -1;
-    pts += P.rsi[i] > 50 ? 1 : -1;
-    return pts;
-  }
-  function sgn(x) { return isNaNf(x) ? 0 : (x > 0 ? 1 : (x < 0 ? -1 : 0)); }
-  function biasArray(P) {
-    var out = new Float64Array(P.n);
-    for (var i = 0; i < P.n; i++) {
-      if (isNaNf(P.ema50[i]) || isNaNf(P.rsi[i])) { out[i] = NaN; continue; }
-      out[i] = sgn(P.c[i] - P.ema50[i]) + sgn(P.ema20[i] - P.ema50[i]) + sgn(P.c[i] - P.ema200[i]) + sgn(P.hist[i]) + sgn(P.rsi[i] - 50);
-    }
-    return out;
-  }
-  function bucket(x) { if (x >= 0.6) return 2; if (x >= 0.2) return 1; if (x <= -0.6) return -2; if (x <= -0.2) return -1; return 0; }
-  var BUCKET_UZ = { "2": "kuchli yuqoriga", "1": "yuqoriga", "0": "neytral", "-1": "pastga", "-2": "kuchli pastga" };
-
-  function riseProbability(P, H, horizon) {
-    if (P.n < 300 || horizon < 1) return null;
-    var bp = biasArray(P), bh = biasArray(H), comp = new Float64Array(P.n);
-    for (var i = 0; i < P.n; i++) {
-      var idx = htfIndex(H, P.close_t[i]);
-      var b = idx >= 0 ? bh[Math.min(idx, H.n - 1)] : NaN;
-      comp[i] = (bp[i] + 1.5 * b) / 12.5;
-    }
-    var cur = comp[P.n - 1];
-    if (isNaNf(cur)) return null;
-    var curB = bucket(cur), nValid = P.n - horizon, cases = 0, up = 0, validN = 0, validUp = 0, moves = [], sumRet = 0;
-    for (var k = 0; k < nValid; k++) {
-      if (isNaNf(comp[k])) continue;
-      var f = P.c[k + horizon] / P.c[k] - 1;
-      validN++; if (f > 0) validUp++;
-      if (bucket(comp[k]) === curB) { cases++; if (f > 0) up++; moves.push(Math.abs(f)); sumRet += f; }
-    }
-    var base = validN ? validUp / validN : NaN;
-    if (cases < 20) return { bucket: curB, cases: cases, p_up: null, base: base, avg_move: null, horizon: horizon };
-    moves.sort(function (x, y) { return x - y; });
-    var m = moves.length, med = m % 2 ? moves[(m - 1) / 2] : (moves[m / 2 - 1] + moves[m / 2]) / 2;
-    return { bucket: curB, cases: cases, p_up: up / cases, base: base, avg_move: med, avg_ret: sumRet / cases, horizon: horizon };
-  }
-
-  function marketView(symbol, P, H, T, cfg, spread) {
-    cfg = cfg || DEFAULT_CFG; spread = spread || 0;
-    var i = P.n - 1, ev = evaluate(P, i, H, cfg, symbol, spread), sig = ev.signal;
-    var j = htfIndex(H, P.close_t[i]), k = htfIndex(T, P.close_t[i]);
-    var bias = [[P.tf, tfBias(P, i), 1.0], [H.tf, tfBias(H, j), 1.5]];
-    if (T.tf !== H.tf) bias.push([T.tf, tfBias(T, k), 2.0]);
-    var num = 0, den = 0;
-    bias.forEach(function (b) { num += b[1] * b[2]; den += b[2]; });
-    var total = num / (5 * den), verdict;
-    if (sig) verdict = sig.side; else if (total >= 0.25) verdict = "WAIT_BUY"; else if (total <= -0.25) verdict = "WAIT_SELL"; else verdict = "WAIT";
-    var lv = j >= 0 ? keyLevels(H, j) : [[], []];
-    var planSide = sig ? sig.side : (total >= 0 ? "BUY" : "SELL");
-    var a = isNaNf(P.atr[i]) ? 0 : P.atr[i], plan = null;
-    if (!sig && (verdict === "WAIT_BUY" || verdict === "WAIT_SELL") && a > 0 && !isNaNf(P.ema20[i])) {
-      var e20 = P.ema20[i], s = planSide === "BUY" ? 1 : -1, z = [e20, e20 + s * 0.3 * a].sort(function (x, y) { return x - y; });
-      plan = { zone: z, sl: e20 - s * 1.5 * a, tp: e20 + s * cfg.rr * 1.5 * a, side: planSide, above: P.c[i] > z[1] };
-    }
-    var horizon = H.tf !== P.tf ? Math.max(3, Math.min(12, Math.floor(TF_SECONDS[H.tf] / TF_SECONDS[P.tf]))) : 4;
-    return { symbol: symbol, tf: P.tf, price: P.c[i], signal: sig, sides: ev.sides, verdict: verdict, bias: bias, total: total,
-      rsi: P.rsi[i], adx: P.adx[i], atr: a, atr_htf: (j >= 0 && !isNaNf(H.atr[j])) ? H.atr[j] : 0,
-      resistance: lv[0], support: lv[1], plan: plan, focus: ev.sides[planSide], bar_time: P.close_t[i],
-      prob: riseProbability(P, H, horizon), horizon_sec: horizon * TF_SECONDS[P.tf] };
-  }
-
-  // ---------------------------------------------------------------- tarixiy sinov
-  function runBacktest(P, H, cfg, feeRate, spread, start) {
-    cfg = cfg || DEFAULT_CFG; feeRate = feeRate === undefined ? 0.0005 : feeRate; spread = spread || 0;
-    var trades = [], n = P.n, i = Math.max(MIN_BARS, start || 0);
-    while (i < n - 1) {
-      var sig = evaluate(P, i, H, cfg, "", spread).signal;
-      if (!sig) { i++; continue; }
-      var s = sig.side === "BUY" ? 1 : -1, eI = i + 1, entry = P.o[eI] + (s > 0 ? spread : 0), sl = sig.sl, risk = s * (entry - sl);
-      if (risk <= 0) { i++; continue; }
-      var tp = entry + s * cfg.rr * risk, curSl = sl, be = false, exitP = null, reason = "END", j;
-      for (j = eI; j < n; j++) {
-        var o = P.o[j], h = P.h[j], l = P.l[j], fav;
-        if (s > 0) {
-          if (j > eI && o <= curSl) { exitP = o; reason = be ? "BE" : "SL"; }
-          else if (l <= curSl) { exitP = curSl; reason = be ? "BE" : "SL"; }
-          else if (j > eI && o >= tp) { exitP = o; reason = "TP"; }
-          else if (h >= tp) { exitP = tp; reason = "TP"; }
-          fav = h;
-        } else {
-          var oa = o + spread, ha = h + spread, la = l + spread;
-          if (j > eI && oa >= curSl) { exitP = oa; reason = be ? "BE" : "SL"; }
-          else if (ha >= curSl) { exitP = curSl; reason = be ? "BE" : "SL"; }
-          else if (j > eI && oa <= tp) { exitP = oa; reason = "TP"; }
-          else if (la <= tp) { exitP = tp; reason = "TP"; }
-          fav = la;
-        }
-        if (exitP !== null) break;
-        if (!be && cfg.breakeven_r > 0 && s * (fav - entry) >= cfg.breakeven_r * risk) { curSl = entry + s * 0.1 * risk; be = true; }
-        if (be && cfg.trailing_atr > 0 && !isNaNf(P.atr[j])) { var tr = P.c[j] - s * cfg.trailing_atr * P.atr[j]; if (s * (tr - curSl) > 0) curSl = tr; }
-      }
-      if (exitP === null) { exitP = P.c[n - 1]; reason = "END"; j = n - 1; }
-      var r = s * (exitP - entry) / risk - feeRate * (entry + exitP) / risk;
-      if (reason === "BE" && r > 0) reason = "BE+";
-      trades.push({ side: sig.side, entry_time: P.t[eI], exit_time: P.t[j], entry: entry, exit: exitP, sl: sl, tp: tp, r: r, reason: reason });
-      i = j + 1 + Math.max(0, cfg.cooldown_sham);
-    }
-    return trades;
-  }
-  function summary(trades, riskPct) {
-    riskPct = riskPct || 1; var n = trades.length;
-    if (!n) return { n: 0 };
-    var tp = 0, sl = 0, be = 0, end = 0, gw = 0, gl = 0, tot = 0, eq = 0, peak = 0, dd = 0, wins = 0, bal = 1;
-    trades.forEach(function (t) {
-      if (t.reason === "TP") tp++; else if (t.reason === "SL") sl++; else if (t.reason.indexOf("BE") === 0) be++; else end++;
-      if (t.r > 0) { gw += t.r; wins++; } else if (t.r < 0) gl -= t.r;
-      tot += t.r; eq += t.r; peak = Math.max(peak, eq); dd = Math.max(dd, peak - eq); bal *= 1 + t.r * riskPct / 100;
-    });
-    return { n: n, tp: tp, sl: sl, be: be, end: end, hit_rate: (tp + sl) ? tp / (tp + sl) : null, win_rate: wins / n,
-      pf: gl > 0 ? gw / gl : (gw > 0 ? Infinity : null), total_r: tot, avg_r: tot / n, max_dd_r: dd, return_pct: (bal - 1) * 100 };
-  }
-
-  var api = { TF_SECONDS: TF_SECONDS, TF_LABEL: TF_LABEL, TF_LADDER: TF_LADDER, MIN_BARS: MIN_BARS, DEFAULT_CFG: DEFAULT_CFG,
-    BUCKET_UZ: BUCKET_UZ, TREND_UZ: TREND_UZ, prepare: prepare, evaluate: evaluate, marketView: marketView, tfBias: tfBias,
-    riseProbability: riseProbability, keyLevels: keyLevels, runBacktest: runBacktest, summary: summary, fmtPrice: fmtPrice,
-    ema: ema, rsi: rsi, adx: adx, macdHist: macdHist };
-  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.MTCore = api;
-})(typeof window !== "undefined" ? window : this);
-
-</script>
+<script src="core.js"></script>
 <script>
 (function () {
   "use strict";
@@ -749,6 +394,7 @@ body.no-scroll { overflow: hidden; }
   };
   var DEF = { balance: 100, risk: 1, rr: 2, min_tasdiq: 3, adx_min: 20, theme: "" };
   var S = Object.assign({}, DEF, store.get("settings", {}));
+  if (!(+S.min_tasdiq >= 1)) S.min_tasdiq = 1;
   function cfg() { return { min_tasdiq: +S.min_tasdiq, rr: +S.rr, adx_min: +S.adx_min, breakeven_r: 1, trailing_atr: 0, cooldown_sham: 4 }; }
   function applyTheme() {
     if (S.theme) document.documentElement.setAttribute("data-theme", S.theme); else document.documentElement.removeAttribute("data-theme");
@@ -854,8 +500,8 @@ body.no-scroll { overflow: hidden; }
     $("#srcName").textContent = ok ? SOURCES[srcIdx].name : "aloqa yo'q";
     var info = $("#srcInfo");
     if (info) info.innerHTML = ok
-      ? "Hozir narxlar <b>" + esc(SOURCES[srcIdx].name) + "</b> dan olinmoqda. Biri ishlamasa, ilova keyingisiga o'zi o'tadi: Binance Futures → Binance Spot → Binance (zaxira) → Bybit → OKX."
-      : "Hech bir manbaga ulanib bo'lmadi. Internetni tekshiring. Binance mamlakatingizda bloklangan bo'lsa, VPN yoqib ko'ring.";
+      ? "Narx manbasi: " + esc(SOURCES[srcIdx].name) + ". Ishlamasa, keyingisiga o'zi o'tadi."
+      : "Narx manbasiga ulanib bo'lmadi. Internetni tekshiring yoki VPN yoqing.";
   }
   function withSource(fn) {
     var k = 0, lastErr = null;
@@ -909,11 +555,11 @@ body.no-scroll { overflow: hidden; }
   function hm(ms) { var d = new Date(ms); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
   function human(sec) { if (sec < 3600) return Math.round(sec / 60) + " daqiqa"; if (sec < 86400) return Math.round(sec / 3600) + " soat"; if (sec < 604800) return Math.round(sec / 86400) + " kun"; return Math.round(sec / 604800) + " hafta"; }
   function errMsg(e, raw) {
-    if (e && e.code === "FOREX") return '<div class="err">Forex juftlari (EURUSD va boshqalar) bu ilovada yo\'q — ular XM/Exness (MT5) orqali ishlaydi. Kripto juftni yozing: BTC, ETH, SOL, DOGE, oltin…</div>';
-    if (e && e.code === "NOSYM") return '<div class="err">"' + esc(raw) + '" topilmadi. Masalan: BTC, ETH, SOL, DOGE, PEPE, oltin.</div>';
-    if (INFRAME) return '<div class="warnbox"><b>Ilova boshqa ilova ichida ochilgan</b> (masalan Claude yoki Telegram oldindan ko\'rish oynasida). Bunday oynalar sahifaga internetga ulanishni taqiqlaydi, shuning uchun narxlar kelmayapti.<br><br>Ilovani <b>Safari</b> (yoki Chrome) da o\'z manzili orqali oching: qo\'llanmadagi GitHub Pages bo\'limiga qarang.</div>';
-    if (location.protocol === "file:") return '<div class="warnbox"><b>Ilova fayl sifatida ochilgan.</b> Telefon fayl ko\'rgichi sahifaga internetga ulanishga ruxsat bermasligi mumkin. Uni GitHub Pages\'ga joylab, Safari\'da manzil orqali oching.</div>';
-    return '<div class="err">Narxlarni olib bo\'lmadi. Ilova 5 ta manbani sinab ko\'rdi (Binance Futures, Binance Spot, zaxira, Bybit, OKX), hech biri javob bermadi.<br><br>Tekshirish: Safari\'da <span class="mono">api.binance.com/api/v3/ping</span> manzilini oching. U ochilmasa, internetingizda Binance bloklangan — VPN yoqing.<br><button class="btn sm ghost" style="margin-top:8px" data-retry="1">Qayta urinish</button></div>';
+    if (e && e.code === "FOREX") return '<div class="err">Forex juftlari yo\'q. Kripto yoki oltin yozing: BTC, ETH, SOL, oltin.</div>';
+    if (e && e.code === "NOSYM") return '<div class="err">"' + esc(raw) + '" topilmadi. Masalan: BTC, ETH, SOL, oltin.</div>';
+    if (INFRAME) return '<div class="warnbox">Narxlar kelmayapti: ilova boshqa ilova ichida ochilgan. Uni Safari yoki Chrome\'da oching.</div>';
+    if (location.protocol === "file:") return '<div class="warnbox">Ilova fayl sifatida ochilgan. Uni sayt manzili orqali oching.</div>';
+    return '<div class="err"><span>Narxlarni olib bo\'lmadi. Internetni tekshiring yoki VPN yoqing.</span><button class="btn sm ghost" data-retry="1">Qayta urinish</button></div>';
   }
   function baseAsset(sym) { return sym.replace(/(USDT|USDC)$/, "").replace(/^1000/, "1000×"); }
   function fmtQty(q) { return q >= 100 ? q.toFixed(1) : q >= 1 ? q.toFixed(3) : q.toPrecision(3); }
@@ -921,18 +567,19 @@ body.no-scroll { overflow: hidden; }
 
   // ================================================================== TAHLIL
   var lastView = null, reqId = 0, refreshTimer = null;
+  var SLIPPAGE = 0.0003; // tarixiy sinovda har bir kirish/chiqishga 0.03% sirpanish qo'shiladi
   function analyze(raw, tf, silent) {
     tf = tf || curTf;
     var my = ++reqId, out = $("#result");
     if (refreshTimer) { clearTimeout(refreshTimer); refreshTimer = null; }
-    if (!silent) out.innerHTML = '<div class="skeleton"></div><div class="skeleton" style="height:260px"></div>';
+    if (!silent) out.innerHTML = '<div class="skeleton" style="height:300px"></div><div class="skeleton" style="height:340px"></div>';
     withSource(function (src) { return resolve(src, raw).then(function (sym) { return loadSet(src, sym, tf, 1500); }); })
       .then(function (set) {
         if (my !== reqId) return;
-        if (set.pr.length < 60) { out.innerHTML = '<div class="err">' + esc(set.sym) + ": " + C.TF_LABEL[tf] + " bo'yicha ma'lumot juda kam.</div>"; return; }
+        if (set.pr.length < 60) { out.innerHTML = '<div class="err">' + esc(set.sym) + ": " + C.TF_LABEL[tf] + " uchun ma'lumot kam. Boshqa taymfreymni tanlang.</div>"; return; }
         var x = viewFrom(set), bt = null;
         if (tf !== "1w" && tf !== "1M" && x.P.n >= C.MIN_BARS + 50) {
-          var trades = C.runBacktest(x.P, x.H, cfg(), set.src.fee, 0);
+          var trades = C.runBacktest(x.P, x.H, cfg(), set.src.fee + SLIPPAGE, 0);
           bt = C.summary(trades, +S.risk); bt.trades = trades;
           bt.days = Math.max(1, Math.round(x.P.n * C.TF_SECONDS[tf] / 86400));
         }
@@ -959,7 +606,7 @@ body.no-scroll { overflow: hidden; }
       if (document.visibilityState !== "visible" || $("#tab-tahlil").hidden) { refreshTimer = setTimeout(tick, 15000); return; }
       analyze(sym, tf, true);
     }, delay);
-    var st = $("#nextUpd"); if (st) st.textContent = "yangilanadi " + hm(Date.now() + delay);
+    nextUpdText = hm(Date.now() + delay) + " da yangilanadi"; var st = $("#nextUpd"); if (st) st.textContent = nextUpdText;
   }
 
   // ================================================================== barcha taymfreymlar
@@ -977,155 +624,163 @@ body.no-scroll { overflow: hidden; }
         try { return { tf: t, v: C.marketView(sym, C.prepare(R[t], t), C.prepare(R[lad[0]], lad[0]), C.prepare(R[lad[1]].length ? R[lad[1]] : R[lad[0]], lad[1]), cfg(), 0) }; }
         catch (e) { return { tf: t, v: null }; }
       });
-      if (lastView && lastView.v.symbol === sym) { lastView.mtf = out; renderMtf(out); }
+      if (lastView && lastView.v.symbol === sym) { lastView.mtf = out; renderMtf(out); refreshInsight(lastView); }
     });
   }
   function renderMtf(list) {
     var box = $("#mtf"); if (!box) return;
-    if (!list) { box.innerHTML = '<div class="eyebrow">Barcha taymfreymlar</div><div class="skeleton" style="height:150px;border:0"></div>'; return; }
-    var w = { "5m": 0.5, "15m": 1, "1h": 1.5, "4h": 2, "1d": 2.5 }, num = 0, den = 0, h = '<div class="eyebrow">Barcha taymfreymlar</div>';
+    if (!list) { box.innerHTML = '<div class="card-h"><b>Taymfreymlar</b></div><div class="skeleton" style="height:56px"></div>'; return; }
+    var w = { "5m": 0.5, "15m": 1, "1h": 1.5, "4h": 2, "1d": 2.5 }, num = 0, den = 0, cells = "";
     list.forEach(function (r) {
-      var v = r.v;
-      if (!v) { h += '<div class="mtf-row"><span class="mono">' + C.TF_LABEL[r.tf] + '</span><span class="small muted">ma\'lumot yetarli emas</span><span></span></div>'; return; }
-      num += v.total * w[r.tf]; den += w[r.tf];
-      var vd = VERD[v.verdict], label = v.signal ? v.signal.side : vd[1] + (v.verdict === "WAIT_BUY" ? " · BUY" : v.verdict === "WAIT_SELL" ? " · SELL" : "");
-      var p = v.prob && v.prob.p_up !== null ? " · o'sish " + Math.round(v.prob.p_up * 100) + "%" : "";
-      h += '<button type="button" class="mtf-row" data-mtf="' + r.tf + '" aria-current="' + (r.tf === curTf) + '"><span class="mono">' + C.TF_LABEL[r.tf] + "</span>" +
-        '<div class="meter"><i style="' + (v.total >= 0 ? "left:50%;width:" : "right:50%;width:") + Math.min(50, Math.abs(v.total) * 50) + "%;background:" + (v.total >= 0 ? "var(--buy)" : "var(--sell)") + '"></i></div>' +
-        '<span class="pill ' + (v.signal ? (v.signal.side === "BUY" ? "buy" : "sell") : vd[0]) + '">' + label + "</span>" +
-        '<span class="meta">trend ' + (v.total >= 0 ? "+" : "") + Math.round(v.total * 100) + "% · RSI " + v.rsi.toFixed(0) + " · ADX " + v.adx.toFixed(0) + p + "</span></button>";
+      var v = r.v, cls = "flat", word = "—";
+      if (v) {
+        num += v.total * w[r.tf]; den += w[r.tf];
+        if (v.signal) { cls = v.signal.side === "BUY" ? "buy" : "sell"; word = v.signal.side; }
+        else if (v.total >= 0.25) { cls = "buy"; word = "↑"; }
+        else if (v.total <= -0.25) { cls = "sell"; word = "↓"; }
+      }
+      cells += '<button type="button" class="tf-t ' + cls + '" data-mtf="' + r.tf + '" aria-current="' + (r.tf === curTf) + '"><b>' + C.TF_LABEL[r.tf] + "</b><span>" + word + "</span></button>";
     });
-    if (den) {
-      var t = num / den, word = t >= 0.4 ? ["buy", "Kuchli BUY tomon"] : t >= 0.15 ? ["buy", "BUY tomonga moyil"] : t <= -0.4 ? ["sell", "Kuchli SELL tomon"] : t <= -0.15 ? ["sell", "SELL tomonga moyil"] : ["flat", "Taymfreymlar bir-biriga qarshi — aniq yo'nalish yo'q"];
-      h += '<div class="consensus"><span>Xulosa</span><span class="pill ' + word[0] + '">' + word[1] + "</span></div>";
-    }
-    box.innerHTML = h;
+    var t = den ? num / den : 0;
+    var sum = !den ? null : t >= 0.4 ? ["up", "Kuchli o'sish"] : t >= 0.15 ? ["up", "O'sishga moyil"] : t <= -0.4 ? ["dn", "Kuchli tushish"] : t <= -0.15 ? ["dn", "Tushishga moyil"] : ["muted", "Aralash"];
+    box.innerHTML = '<div class="card-h"><b>Taymfreymlar</b>' + (sum ? '<span class="small ' + sum[0] + '" style="font-weight:650">' + sum[1] + "</span>" : "") + '</div><div class="tfs">' + cells + "</div>";
   }
 
   var VERD = {
-    BUY: ["buy", "BUY", "Sotib olish — kirish signali bor"],
-    SELL: ["sell", "SELL", "Sotish — kirish signali bor"],
-    WAIT_BUY: ["wait", "KUTING", "Yo'nalish BUY (o'sish) tomonga, lekin hozir yaxshi kirish nuqtasi emas"],
-    WAIT_SELL: ["wait", "KUTING", "Yo'nalish SELL (tushish) tomonga, lekin hozir yaxshi kirish nuqtasi emas"],
-    WAIT: ["flat", "KUTING", "Aniq yo'nalish yo'q — bozor yonlama. Bunday paytda savdo qilmagan ma'qul."]
+    BUY: ["buy", "BUY"], SELL: ["sell", "SELL"], WAIT_BUY: ["wait", "KUTING"], WAIT_SELL: ["wait", "KUTING"], WAIT: ["flat", "KUTING"]
   };
+  var nextUpdText = "";
   function strength(n) { var h = '<span class="strength" aria-label="kuch ' + n + ' / 6">'; for (var i = 0; i < 6; i++) h += '<i class="' + (i < n ? "on" : "") + '"></i>'; return h + "</span>"; }
+  function pairOf(sym) { var m = /^(.*?)(USDT|USDC)$/.exec(sym); return m ? [m[1].replace(/^1000/, "1000"), m[2]] : [sym, ""]; }
+  function chg24(Pp) {
+    var i = Pp.n - 1, t = Pp.t[i] - 86400000, k = i;
+    while (k > 0 && Pp.t[k] > t) k--;
+    return k < i && Pp.c[k] ? (Pp.c[i] / Pp.c[k] - 1) * 100 : null;
+  }
   function calcLine(sym, entry, sl) {
     var bal = +S.balance, rp = +S.risk;
     if (!(bal > 0) || !(rp > 0) || !(Math.abs(entry - sl) > 0)) return "";
     var risk = bal * rp / 100, qty = risk / Math.abs(entry - sl), notional = qty * entry, lev = Math.max(1, Math.ceil(notional / bal));
-    return '<div class="calc">Balans <b>' + bal + '</b> USDT, risk ' + rp + "% (<b>" + risk.toFixed(2) + "</b> USDT) bo'lsa: hajm <b>" + fmtQty(qty) + " " + esc(baseAsset(sym)) +
-      "</b> ≈ <b>" + notional.toFixed(2) + "</b> USDT, kamida <b>" + lev + "×</b> leverage. SL ga tegsa zarar ≈ " + risk.toFixed(2) + " USDT.</div>";
+    return '<div class="calc"><span>Hajm <b>' + fmtQty(qty) + " " + esc(baseAsset(sym)) + "</b></span><span>Leverage <b>" + lev + "×</b></span><span>Zarar SL da <b>" + risk.toFixed(2) + " USDT</b></span></div>";
   }
-  function render(L) {
-    var v = L.v, sig = v.signal, vd = VERD[v.verdict], h = "";
-    h += '<div class="card chart-card" id="chartCard"><div class="chart-bar"><div class="chart-title"><b>' + esc(v.symbol) + "</b> · " + C.TF_LABEL[v.tf] +
-      ' <span class="live" id="liveDot" title="jonli narx"></span></div>' +
-      '<button type="button" class="icon-btn" id="fsBtn" aria-label="To\'liq ekran">⤢</button>' +
-      '<button type="button" class="btn sm pro-btn" id="proBtn">⚡ Tahlil qil</button></div>' +
-      '<div class="lwc-wrap"><div class="ohlc mono" id="ohlc"></div>' + (window.LightweightCharts ? '<div class="lwc" id="lwc"></div>' : '<canvas class="chart" id="chart" role="img" aria-label="Narx grafigi"></canvas>') + "</div>" +
-      '<div class="legend"><span style="--c:var(--accent)">EMA20</span><span style="--c:var(--muted)">EMA50</span><span style="--c:var(--wait)">EMA200</span><span style="--c:var(--line)">S/R darajalar</span></div></div>';
-    h += '<div class="card verdict"><div class="v-head"><div><div class="v-sym">' + esc(v.symbol) + '</div><div class="small muted">' + C.TF_LABEL[v.tf] + " · " + esc(L.set.src.name) + " · " + hm(v.bar_time) + ' shamcha · <span id="nextUpd"></span></div></div>' +
-      '<div class="v-price">' + P(v.price) + "</div></div>";
-    h += '<div class="v-band ' + vd[0] + '"><div class="v-word">' + vd[1] + '</div><div class="v-sub">' + vd[2] + "</div>" +
-      (sig ? '<div class="small">Kuch: ' + strength(sig.score) + " " + sig.score + "/6</div>" : "") + "</div>";
-    if (sig) {
-      h += '<div class="levels3"><div class="lv"><div class="eyebrow">Kirish</div><div class="num">' + P(sig.entry) + '</div><div class="pct">hozir</div></div>' +
-        '<div class="lv sl"><div class="eyebrow">Stop-loss</div><div class="num">' + P(sig.sl) + '</div><div class="pct">' + pct(sig.sl, sig.entry) + "</div></div>" +
-        '<div class="lv tp"><div class="eyebrow">Take-profit</div><div class="num">' + P(sig.tp) + '</div><div class="pct">' + pct(sig.tp, sig.entry) + "</div></div></div>";
-      h += '<div class="v-foot">' + calcLine(v.symbol, sig.entry, sig.sl) + "</div>";
-    } else if (v.plan) {
-      var pl = v.plan, turn = pl.side === "BUY" ? "yuqoriga" : "pastga";
-      h += '<div class="levels3"><div class="lv"><div class="eyebrow">Kirish zonasi</div><div class="num">' + P(pl.zone[0]) + '</div><div class="pct">– ' + P(pl.zone[1]) + "</div></div>" +
-        '<div class="lv sl"><div class="eyebrow">Taxminiy SL</div><div class="num">' + P(pl.sl) + "</div></div>" +
-        '<div class="lv tp"><div class="eyebrow">Taxminiy TP</div><div class="num">' + P(pl.tp) + "</div></div></div>";
-      h += '<div class="v-foot"><div class="small">Reja: narx shu zonaga kelib, ' + C.TF_LABEL[v.tf] + " shamcha " + turn + " burilib yopilsa — " + pl.side + ".</div></div>";
+  function heroHtml(L, R) {
+    var v = L.v, sig = v.signal, p = R.plan, cls, word, sub;
+    if (sig) { cls = sig.side === "BUY" ? "buy" : "sell"; word = sig.side; sub = "Hozir kirish mumkin · kuch " + sig.score + "/6"; }
+    else if (R.side) { cls = "wait"; word = "KUTING"; sub = (R.side === "BUY" ? "O'sishga" : "Tushishga") + " moyil — zonaga qaytishini kuting"; }
+    else { cls = "flat"; word = "KUTING"; sub = "Aniq yo'nalish yo'q — savdo qilmang"; }
+    var pr = pairOf(v.symbol), ch = chg24(L.P), h = "";
+    h += '<div class="card hero ' + cls + '"><div class="h-top"><div><div class="h-sym">' + esc(pr[0]) + (pr[1] ? "<span>/" + pr[1] + "</span>" : "") + "</div>" +
+      '<div class="h-meta">' + C.TF_LABEL[v.tf] + ' · <span id="nextUpd">' + esc(nextUpdText) + "</span></div></div>" +
+      '<div class="h-px"><div class="v-price">' + P(v.price) + "</div>" + (ch === null ? "" : '<div class="chg ' + (ch >= 0 ? "up" : "dn") + '">' + (ch >= 0 ? "+" : "") + ch.toFixed(2) + "% · 24 soat</div>") + "</div></div>";
+    h += '<div class="h-main"><div><div class="v-word">' + word + '</div><div class="v-sub">' + sub + "</div></div>" +
+      (R.side ? '<div class="conf"><div class="conf-n">' + R.conf + '%</div><div class="small">ishonch</div></div>' : "") + "</div>";
+    if (R.side) h += '<div class="confbar"><i class="' + cls + '" style="width:' + R.conf + '%"></i></div>';
+    if (p) {
+      var e = (p.zone[0] + p.zone[1]) / 2;
+      h += '<div class="lv-grid"><div class="lv"><span>' + (p.type === "market" ? "Kirish" : "Kirish zonasi") + "</span><b>" + (p.zone[0] === p.zone[1] ? P(p.zone[0]) : P(p.zone[0]) + " – " + P(p.zone[1])) + "</b><em>" + (p.type === "market" ? "hozirgi narx" : p.far ? "narx hali uzoqda" : "limit buyurtma") + "</em></div>" +
+        '<div class="lv sl"><span>Stop-loss</span><b>' + P(p.sl) + "</b><em>" + pct(p.sl, e) + "</em></div>" +
+        '<div class="lv tp"><span>TP1 · yarmini yoping</span><b>' + P(p.tp1) + "</b><em>" + pct(p.tp1, e) + "</em></div>" +
+        '<div class="lv tp"><span>TP2</span><b>' + P(p.tp2) + "</b><em>" + pct(p.tp2, e) + "</em></div></div>";
+      h += calcLine(v.symbol, e, p.sl);
+    } else if (R.upL || R.dnL) {
+      h += '<div class="trig">' + (R.upL ? '<div><span>Yuqorida yopilsa → <b class="up">BUY</b></span><b>' + P(R.upL) + "</b></div>" : "") +
+        (R.dnL ? '<div><span>Pastda yopilsa → <b class="dn">SELL</b></span><b>' + P(R.dnL) + "</b></div>" : "") + "</div>";
+    }
+    h += '<div class="h-act"><button type="button" class="btn ghost sm" id="addWatch">＋ Kuzatuv</button>' +
+      (sig ? '<button type="button" class="btn sm" id="trackSig">Natijani kuzatish</button>' : "") +
+      '<button type="button" class="btn ghost sm share" id="shareBtn" aria-label="Ulashish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button></div></div>';
+    return h;
+  }
+  function reasonsHtml(R) {
+    function li(t, k) { return '<li><span class="ic ' + (k === "up" ? "ok" : k === "down" ? "no" : k) + '">' + ({ ok: "✓", no: "✕", up: "↑", down: "↓" }[k] || "•") + "</span><span>" + esc(t) + "</span></li>"; }
+    var items, title;
+    if (R.side) {
+      title = "Nega " + R.side + "?";
+      items = R.pros.slice(0, 3).map(function (x) { return li(x.text, "ok"); }).concat(R.cons.slice(0, 2).map(function (x) { return li(x.text, "no"); }));
     } else {
-      h += '<div class="v-foot"></div>';
+      title = "Bozor holati";
+      items = R.neutral.slice().sort(function (a, b) { return Math.abs(b.w) - Math.abs(a.w); }).slice(0, 4).map(function (x) { return li(x.text, x.w > 0.5 ? "up" : x.w < -0.5 ? "down" : "na"); });
     }
-    h += "</div>";
-
-    h += '<div class="actions"><button class="btn ghost sm" id="addWatch">＋ Kuzatuv</button>' +
-      (sig ? '<button class="btn sm" id="trackSig">Signalni kuzatish</button>' : "") +
-      '<button class="btn ghost sm" id="reAn" aria-label="Yangilash">↻ Yangilash</button></div>';
-    h += '<div class="card" id="mtf"></div>';
-    h += '<div class="group-title">Batafsil</div><div class="card group">';
-
-    var pr = v.prob;
-    var probVal = pr && pr.p_up !== null && pr.p_up !== undefined ? Math.round(pr.p_up * 100) + "% o'sish" : "—", fb = "";
-    if (pr && pr.p_up !== null && pr.p_up !== undefined) {
-      var up = Math.round(pr.p_up * 100);
-      fb += '<div class="pbar"><div class="u" style="width:' + Math.max(up, 12) + '%">' + up + '%</div><div class="d">' + (100 - up) + "%</div></div>" +
-        '<div class="note">Shu juft tarixida hozirgidek holat (' + C.BUCKET_UZ[String(pr.bucket)] + ") " + pr.cases + " marta bo'lgan; odatda narx " + Math.round(pr.base * 100) +
-        "% hollarda o'sadi. O'rtacha harakat ±" + (pr.avg_move * 100).toFixed(2) + "%.</div>";
-      if (Math.abs(pr.p_up - 0.5) < 0.06) fb += '<div class="note">Bu deyarli 50/50: qisqa muddatda yo\'nalishni hech kim aniq bilolmaydi. Foyda to\'g\'ri kirish nuqtasi, stop-loss va 1:2 nisbatdan keladi.</div>';
-    } else fb += '<div class="note">Tarixiy ma\'lumot yetarli emas.</div>';
-    h += fold("prob", "O'sish ehtimoli · " + human(v.horizon_sec), probVal, fb);
-
-    fb = "";
-    v.bias.forEach(function (b) {
-      var val = b[1], w = Math.abs(val) / 5 * 50, col = val > 0 ? "var(--buy)" : "var(--sell)";
-      var pos = val >= 0 ? "left:50%;width:" + w + "%" : "right:50%;width:" + w + "%";
-      var tag = val >= 3 ? ["up", "o'suvchi"] : val >= 1 ? ["up", "biroz o'suvchi"] : val <= -3 ? ["dn", "tushuvchi"] : val <= -1 ? ["dn", "biroz tushuvchi"] : ["fl", "yonlama"];
-      fb += '<div class="trend-row"><span class="mono">' + C.TF_LABEL[b[0]] + '</span><div class="meter"><i style="' + pos + ";background:" + col + '"></i></div><span class="tag ' + tag[0] + '">' + tag[1] + "</span></div>";
-    });
-    var adxW = v.adx >= 25 ? "kuchli trend" : v.adx >= 20 ? "o'rtacha" : "kuchsiz / yonlama";
-    fb += '<div class="small muted">RSI <span class="mono">' + v.rsi.toFixed(0) + '</span> · ADX <span class="mono">' + v.adx.toFixed(0) + "</span> (" + adxW + ")</div>";
-    h += fold("trend", "Trend", "ADX " + v.adx.toFixed(0), fb);
-
-    if (v.resistance.length || v.support.length) {
-      h += fold("lvl", "Darajalar · " + C.TF_LABEL[L.set.htf], (v.support.length + v.resistance.length) + " ta", '<div class="kv">' +
-        '<div><div class="eyebrow">Qarshilik (yuqorida)</div><div class="num" style="color:var(--sell)">' + (v.resistance.map(P).join("<br>") || "—") + "</div></div>" +
-        '<div><div class="eyebrow">Qo\'llab-quvvatlash</div><div class="num" style="color:var(--buy)">' + (v.support.map(P).join("<br>") || "—") + "</div></div></div>");
+    if (!items.length) return "";
+    return '<div class="card-h"><b>' + title + '</b></div><ul class="list">' + items.join("") + "</ul>";
+  }
+  function detailsHtml(L) {
+    var v = L.v, h = "", fb;
+    var res = v.resistance.filter(function (x) { return x > v.price; }), sup = v.support.filter(function (x) { return x < v.price; });
+    if (res.length || sup.length) {
+      fb = '<div class="kv"><div><span>Qarshilik</span>' + (res.map(function (x) { return '<b class="dn">' + P(x) + "</b>"; }).join("") || "<b>—</b>") + "</div>" +
+        "<div><span>Tayanch</span>" + (sup.map(function (x) { return '<b class="up">' + P(x) + "</b>"; }).join("") || "<b>—</b>") + "</div></div>";
+      h += fold("lvl", "Muhim darajalar", C.TF_LABEL[L.set.htf], fb);
     }
-
+    var bt = L.bt;
+    if (bt) {
+      if (bt.n < 5) fb = '<div class="note">So\'nggi ' + bt.days + " kunda signal juda kam (" + bt.n + ") — statistika yo'q.</div>";
+      else {
+        fb = '<div class="kv"><div><span>Signallar</span><b>' + bt.n + "</b></div>" +
+          "<div><span>Aniqlik (TP / SL)</span><b>" + (bt.hit_rate === null ? "—" : Math.round(bt.hit_rate * 100) + "%") + "</b></div>" +
+          "<div><span>Foyda omili</span><b>" + (bt.pf === Infinity ? "∞" : bt.pf === null ? "—" : bt.pf.toFixed(2)) + "</b></div>" +
+          "<div><span>Eng katta pasayish</span><b>−" + bt.max_dd_r.toFixed(1) + "R</b></div></div>";
+        fb += equitySvg(bt.trades);
+        fb += '<div class="trades">' + bt.trades.slice(-5).reverse().map(function (t) {
+          var d = new Date(t.entry_time);
+          return '<div><span class="muted">' + d.getDate() + "." + (d.getMonth() + 1) + " " + hm(t.entry_time) + '</span><span class="' + (t.side === "BUY" ? "up" : "dn") + '">' + t.side + "</span><span>" + P(t.entry) + '</span><b class="' + (t.r > 0 ? "up" : t.r < 0 ? "dn" : "muted") + '">' + (t.r >= 0 ? "+" : "") + t.r.toFixed(2) + "R</b></div>";
+        }).join("") + "</div>";
+        fb += '<div class="note">So\'nggi ' + bt.days + " kun, komissiya va slippage bilan. 1R = bitta savdodagi risk.</div>";
+      }
+      h += fold("bt", "Strategiya natijasi", bt.n < 5 ? bt.n + " signal" : (bt.total_r >= 0 ? "+" : "") + bt.total_r.toFixed(1) + "R", fb);
+    }
     var f = v.focus;
     if (f && f.required.length && f.required[0].key !== "data") {
       var okN = f.required.filter(function (c) { return c.ok; }).length;
       fb = '<ul class="list">';
       f.required.forEach(function (c) {
         if ((c.key === "spike" || c.key === "sl" || c.key === "spread") && c.ok) return;
-        fb += '<li><span class="' + (c.ok ? "ok-i" : "no-i") + '">' + (c.ok ? "✓" : "✗") + "</span><span>" + esc(c.text) + "</span></li>";
+        fb += '<li><span class="ic ' + (c.ok ? "ok" : "no") + '">' + (c.ok ? "✓" : "✕") + "</span><span>" + esc(c.text) + "</span></li>";
       });
-      f.confirms.forEach(function (c) { fb += '<li><span class="' + (c.ok ? "ok-i" : "na-i") + '">' + (c.ok ? "✓" : "·") + "</span><span>" + esc(c.text) + "</span></li>"; });
+      f.confirms.forEach(function (c) { fb += '<li><span class="ic ' + (c.ok ? "ok" : "na") + '">' + (c.ok ? "✓" : "•") + "</span><span>" + esc(c.text) + "</span></li>"; });
       fb += "</ul>";
-      h += fold("check", f.side + " uchun tekshiruv", okN + "/" + f.required.length + " shart", fb);
+      h += fold("check", f.side + " signal shartlari", okN + "/" + f.required.length, fb);
     }
-
-    var bt = L.bt;
-    if (bt) {
-      fb = '<div class="small muted">' + esc(v.symbol) + " · " + C.TF_LABEL[v.tf] + ", so'nggi " + bt.days + " kun</div>";
-      if (bt.n < 5) fb += '<div class="note">Signallar juda kam (' + bt.n + ") — statistika yetarli emas.</div>";
-      else {
-        var good = bt.total_r > 0 && bt.pf > 1.1;
-        fb += '<div class="kv"><div><div class="eyebrow">Signallar</div><div class="num">' + bt.n + '</div><div class="small muted">TP ' + bt.tp + " · SL " + bt.sl + " · zararsiz " + bt.be + "</div></div>" +
-          '<div><div class="eyebrow">Aniqlik</div><div class="num">' + (bt.hit_rate === null ? "—" : Math.round(bt.hit_rate * 100) + "%") + '</div><div class="small muted">TP / (TP + SL)</div></div>' +
-          '<div><div class="eyebrow">Foyda omili</div><div class="num">' + (bt.pf === Infinity ? "∞" : bt.pf === null ? "—" : bt.pf.toFixed(2)) + '</div><div class="small muted">1 dan katta — foyda</div></div>' +
-          '<div><div class="eyebrow">Jami</div><div class="num" style="color:' + (bt.total_r >= 0 ? "var(--buy)" : "var(--sell)") + '">' + (bt.total_r >= 0 ? "+" : "") + bt.total_r.toFixed(1) + 'R</div><div class="small muted">' + (good ? "foydali" : "zaif") + "</div></div>" +
-          '<div><div class="eyebrow">Eng katta pasayish</div><div class="num">−' + bt.max_dd_r.toFixed(1) + 'R</div><div class="small muted">ketma-ket zararlar</div></div>' +
-          '<div><div class="eyebrow">Balans o\'zgarishi</div><div class="num" style="color:' + (bt.return_pct >= 0 ? "var(--buy)" : "var(--sell)") + '">' + (bt.return_pct >= 0 ? "+" : "") + bt.return_pct.toFixed(1) + '%</div><div class="small muted">har savdoda ' + S.risk + "% risk</div></div></div>";
-        fb += equitySvg(bt.trades);
-        var last = bt.trades.slice(-5).reverse();
-        fb += '<div class="eyebrow">Oxirgi signallar</div><ul class="list">' + last.map(function (t) {
-          var d = new Date(t.entry_time);
-          return '<li><span class="' + (t.r > 0 ? "ok-i" : t.r < 0 ? "no-i" : "na-i") + '">' + (t.r > 0 ? "✓" : t.r < 0 ? "✗" : "·") + '</span><span class="mono small">' + d.getDate() + "." + (d.getMonth() + 1) + " " + hm(t.entry_time) + " " + t.side +
-            " · " + P(t.entry) + " → " + P(t.exit) + " · " + (t.r >= 0 ? "+" : "") + t.r.toFixed(2) + "R (" + t.reason + ")</span></li>";
-        }).join("") + "</ul>";
-      }
-      h += fold("bt", "Strategiya tarixi", bt.n < 5 ? bt.n + " signal" : (bt.total_r >= 0 ? "+" : "") + bt.total_r.toFixed(1) + "R", fb);
-    }
-    h += "</div>";
-    h += '<p class="disclaimer">100% kafolat yo\'q. Har doim stop-loss qo\'ying va balansning 1–2% idan ko\'p risk qilmang.</p>';
+    return h ? '<div class="card group">' + h + "</div>" : "";
+  }
+  function bindHero(L) {
+    var v = L.v, sig = v.signal;
+    var aw = $("#addWatch"); if (aw) { if (watch.indexOf(v.symbol) >= 0) { aw.textContent = "Kuzatuvda ✓"; aw.disabled = true; } aw.onclick = function () { addWatch(v.symbol); aw.textContent = "Kuzatuvda ✓"; aw.disabled = true; }; }
+    var ts = $("#trackSig"); if (ts) ts.onclick = function () { trackSignal(v.symbol, v.tf, sig); ts.textContent = "Kuzatilmoqda ✓"; ts.disabled = true; };
+    var sb = $("#shareBtn"); if (sb) sb.onclick = function () {
+      var t = proSummary(L, L.R) + "\n— MisterTred";
+      if (navigator.share) navigator.share({ text: t }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast("Nusxa olindi"); });
+    };
+  }
+  function refreshInsight(L) {
+    L.R = proAnalyze(L);
+    var hb = $("#hero"), wy = $("#why");
+    if (hb) hb.innerHTML = heroHtml(L, L.R);
+    if (wy) { wy.innerHTML = reasonsHtml(L.R); wy.hidden = !wy.innerHTML; }
+    bindHero(L); drawPlan(L.R);
+  }
+  function render(L) {
+    var v = L.v, h = "";
     var keepRange = lw && lw.sym === v.symbol && lw.tf === v.tf ? lw.chart.timeScale().getVisibleLogicalRange() : null;
+    L.R = proAnalyze(L);
+    h += '<div id="hero">' + heroHtml(L, L.R) + "</div>";
+    h += '<div class="card chart-card" id="chartCard"><div class="chart-bar"><div class="chart-title">' + esc(v.symbol) + " · " + C.TF_LABEL[v.tf] +
+      '<span class="live" id="liveDot" title="jonli narx"></span></div>' +
+      '<button type="button" class="icon-btn" id="fsBtn" aria-label="To\'liq ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>' +
+      '<div class="lwc-wrap"><div class="ohlc" id="ohlc"></div>' + (window.LightweightCharts ? '<div class="lwc" id="lwc"></div>' : '<canvas class="chart" id="chart" role="img" aria-label="Narx grafigi"></canvas>') + "</div>" +
+      '<div class="legend"><span style="--c:var(--accent)">EMA20</span><span style="--c:var(--muted)">EMA50</span><span style="--c:var(--wait)">EMA200</span></div></div>';
+    h += '<div class="card" id="mtf"></div>';
+    var why = reasonsHtml(L.R);
+    h += '<div class="card" id="why"' + (why ? "" : " hidden") + ">" + why + "</div>";
+    h += detailsHtml(L);
+    h += '<p class="disclaimer">100% kafolat yo\'q. Stop-loss qo\'ying, bir savdoda balansning 1–2% idan ko\'p risk qilmang.</p>';
     destroyChart();
     $("#result").innerHTML = h;
     if (window.LightweightCharts) buildChart(L, keepRange); else { drawChart(L); bindChart(); }
     renderMtf(L.mtf);
-    $("#proBtn").onclick = function () { openPro(L); };
     $("#fsBtn").onclick = function () { toggleFs(); };
-    var aw = $("#addWatch"); if (aw) aw.onclick = function () { addWatch(v.symbol); aw.textContent = "Qo'shildi ✓"; aw.disabled = true; };
-    var ts = $("#trackSig"); if (ts) ts.onclick = function () { trackSignal(v.symbol, v.tf, sig); ts.textContent = "Kuzatilmoqda ✓"; ts.disabled = true; };
-    $("#reAn").onclick = function () { analyze(v.symbol, v.tf); };
+    bindHero(L);
   }
   var folds = store.get("folds", {});
   function fold(key, title, value, body) {
@@ -1199,12 +854,9 @@ body.no-scroll { overflow: hidden; }
     function pline(price, color, title, style) {
       lines.push(candle.createPriceLine({ price: price, color: color, lineWidth: 1, lineStyle: style === undefined ? LC.LineStyle.Dashed : style, axisLabelVisible: true, title: title }));
     }
-    v.resistance.filter(function (x) { return x > v.price; }).forEach(function (x, k) { pline(x, css("--muted"), "R" + (k + 1), LC.LineStyle.Dotted); });
-    v.support.filter(function (x) { return x < v.price; }).forEach(function (x, k) { pline(x, css("--muted"), "S" + (k + 1), LC.LineStyle.Dotted); });
-    if (v.signal) { pline(v.signal.entry, css("--accent"), "Kirish", LC.LineStyle.Solid); pline(v.signal.sl, dn, "SL"); pline(v.signal.tp, up, "TP"); }
-    var zoneN = lines.length;
-    if (!v.signal && v.plan) { pline(v.plan.zone[0], css("--wait"), "Zona"); pline(v.plan.zone[1], css("--wait"), ""); }
-    var zoneLines = lines.slice(zoneN);
+    v.resistance.filter(function (x) { return x > v.price; }).forEach(function (x) { pline(x, hexA(dn, 0.55), "", LC.LineStyle.Dotted); });
+    v.support.filter(function (x) { return x < v.price; }).forEach(function (x) { pline(x, hexA(up, 0.55), "", LC.LineStyle.Dotted); });
+    var zoneLines = [];
     // Strategiyaning tarixdagi signallari: ↑ BUY / ↓ SELL, yashil — foyda, qizil — zarar
     var mk = [];
     if (L.bt && L.bt.trades) L.bt.trades.slice(-40).forEach(function (tr) {
@@ -1226,6 +878,7 @@ body.no-scroll { overflow: hidden; }
     showOhlc(cd[cd.length - 1]);
     chart.subscribeCrosshairMove(function (prm) { var d = prm && prm.seriesData ? prm.seriesData.get(candle) : null; showOhlc(d || lw && lw.lastBar || cd[cd.length - 1]); });
     lw = { chart: chart, candle: candle, vol: vol, lines: lines, zoneLines: zoneLines, planLines: [], sym: v.symbol, tf: v.tf, src: L.set.src, lastBar: cd[cd.length - 1], showOhlc: showOhlc };
+    if (L.R) drawPlan(L.R);
     startLive(L);
   }
   function hexA(col, a) {
@@ -1257,7 +910,7 @@ body.no-scroll { overflow: hidden; }
     var c = $("#chartCard"); if (!c) return;
     var on = force === undefined ? !c.classList.contains("fs") : force;
     c.classList.toggle("fs", on); document.body.classList.toggle("no-scroll", on);
-    $("#fsBtn").textContent = on ? "✕" : "⤢";
+    $("#fsBtn").innerHTML = on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
     if (!lw && lastView) drawChart(lastView);
   }
   function rethemeChart() { if (lw) lw.chart.applyOptions(chartTheme()); }
@@ -1271,8 +924,8 @@ body.no-scroll { overflow: hidden; }
     lw.zoneLines.forEach(function (l) { try { lw.candle.removePriceLine(l); } catch (e) { /* yo'q */ } });
     lw.zoneLines = [];
     var p = R.plan, add = function (price, col, t, st) { if (price) lw.planLines.push(lw.candle.createPriceLine({ price: price, color: col, lineWidth: 2, lineStyle: st, axisLabelVisible: true, title: t })); };
-    if (p.zone) { add(p.zone[0], css("--accent"), "⚡ Kirish", LS.Solid); if (p.zone[1] !== p.zone[0]) add(p.zone[1], css("--accent"), "", LS.Solid); }
-    add(p.sl, css("--sell"), "⚡ SL", LS.Solid); add(p.tp1, css("--buy"), "⚡ TP1", LS.Dashed); add(p.tp2, css("--buy"), "⚡ TP2", LS.Solid);
+    if (p.zone) { add(p.zone[0], css("--accent"), "Kirish", LS.Solid); if (p.zone[1] !== p.zone[0]) add(p.zone[1], css("--accent"), "", LS.Solid); }
+    add(p.sl, css("--sell"), "SL", LS.Dashed); add(p.tp1, css("--buy"), "TP1", LS.Dashed); add(p.tp2, css("--buy"), "TP2", LS.Dashed);
   }
 
   // ================================================================== PROFESSIONAL TAHLIL (bir tugmada to'liq xulosa)
@@ -1311,7 +964,7 @@ body.no-scroll { overflow: hidden; }
     return null;
   }
   function proAnalyze(L) {
-    var v0 = L.v, c = lw && lw.lastBar ? lw.lastBar.close : v0.price;
+    var v0 = L.v, c = lw && lw.lastBar && lw.sym === v0.symbol && lw.tf === v0.tf ? lw.lastBar.close : v0.price;
     var v = Object.assign({}, v0, { resistance: v0.resistance.filter(function (x) { return x > c; }), support: v0.support.filter(function (x) { return x < c; }) });
     var Pp = L.P, i = Pp.n - 1, a = v.atr || 0, rr = +S.rr || 2;
     var st = structure(Pp), dv = divergence(Pp), cp = candlePattern(Pp), F = [];
@@ -1321,28 +974,28 @@ body.no-scroll { overflow: hidden; }
     var mt = null;
     if (L.mtf) { var num = 0, den = 0, W = { "5m": 0.5, "15m": 1, "1h": 1.5, "4h": 2, "1d": 2.5 };
       L.mtf.forEach(function (r) { if (r.v) { num += r.v.total * W[r.tf]; den += W[r.tf]; } }); if (den) mt = num / den; }
-    f(v.total * 26 * adxK, "Joriy va katta taymfreymlar trendi: " + (v.total >= 0.25 ? "yuqoriga" : v.total <= -0.25 ? "pastga" : "aniq emas") + " (" + (v.total >= 0 ? "+" : "") + Math.round(v.total * 100) + "%)");
-    if (mt !== null) f(mt * 18, "M5–D1 umumiy xulosasi: " + (mt >= 0.15 ? "BUY tomonda" : mt <= -0.15 ? "SELL tomonda" : "taymfreymlar bir-biriga qarshi"));
+    f(v.total * 26 * adxK, v.total >= 0.25 ? "Asosiy trend yuqoriga" : v.total <= -0.25 ? "Asosiy trend pastga" : "Asosiy trend aniq emas");
+    if (mt !== null) f(mt * 18, mt >= 0.15 ? "Ko'p taymfreymlar o'sishda" : mt <= -0.15 ? "Ko'p taymfreymlar tushishda" : "Taymfreymlar bir-biriga qarshi");
     // 2. Tuzilma
-    if (st.kind === "UP") f(12, "Bozor tuzilishi o'suvchi: yangi cho'qqi (HH) va yangi tayanch (HL) yuqoriroqda");
-    else if (st.kind === "DOWN") f(-12, "Bozor tuzilishi tushuvchi: past cho'qqi (LH) va past tub (LL)");
-    else if (st.kind === "RANGE") f(0, "Bozor tuzilishi aralash — narx diapazonda");
-    if (st.bos === "UP") f(7, "Oxirgi cho'qqi (" + P(st.lastH) + ") yuqoriga yorildi — o'sish davom etishi mumkin");
-    if (st.bos === "DOWN") f(-7, "Oxirgi tub (" + P(st.lastL) + ") pastga yorildi — tushish davom etishi mumkin");
+    if (st.kind === "UP") f(12, "Narx yuqoriroq cho'qqi va tublar yasamoqda");
+    else if (st.kind === "DOWN") f(-12, "Narx pastroq cho'qqi va tublar yasamoqda");
+    else if (st.kind === "RANGE") f(0, "Narx diapazonda harakatlanmoqda");
+    if (st.bos === "UP") f(7, "Oxirgi cho'qqi " + P(st.lastH) + " yorildi");
+    if (st.bos === "DOWN") f(-7, "Oxirgi tub " + P(st.lastL) + " yorildi");
     // 3. Indikatorlar
     var r = v.rsi;
-    if (r >= 70) f(-6, "RSI " + r.toFixed(0) + " — haddan tashqari sotib olingan, tuzatish (pastga) ehtimoli bor");
-    else if (r <= 30) f(6, "RSI " + r.toFixed(0) + " — haddan tashqari sotilgan, sakrash (yuqoriga) ehtimoli bor");
+    if (r >= 70) f(-6, "RSI " + r.toFixed(0) + " — haddan ortiq sotib olingan");
+    else if (r <= 30) f(6, "RSI " + r.toFixed(0) + " — haddan ortiq sotilgan");
     else f(r > 50 ? 4 : -4, "RSI " + r.toFixed(0) + " — " + (r > 50 ? "xaridorlar ustun" : "sotuvchilar ustun"));
     var hNow = Pp.hist[i], hPrev = Pp.hist[i - 1];
-    if (hNow === hNow && hPrev === hPrev) f((hNow > 0 ? 3 : -3) + (hNow > hPrev ? 2 : -2), "MACD " + (hNow > 0 ? "noldan yuqorida" : "noldan pastda") + ", " + (hNow > hPrev ? "kuchaymoqda ↑" : "susaymoqda ↓"));
-    f(0, "ADX " + v.adx.toFixed(0) + " — " + (v.adx >= 25 ? "trend kuchli" : v.adx >= 20 ? "trend o'rtacha" : "trend kuchsiz, bozor yonlama"));
-    if (dv) f(dv.side === "BUY" ? 10 : -10, dv.text);
+    if (hNow === hNow && hPrev === hPrev) f((hNow > 0 ? 3 : -3) + (hNow > hPrev ? 2 : -2), hNow > 0 ? (hNow > hPrev ? "MACD o'sishni tasdiqlaydi" : "MACD musbat") : (hNow > hPrev ? "MACD manfiy" : "MACD tushishni tasdiqlaydi"));
+    f(0, (v.adx >= 25 ? "Trend kuchli" : v.adx >= 20 ? "Trend o'rtacha" : "Trend kuchsiz") + " (ADX " + v.adx.toFixed(0) + ")");
+    if (dv) f(dv.side === "BUY" ? 10 : -10, dv.side === "BUY" ? "RSI bullish divergensiya" : "RSI bearish divergensiya");
     // 4. Sham va hajm
     var volHi = Pp.vol_sma[i] === Pp.vol_sma[i] && Pp.v[i] > 1.5 * Pp.vol_sma[i];
-    if (cp) f(cp.side ? (cp.side === "BUY" ? 1 : -1) * (volHi ? 9 : 6) : 0, cp.text + (volHi && cp.side ? " (hajm yuqori — kuchli belgi)" : ""));
+    if (cp) f(cp.side ? (cp.side === "BUY" ? 1 : -1) * (volHi ? 9 : 6) : 0, cp.name + " sham" + (volHi && cp.side ? ", hajm yuqori" : ""));
     // 5. Statistika
-    if (v.prob && v.prob.p_up !== null) f((v.prob.p_up - 0.5) * 40, "Tarixda shunday holatdan keyin narx " + Math.round(v.prob.p_up * 100) + "% hollarda o'sgan (" + v.prob.cases + " holat)");
+    if (v.prob && v.prob.p_up !== null) f((v.prob.p_up - 0.5) * 40, "Tarixda shunday holatda " + Math.round(v.prob.p_up * 100) + "% o'sgan");
     var score = F.reduce(function (s0, x) { return s0 + x.w; }, 0);
     var side = v.signal ? v.signal.side : score >= 14 ? "BUY" : score <= -14 ? "SELL" : null, sgn = side === "BUY" ? 1 : -1;
     // 6. Ishonch (halol: hech qachon 90% dan oshmaydi)
@@ -1378,80 +1031,11 @@ body.no-scroll { overflow: hidden; }
     var pros = F.filter(function (x) { return side ? sgn * x.w > 0.5 : false; }), cons = F.filter(function (x) { return side ? sgn * x.w < -0.5 : false; }), neutral = F.filter(function (x) { return !side || Math.abs(x.w) <= 0.5; });
     return { v: v, price: c, side: side, conf: conf, score: score, plan: plan, st: st, dv: dv, cp: cp, pros: pros, cons: cons, neutral: neutral, upL: upL, dnL: dnL, block: block, volHi: volHi };
   }
-  function lean(R) { return Math.round(50 + Math.max(-40, Math.min(40, R.score))); }
-  function confWord(c) { return c >= 75 ? "yuqori" : c >= 60 ? "o'rtacha" : c >= 45 ? "past" : "juda past"; }
   function proSummary(L, R) {
-    var v = R.v, tf = C.TF_LABEL[v.tf], s = baseAsset(v.symbol) + " (" + tf + "): ";
-    if (!R.side) return s + "aniq yo'nalish yo'q — bozor ikkilanmoqda. Hozir savdo ochmang. " +
-      (R.upL ? "Narx " + P(R.upL) + " dan yuqorida yopilsa — BUY, " : "") + (R.dnL ? P(R.dnL) + " dan pastda yopilsa — SELL ko'rib chiqiladi." : "");
-    var p = R.plan, dir = R.side === "BUY" ? "o'sish" : "tushish";
-    if (!p) return s + "ustun yo'nalish — " + dir + ", lekin aniq kirish nuqtasi hali shakllanmagan.";
-    if (p.type === "market") return s + "kuchli " + R.side + " signal. Hozirgi narxdan " + R.side + ", stop-loss " + P(p.sl) + ", maqsad " + P(p.tp1) + " va " + P(p.tp2) + ". " +
-      (R.side === "BUY" ? "Narx " + P(p.sl) + " dan pastda yopilsa" : "Narx " + P(p.sl) + " dan yuqorida yopilsa") + " — ssenariy bekor.";
-    return s + "ustun yo'nalish — " + dir + ". Hozir quvlab kirmang: narx " + P(p.zone[0]) + "–" + P(p.zone[1]) + " zonasiga qaytib, " + tf + " shamcha " + (R.side === "BUY" ? "yuqoriga" : "pastga") +
-      " burilib yopilsa — " + R.side + ". Stop-loss " + P(p.sl) + ", maqsad " + P(p.tp1) + " / " + P(p.tp2) + ".";
-  }
-  function proHtml(L, R) {
-    var v = R.v, cls = R.side === "BUY" ? "buy" : R.side === "SELL" ? "sell" : "flat", word = R.side || "KUTING", h = "";
-    h += '<div class="pro-head ' + cls + '"><div><div class="eyebrow">' + esc(v.symbol) + " · " + C.TF_LABEL[v.tf] + " · " + hm(Date.now()) + '</div><div class="v-word">' + word + "</div></div>" +
-      (R.side ? '<div class="conf"><div class="conf-n">' + R.conf + '%</div><div class="small muted">ishonch: ' + confWord(R.conf) + "</div></div></div>" +
-        '<div class="confbar"><i class="' + cls + '" style="width:' + R.conf + '%"></i></div>'
-      : '<div class="conf"><div class="conf-n">' + lean(R) + '%</div><div class="small muted">BUY tomonga moyillik</div></div></div>' +
-        '<div class="pbar"><div class="u" style="width:' + Math.max(12, lean(R)) + '%">BUY ' + lean(R) + '%</div><div class="d">SELL ' + (100 - lean(R)) + "%</div></div>");
-    h += '<p class="pro-sum">' + esc(proSummary(L, R)) + "</p>";
-    var p = R.plan;
-    if (p) {
-      var rk = p.risk, e = (p.zone[0] + p.zone[1]) / 2;
-      h += '<div class="pro-sec"><div class="eyebrow">Savdo rejasi · ' + (p.type === "market" ? "hozir kirish" : "limit (kutish)") + '</div><div class="plan">' +
-        '<div><span>Kirish</span><b>' + (p.zone[0] === p.zone[1] ? P(p.zone[0]) : P(p.zone[0]) + " – " + P(p.zone[1])) + "</b></div>" +
-        '<div class="sl"><span>Stop-loss</span><b>' + P(p.sl) + "</b><em>" + pct(p.sl, e) + "</em></div>" +
-        '<div class="tp"><span>TP1 (1:1)</span><b>' + P(p.tp1) + "</b><em>" + pct(p.tp1, e) + "</em></div>" +
-        '<div class="tp"><span>TP2 (1:' + (Math.abs(p.tp2 - e) / rk).toFixed(1) + ")</span><b>" + P(p.tp2) + "</b><em>" + pct(p.tp2, e) + "</em></div></div>" +
-        calcLine(v.symbol, e, p.sl) +
-        '<div class="note">TP1 ga yetganda pozitsiyaning yarmini yoping va SL ni kirish narxiga o\'tkazing — qolgani TP2 gacha.</div>' +
-        (p.far ? '<div class="note" style="color:var(--wait)">Narx hozir zonadan uzoqda — kirish uchun qaytishni kuting.</div>' : "") +
-        (R.block ? '<div class="note" style="color:var(--wait)">TP2 yo\'lida ' + (p.side === "BUY" ? "qarshilik" : "qo'llab-quvvatlash") + " bor (" + P(R.block) + ") — u yerda qisman foyda oling.</div>" : "") + "</div>";
-    } else if (!R.side) {
-      h += '<div class="pro-sec"><div class="eyebrow">Nimani kutish kerak</div><ul class="list">' +
-        (R.upL ? '<li><span class="ok-i">↑</span><span>' + P(R.upL) + " dan yuqorida sham yopilsa — BUY ko'rib chiqing</span></li>" : "") +
-        (R.dnL ? '<li><span class="no-i">↓</span><span>' + P(R.dnL) + " dan pastda sham yopilsa — SELL ko'rib chiqing</span></li>" : "") + "</ul></div>";
-    }
-    function li(x, ok) {
-      if (ok === undefined && Math.abs(x.w) > 0.5) ok = x.w > 0 ? "up" : "dn";
-      if (ok === "up" || ok === "dn") return '<li><span class="' + (ok === "up" ? "ok-i" : "no-i") + '">' + (ok === "up" ? "↑" : "↓") + "</span><span>" + esc(x.text) + "</span></li>"; return '<li><span class="' + (ok === true ? "ok-i" : ok === false ? "no-i" : "na-i") + '">' + (ok === true ? "✓" : ok === false ? "✗" : "•") + "</span><span>" + esc(x.text) + "</span></li>"; }
-    if (R.side) {
-      h += '<div class="pro-sec"><div class="eyebrow">Nega ' + R.side + "?</div><ul class=\"list\">" + R.pros.slice(0, 6).map(function (x) { return li(x, true); }).join("") + "</ul></div>";
-      if (R.cons.length) h += '<div class="pro-sec"><div class="eyebrow">Xavflar (qarshi omillar)</div><ul class="list">' + R.cons.slice(0, 4).map(function (x) { return li(x, false); }).join("") + "</ul></div>";
-    }
-    if (R.neutral.length) h += '<div class="pro-sec"><div class="eyebrow">' + (R.side ? "Qo'shimcha" : "Bozor holati") + '</div><ul class="list">' + R.neutral.slice(0, 6).map(function (x) { return li(x); }).join("") + "</ul></div>";
-    var lv = [];
-    v.resistance.forEach(function (x, k) { lv.push('<div><span>R' + (k + 1) + ' · qarshilik</span><b style="color:var(--sell)">' + P(x) + "</b><em>" + pct(x, R.price) + "</em></div>"); });
-    v.support.forEach(function (x, k) { lv.push('<div><span>S' + (k + 1) + ' · tayanch</span><b style="color:var(--buy)">' + P(x) + "</b><em>" + pct(x, R.price) + "</em></div>"); });
-    if (lv.length) h += '<div class="pro-sec"><div class="eyebrow">Muhim darajalar · ' + C.TF_LABEL[L.set.htf] + '</div><div class="plan">' + lv.join("") + "</div></div>";
-    var bt = L.bt;
-    if (bt && bt.n >= 5) h += '<div class="pro-sec"><div class="eyebrow">Strategiya tarixi</div><div class="small">So\'nggi ' + bt.days + " kunda " + bt.n + " signal: aniqlik " + (bt.hit_rate === null ? "—" : Math.round(bt.hit_rate * 100) + "%") +
-      ", foyda omili " + (bt.pf === Infinity ? "∞" : bt.pf.toFixed(2)) + ", jami " + (bt.total_r >= 0 ? "+" : "") + bt.total_r.toFixed(1) + "R.</div></div>";
-    h += '<div class="actions"><button type="button" class="btn ghost sm" id="proShare">Ulashish</button><button type="button" class="btn sm" id="proClose">Chartda ko\'rish</button></div>';
-    h += '<p class="disclaimer">Bu tahlil matematik qoidalar asosida avtomatik tuziladi. Hech kim bozorni 100% bila olmaydi — har doim stop-loss qo\'ying va balansning 1–2% idan ko\'p risk qilmang.</p>';
-    return h;
-  }
-  function openPro(L) {
-    var R = proAnalyze(L), sh = $("#sheet");
-    $("#sheetBody").innerHTML = proHtml(L, R);
-    sh.hidden = false; document.body.classList.add("no-scroll");
-    requestAnimationFrame(function () { sh.classList.add("open"); });
-    drawPlan(R);
-    $("#proClose").onclick = closePro;
-    $("#proShare").onclick = function () {
-      var t = proSummary(L, R) + "\nIshonch: " + R.conf + "% — MisterTred";
-      if (navigator.share) navigator.share({ text: t }).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { $("#proShare").textContent = "Nusxa olindi ✓"; });
-    };
-  }
-  function closePro() {
-    var sh = $("#sheet"); sh.classList.remove("open"); document.body.classList.remove("no-scroll");
-    setTimeout(function () { sh.hidden = true; }, 220);
-    var c = $("#chartCard"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+    var v = R.v, s = baseAsset(v.symbol) + " " + C.TF_LABEL[v.tf] + " — ", p = R.plan;
+    if (!p) return s + "KUTING. " + (R.upL ? "↑ " + P(R.upL) + " dan yuqori yopilsa BUY. " : "") + (R.dnL ? "↓ " + P(R.dnL) + " dan past yopilsa SELL." : "");
+    var e = p.zone[0] === p.zone[1] ? P(p.zone[0]) : P(p.zone[0]) + "–" + P(p.zone[1]);
+    return s + (p.type === "market" ? R.side : "KUTING (" + R.side + " zona)") + "\nKirish " + e + "\nSL " + P(p.sl) + "\nTP1 " + P(p.tp1) + "\nTP2 " + P(p.tp2);
   }
 
   var chartGeo = null, chartHover = -1;
@@ -1606,10 +1190,10 @@ body.no-scroll { overflow: hidden; }
     if (kind === "sig") {
       var s = v.signal;
       right = '<span class="pill ' + (s.side === "BUY" ? "buy" : "sell") + '">' + s.side + "</span>";
-      meta = "kuch " + s.score + "/6 · kirish " + P(s.entry) + " · SL " + P(s.sl) + " · TP " + P(s.tp);
+      meta = "Kirish " + P(s.entry) + " · SL " + P(s.sl) + " · TP " + P(s.tp);
     } else {
-      right = '<span class="pill ' + (kind === "up" ? "buy" : "sell") + '">' + (v.total >= 0 ? "+" : "") + Math.round(v.total * 100) + "%</span>";
-      meta = "narx " + P(v.price) + (p !== null && p !== undefined ? " · o'sish ehtimoli " + Math.round(p * 100) + "%" : "");
+      right = '<span class="pill ' + (kind === "up" ? "buy" : "sell") + '">' + (kind === "up" ? "↑ o'sish" : "↓ tushish") + "</span>";
+      meta = P(v.price);
     }
     return '<button class="srow" data-sym="' + esc(v.symbol) + '"><span class="sym">' + esc(v.symbol) + "</span>" + right + '<span class="meta">' + meta + "</span></button>";
   }
@@ -1617,11 +1201,10 @@ body.no-scroll { overflow: hidden; }
     var sigs = res.filter(function (v) { return v.signal; }).sort(function (a, b) { return b.signal.score - a.signal.score; });
     var ups = res.filter(function (v) { return !v.signal && v.total >= 0.25; }).sort(function (a, b) { return b.total - a.total; }).slice(0, 8);
     var dns = res.filter(function (v) { return !v.signal && v.total <= -0.25; }).sort(function (a, b) { return a.total - b.total; }).slice(0, 8);
-    var h = '<div class="small muted">' + C.TF_LABEL[tf] + " · " + res.length + " ta juft · " + esc(src.name) + " · " + hm(Date.now()) + "</div>";
-    h += '<div class="card"><div class="eyebrow">Hozir kirish signali bor</div>' + (sigs.length ? sigs.map(function (v) { return scanRow(v, "sig"); }).join("") : '<div class="empty">Hozircha yo\'q. Bu normal holat: bot faqat kuchli holatlarda signal beradi.</div>') + "</div>";
-    h += '<div class="card"><div class="eyebrow">O\'sishga moyil (kirish uchun qaytishni kuting)</div>' + (ups.length ? ups.map(function (v) { return scanRow(v, "up"); }).join("") : '<div class="empty">Yo\'q</div>') + "</div>";
-    h += '<div class="card"><div class="eyebrow">Tushishga moyil</div>' + (dns.length ? dns.map(function (v) { return scanRow(v, "dn"); }).join("") : '<div class="empty">Yo\'q</div>') + "</div>";
-    h += '<div class="small muted">Juftni bossangiz, to\'liq tahlil ochiladi.</div>';
+    var h = '<div class="small muted" style="padding:0 4px">' + C.TF_LABEL[tf] + " · " + res.length + " juft · " + hm(Date.now()) + "</div>";
+    h += '<div class="card"><div class="card-h"><b>Signallar</b><span class="small muted">' + sigs.length + "</span></div>" + (sigs.length ? sigs.map(function (v) { return scanRow(v, "sig"); }).join("") : '<div class="empty">Hozir signal yo\'q — bu normal.</div>') + "</div>";
+    if (ups.length) h += '<div class="card"><div class="card-h"><b>O\'sishga moyil</b></div>' + ups.map(function (v) { return scanRow(v, "up"); }).join("") + "</div>";
+    if (dns.length) h += '<div class="card"><div class="card-h"><b>Tushishga moyil</b></div>' + dns.map(function (v) { return scanRow(v, "dn"); }).join("") + "</div>";
     $("#scanOut").innerHTML = h;
   }
 
@@ -1681,7 +1264,7 @@ body.no-scroll { overflow: hidden; }
         if (!queue.length) return Promise.resolve();
         var sym = queue.shift();
         return resolve(src, sym).then(function (rs) {
-          return Promise.all([klines(src, rs, tf, 400), klines(src, rs, lad[0], 300), lad[1] === lad[0] ? null : klines(src, rs, lad[1], 200)]).then(function (k) {
+          return Promise.all([klines(src, rs, tf, Math.min(1000, src.max)), klines(src, rs, lad[0], 800), lad[1] === lad[0] ? null : klines(src, rs, lad[1], 300)]).then(function (k) {
             if (k[0].length < 120) return;
             var v = C.marketView(rs, C.prepare(k[0], tf), C.prepare(k[1], lad[0]), C.prepare(k[2] || k[1], lad[1]), cfg(), 0);
             var prev = wstate[sym] || {};
@@ -1723,13 +1306,13 @@ body.no-scroll { overflow: hidden; }
   }
   function renderWatch() {
     var box = $("#watchList");
-    if (!watch.length) { box.innerHTML = '<div class="empty">Ro\'yxat bo\'sh. Yuqorida juft qo\'shing.</div>'; return; }
-    box.innerHTML = '<div class="eyebrow">Ro\'yxat · ' + C.TF_LABEL[curTf] + "</div>" + watch.map(function (sym) {
+    if (!watch.length) { box.innerHTML = '<div class="empty">Ro\'yxat bo\'sh.</div>'; return; }
+    box.innerHTML = '<div class="card-h"><b>Ro\'yxat</b><span class="small muted">' + C.TF_LABEL[curTf] + "</span></div>" + watch.map(function (sym) {
       var st = wstate[sym] || {}, vd = st.verdict ? VERD[st.verdict] : null, pill;
       if (st.err) pill = '<span class="pill flat">topilmadi</span>';
       else if (!vd) pill = '<span class="pill flat">—</span>';
-      else pill = '<span class="pill ' + vd[0] + '">' + (st.sig ? st.sig.side + " signal" : vd[1] + (st.verdict === "WAIT_BUY" ? " · BUY tomon" : st.verdict === "WAIT_SELL" ? " · SELL tomon" : "")) + "</span>";
-      var meta = st.price ? "narx " + P(st.price) + (st.sig ? " · SL " + P(st.sig.sl) + " · TP " + P(st.sig.tp) : "") + " · " + hm(st.t) : "hali tekshirilmagan";
+      else pill = '<span class="pill ' + vd[0] + '">' + (st.sig ? st.sig.side : st.verdict === "WAIT_BUY" ? "KUTING ↑" : st.verdict === "WAIT_SELL" ? "KUTING ↓" : "KUTING") + "</span>";
+      var meta = st.price ? P(st.price) + (st.sig ? " · SL " + P(st.sig.sl) + " · TP " + P(st.sig.tp) : "") + " · " + hm(st.t) : "tekshirilmagan";
       return '<div class="srow" style="cursor:default"><button class="sym" data-sym="' + esc(sym) + '" style="background:none;border:0;padding:0;text-align:left;font-weight:600">' + esc(sym) + "</button>" +
         '<span class="row" style="gap:6px">' + pill + '<button class="btn ghost sm" data-del="' + esc(sym) + '" aria-label="' + esc(sym) + ' ni o\'chirish" style="height:28px;padding:0 8px">✕</button></span><span class="meta">' + meta + "</span></div>";
     }).join("");
@@ -1738,14 +1321,14 @@ body.no-scroll { overflow: hidden; }
     var box = $("#journal"), closed = journal.filter(function (j) { return j.status === "TP" || j.status === "SL"; });
     var tp = closed.filter(function (j) { return j.status === "TP"; }).length, sl = closed.length - tp;
     var totR = closed.reduce(function (a, j) { return a + (j.r || 0); }, 0);
-    var h = '<div class="kv"><div><div class="eyebrow">Yopilgan signallar</div><div class="num">' + closed.length + '</div><div class="small muted">TP ' + tp + " · SL " + sl + "</div></div>" +
-      '<div><div class="eyebrow">Aniqlik</div><div class="num">' + (closed.length ? Math.round(tp / closed.length * 100) + "%" : "—") + '</div><div class="small muted">jami ' + (totR >= 0 ? "+" : "") + totR.toFixed(1) + "R</div></div></div>";
-    if (!journal.length) h += '<div class="empty">Hali signal yo\'q. Kuzatuv ro\'yxatidagi juftlarda signal chiqsa, shu yerga tushadi.</div>';
+    var h = '<div class="kv"><div><span>Yopilgan</span><b>' + closed.length + '</b><span>TP ' + tp + " · SL " + sl + "</span></div>" +
+      "<div><span>Aniqlik</span><b>" + (closed.length ? Math.round(tp / closed.length * 100) + "%" : "—") + "</b><span>jami " + (totR >= 0 ? "+" : "") + totR.toFixed(1) + "R</span></div></div>";
+    if (!journal.length) h += '<div class="empty">Hali kuzatilgan signal yo\'q.</div>';
     else h += journal.slice(0, 30).map(function (j) {
       var st = j.status === "open" ? '<span class="pill wait">ochiq</span>' : j.status === "TP" ? '<span class="pill buy">TP ' + (j.r >= 0 ? "+" : "") + j.r.toFixed(1) + "R</span>" : j.status === "SL" ? '<span class="pill sell">SL ' + j.r.toFixed(1) + "R</span>" : '<span class="pill flat">muddati o\'tdi</span>';
       var d = new Date(j.created);
       return '<div class="srow" style="cursor:default"><span class="sym">' + esc(j.sym) + " " + j.side + " · " + esc(jLabel(j)) + "</span>" + st +
-        '<span class="meta">' + d.getDate() + "." + (d.getMonth() + 1) + " " + hm(j.created) + " · kirish " + P(j.entry) + " · SL " + P(j.sl) + " · TP " + P(j.tp) + "</span></div>";
+        '<span class="meta">' + d.getDate() + "." + (d.getMonth() + 1) + " " + hm(j.created) + " · " + P(j.entry) + " · SL " + P(j.sl) + " · TP " + P(j.tp) + "</span></div>";
     }).join("");
     box.innerHTML = h;
   }
@@ -1890,7 +1473,7 @@ body.no-scroll { overflow: hidden; }
   }
   function renderTgChans() {
     var box = $("#tgChans");
-    if (!tg.chans.length) { box.innerHTML = '<div class="empty" style="padding:8px">Hali kanal qo\'shilmagan.</div>'; return; }
+    if (!tg.chans.length) { box.innerHTML = ""; return; }
     box.innerHTML = tg.chans.map(function (c) {
       var st = c.ok === undefined ? '<span class="pill flat">tekshirilmagan</span>' : c.ok ? '<span class="pill buy">ishlayapti</span>' : '<span class="pill sell">o\'qib bo\'lmadi</span>';
       return '<div class="tg-chan"><a href="https://t.me/' + esc(c.name) + '" target="_blank" rel="noopener" style="color:inherit;min-width:0;overflow-wrap:anywhere"><b>@' + esc(c.name) + "</b>" + (c.title ? '<br><span class="small muted">' + esc(c.title) + "</span>" : "") + "</a>" +
@@ -1899,17 +1482,17 @@ body.no-scroll { overflow: hidden; }
   }
   function renderTgFeed() {
     var box = $("#tgFeed");
-    if (!tg.chans.length) { box.innerHTML = '<div class="empty">Kanal qo\'shilmagan. <b>Sozlama</b> bo\'limida Telegram kanal havolasini qo\'shing.</div>'; return; }
-    if (!tgFeed.length) { box.innerHTML = '<div class="empty">Hozircha signal yo\'q. Kanalda yangi signal chiqishi bilan shu yerda paydo bo\'ladi.</div>'; return; }
+    if (!tg.chans.length) { box.innerHTML = '<div class="empty">Kanal qo\'shilmagan (Sozlama bo\'limida).</div>'; return; }
+    if (!tgFeed.length) { box.innerHTML = '<div class="empty">Hozircha signal yo\'q.</div>'; return; }
     box.innerHTML = tgFeed.slice(0, 25).map(function (it, k) {
       var sg = it.sg || {}, d = new Date(it.t);
       var pill = sg.isSig ? '<span class="pill ' + (sg.side === "BUY" ? "buy" : "sell") + '">' + sg.side + "</span>" : '<span class="pill flat">post</span>';
       var btns = '<a class="btn ghost sm" style="display:inline-flex;align-items:center;text-decoration:none" href="https://t.me/' + esc(it.ch) + "/" + it.id + '" target="_blank" rel="noopener">Kanalda</a>';
-      if (sg.sym) btns += '<button type="button" class="btn ghost sm" data-tgan="' + esc(sg.sym) + '">Ilova tahlili</button>';
-      if (sg.consistent && sg.sym) btns += '<button type="button" class="btn sm" data-tgtrack="' + k + '"' + (it.tracked ? " disabled" : "") + ">" + (it.tracked ? "Kuzatilmoqda ✓" : "Natijasini kuzatish") + "</button>";
+      if (sg.sym) btns += '<button type="button" class="btn ghost sm" data-tgan="' + esc(sg.sym) + '">Tahlil</button>';
+      if (sg.consistent && sg.sym) btns += '<button type="button" class="btn sm" data-tgtrack="' + k + '"' + (it.tracked ? " disabled" : "") + ">" + (it.tracked ? "Kuzatilmoqda ✓" : "Kuzatish") + "</button>";
       return '<div class="tg-post"><div class="tg-head"><span><b>' + esc(sg.sym || "") + "</b> " + '<span class="small muted">@' + esc(it.ch) + " · " + d.getDate() + "." + (d.getMonth() + 1) + " " + hm(it.t) + "</span></span>" + pill + "</div>" +
         (sg.isSig ? '<div class="mono small">' + esc(tgSigLine(sg)) + "</div>" : "") +
-        (sg.isSig && !sg.consistent && sg.entry && sg.sl ? '<div class="small" style="color:var(--wait)">Raqamlar to\'liq emas yoki bir-biriga mos emas — ehtiyot bo\'ling.</div>' : "") +
+        (sg.isSig && !sg.consistent && sg.entry && sg.sl ? '<div class="small" style="color:var(--wait)">Raqamlar mos emas — ehtiyot bo\'ling.</div>' : "") +
         '<div class="tg-text" data-tgtext="1">' + esc(it.text) + "</div><div class=\"row\">" + btns + "</div></div>";
     }).join("");
   }
@@ -1936,6 +1519,7 @@ body.no-scroll { overflow: hidden; }
     document.querySelectorAll(".tabbar button").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === name)); });
     window.scrollTo(0, 0);
     if (name === "kuzatuv") { renderWatch(); renderJournal(); renderTgFeed(); }
+    if (name === "sozlama" && bot.url && !botChecked) botStatus();
     if (name === "tahlil" && lastView && !lw) drawChart(lastView);
     if (name !== "tahlil") toggleFs(false);
   }
@@ -1992,15 +1576,15 @@ body.no-scroll { overflow: hidden; }
   $("#wakeChk").onchange = function () { wake(this.checked); };
 
   function notifNote(t) { var m = $("#notifMsg"); m.hidden = !t; m.textContent = t || ""; }
-  if (!("Notification" in window)) { $("#notifChk").disabled = true; notifNote("Bu brauzer bildirishnomani qo'llamaydi. iPhone'da ilovani avval bosh ekranga qo'shing (iOS 16.4+)."); }
+  if (!("Notification" in window)) { $("#notifChk").disabled = true; notifNote("iPhone'da avval ilovani bosh ekranga qo'shing."); }
   else $("#notifChk").checked = !!store.get("notif", false) && Notification.permission === "granted";
   $("#notifChk").onchange = function () {
     var box = this;
     store.set("notif", box.checked);
     if (!box.checked) { notifNote(""); return; }
     Promise.resolve(Notification.permission === "default" ? Notification.requestPermission() : Notification.permission).then(function (p) {
-      if (p === "granted") notifNote("Yoqildi. Ilova ochiq turganda (yoki fonda, telefon ruxsat bergan vaqtda) kuzatuvdagi juftlarda signal chiqsa, xabar keladi.");
-      else { box.checked = false; store.set("notif", false); notifNote("Ruxsat berilmadi. Telefon sozlamalarida shu sayt uchun bildirishnomalarni yoqing."); }
+      if (p === "granted") notifNote("Yoqildi. Ilova ochiq bo'lsa xabar keladi. 24/7 uchun Telegram botni ulang.");
+      else { box.checked = false; store.set("notif", false); notifNote("Ruxsat berilmadi. Telefon sozlamalaridan yoqing."); }
     });
   };
 
@@ -2019,12 +1603,12 @@ body.no-scroll { overflow: hidden; }
     download("mistertred-signallar-" + stamp() + ".csv", rows.map(function (r) { return r.join(","); }).join("\n"), "text/csv");
   };
   $("#jClear").onclick = function () {
-    if (!journal.length || !confirm("Barcha signallar natijasi o'chirilsinmi? Buni qaytarib bo'lmaydi.")) return;
+    if (!journal.length || !confirm("Natijalar o'chirilsinmi?")) return;
     journal = []; store.set("journal", journal); renderJournal();
   };
 
   // ------------------------------------------------ zaxira nusxa
-  var BK_KEYS = ["settings", "watch", "wstate", "journal", "tg", "tgfeed", "tf", "scanTf", "scanN", "auto", "sound", "notif", "last"];
+  var BK_KEYS = ["settings", "watch", "wstate", "journal", "tg", "tgfeed", "tf", "scanTf", "scanN", "auto", "sound", "notif", "last", "bot"];
   $("#bkExport").onclick = function () {
     var data = { app: "MisterTred", v: 1, saved: Date.now() };
     BK_KEYS.forEach(function (k) { var x = store.get(k, undefined); if (x !== undefined) data[k] = x; });
@@ -2057,17 +1641,47 @@ body.no-scroll { overflow: hidden; }
   $("#saveSet").onclick = function () {
     function num(id, lo, hi, d) { var v = parseFloat(String($(id).value).replace(",", ".")); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
     S.balance = num("#setBal", 0, 1e9, DEF.balance); S.risk = num("#setRisk", 0.1, 5, DEF.risk); S.rr = num("#setRR", 1, 5, DEF.rr);
-    S.min_tasdiq = Math.round(num("#setMin", 0, 6, DEF.min_tasdiq)); S.adx_min = num("#setAdx", 10, 40, DEF.adx_min); S.theme = $("#setTheme").value;
+    S.min_tasdiq = Math.round(num("#setMin", 1, 6, DEF.min_tasdiq)); S.adx_min = num("#setAdx", 10, 40, DEF.adx_min); S.theme = $("#setTheme").value;
     store.set("settings", S); applyTheme(); fillSettings();
-    $("#setMsg").textContent = "Saqlandi. Keyingi tahlil yangi sozlamalar bilan bo'ladi.";
+    $("#setMsg").textContent = "Saqlandi.";
+    if (lastView) analyze(lastView.v.symbol, curTf, true);
     if (lastView && !lw) drawChart(lastView);
     rethemeChart();
   };
   $("#srcRetry").onclick = function () { srcIdx = 0; store.set("src", 0); for (var k in symCache) delete symCache[k]; withSource(function (src) { return symbols(src); }).catch(function () {}); };
   window.addEventListener("resize", function () { if (lastView && !$("#tab-tahlil").hidden && !lw) drawChart(lastView); });
   if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { rethemeChart(); if (lastView && !lw) drawChart(lastView); });
-  $("#sheetX").onclick = closePro; $("#sheetBg").onclick = closePro;
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!$("#sheet").hidden) closePro(); else toggleFs(false); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggleFs(false); });
+
+  // ------------------------------------------------ Telegram bot (24/7 server: signal-bot/)
+  var bot = Object.assign({ url: "" }, store.get("bot", {})), botChecked = false;
+  $("#botUrl").value = bot.url;
+  function botStatus() {
+    var box = $("#botState"); botChecked = true;
+    if (!bot.url) { box.innerHTML = '<span class="muted">Ulanmagan</span>'; return; }
+    box.innerHTML = '<span class="muted">tekshirilmoqda…</span>';
+    getJSON(bot.url + "/status", 12000).then(function (d) {
+      var alive = d.last_run && Date.now() - d.last_run < 12 * 60000, ok = d && d.ok && d.telegram && alive && d.running !== false;
+      var warn = !d.telegram ? "BOT_TOKEN yoki CHAT_ID kiritilmagan." : d.running === false ? "Bot to'xtatilgan — setup ni qayta ishga tushiring." : !alive ? "Bot so'nggi " + (d.last_run ? Math.round((Date.now() - d.last_run) / 60000) + " daqiqa" : "paytda") + " ishlamadi." : d.last_error ? d.last_error : "";
+      box.innerHTML = '<span class="pill ' + (ok ? "buy" : "wait") + '">' + (ok ? "Ishlayapti" : "Diqqat") + '</span> <span class="muted">' +
+        (d.sent_today || 0) + " signal bugun" + (d.open ? " · " + d.open + " ochiq" : "") + "</span>" +
+        (d.pairs ? '<div class="small muted" style="margin-top:6px">' + esc(d.pairs.length + " juft · " + d.tfs.map(function (t) { return C.TF_LABEL[t] || t; }).join(", ") + (d.source ? " · " + d.source : "") + (d.last_run ? " · " + hm(d.last_run) : "")) + "</div>" : "") +
+        (warn ? '<div class="small" style="color:var(--wait);margin-top:6px">' + esc(warn) + "</div>" : "");
+    }, function () { box.innerHTML = '<span class="pill sell">Javob yo\'q</span> <span class="muted">manzilni tekshiring</span>'; });
+  }
+  $("#botUrl").onchange = function () {
+    var u = this.value.trim().replace(/\/+$/, "");
+    bot.url = /^https:\/\/[^\s\/]+\.[^\s\/]+/.test(u) ? u : ""; this.value = bot.url; store.set("bot", bot); botStatus();
+  };
+  $("#botCheck").onclick = botStatus;
+  $("#botTest").onclick = function () {
+    var box = $("#botState");
+    if (!bot.url) { box.innerHTML = '<span class="muted">Avval bot server manzilini kiriting.</span>'; return; }
+    box.innerHTML = '<span class="muted">yuborilmoqda…</span>';
+    fetch(bot.url + "/test", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      box.innerHTML = d.ok ? '<span class="pill buy">Yuborildi</span> <span class="muted">Telegramni tekshiring</span>' : '<span class="pill sell">Xato</span> <span class="muted">' + esc(d.error || "") + "</span>";
+    }, function () { box.innerHTML = '<span class="pill sell">Javob yo\'q</span>'; });
+  };
 
   // ------------------------------------------------ Telegram: interfeys
   $("#tgEvery").value = String(tg.every); $("#tgOnlySig").checked = !!tg.onlySig; $("#tgProxy").value = tg.proxy || "";
@@ -2100,16 +1714,30 @@ body.no-scroll { overflow: hidden; }
   if (tg.chans.length) setTimeout(function () { tgCheck(false); }, 1500);
 
   var STANDALONE = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
-  if (STANDALONE) $("#installCard").hidden = true;
-  else if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !INFRAME && !store.get("tipX", false)) $("#installTip").hidden = false;
+  if (!STANDALONE && /iPhone|iPad|iPod/.test(navigator.userAgent) && !INFRAME && !store.get("tipX", false)) $("#installTip").hidden = false;
   $("#installX").onclick = function () { $("#installTip").hidden = true; store.set("tipX", true); };
 
-  window.addEventListener("hashchange", function () { var h = decodeURIComponent((location.hash || "").slice(1)); if (h) openAnalysis(h); });
+  // Havola: #BTC yoki botdan #s=BTCUSDT&tf=15m&src=spot (bot qaysi narxlar bilan hisoblagan bo'lsa, ilova ham o'shani ochadi)
+  function parseHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (!h) return null;
+    if (h.indexOf("=") < 0) return { sym: decodeURIComponent(h) };
+    var q = {};
+    h.split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) { try { q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (e) { /* buzuq havola */ } } });
+    return q.s ? { sym: q.s, tf: TFS.indexOf(q.tf) >= 0 ? q.tf : null, src: q.src } : null;
+  }
+  function openFromHash() {
+    var h = parseHash(); if (!h || !/^[A-Za-z0-9]{2,20}$/.test(h.sym)) return false;
+    var id = { spot: "spot", futures: "fut", bybit: "bybit" }[h.src], k = -1;
+    SOURCES.forEach(function (x, j) { if (x.id === id) k = j; });
+    if (k >= 0 && k !== srcIdx) { srcIdx = k; store.set("src", k); }
+    openAnalysis(h.sym, h.tf);
+    return true;
+  }
+  window.addEventListener("hashchange", openFromHash);
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !INFRAME) navigator.serviceWorker.register("sw.js").catch(function () { /* oflayn rejim bo'lmaydi */ });
 
-  var first = decodeURIComponent((location.hash || "").replace("#", "")) || store.get("last", "BTC");
-  $("#symInput").value = first;
-  analyze(first, curTf);
+  if (!openFromHash()) { var first = store.get("last", "BTC"); $("#symInput").value = first; analyze(first, curTf); }
   renderWatch(); renderJournal();
 })();
 
