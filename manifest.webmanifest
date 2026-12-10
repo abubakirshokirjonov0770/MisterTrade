@@ -3,8 +3,8 @@
   "short_name": "MisterTred",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0E2A33",
-  "theme_color": "#0E2A33",
+  "background_color": "#0B0E13",
+  "theme_color": "#0B0E13",
   "icons": [
     {
       "src": "icon-180.png",
@@ -26,5 +26,5 @@
   "id": "./",
   "scope": "./",
   "lang": "uz",
-  "description": "Kripto juftlar tahlili: BUY / SELL / KUTING, barcha taymfreymlar, skaner va signallar."
+  "description": "Kripto signallari: BUY / SELL / KUTING, kirish, stop-loss va take-profit."
 }
